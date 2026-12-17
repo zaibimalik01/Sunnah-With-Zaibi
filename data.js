@@ -1,141 +1,863 @@
 const DATA={
-subah:{title:"Subah ke Azkaar",icon:"🌅",desc:"Fajr ke baad parhne wale masnoon azkaar",items:[
-{n:"Ayat-ul-Kursi",c:1,a:"اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ ۚ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۚ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۖ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِىُّ الْعَظِيْمُ",u:"Allah, us ke siwa koi mabood nahi, woh Zinda hai, sab ko qayam rakhne wala hai. Use na oongh aati hai na neend. Aasmanon aur zameen mein jo kuch hai sab usi ka hai...",i:"Jo subah parhe, shaam tak Allah ki hifazat mein rehta hai aur shaitan us ke qareeb nahi aata. (Hisn-ul-Muslim)"},
-{n:"Surah Al-Ikhlas",c:3,a:"قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ اَللّٰهُ الصَّمَدُ ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",u:"Keh dijiye: Woh Allah ek hai. Allah be-niyaz hai. Na us ne kisi ko jana, na woh jana gaya. Aur koi us ka humsar nahi.",i:"Teenon Mu'awwizat (Ikhlas, Falaq, Nas) subah shaam teen teen martaba parhna har cheez se kifayat karta hai. (Abu Dawud, Tirmizi)"},
-{n:"Surah Al-Falaq",c:3,a:"قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ مِنْ شَرِّ مَا خَلَقَ ۙ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ",u:"Keh dijiye: Main subah ke Rab ki panah mangta hun, har us cheez ke shar se jo us ne paida ki...",i:"Har shar, hasad aur jadoo se hifazat ki dua hai."},
-{n:"Surah An-Nas",c:3,a:"قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ مَلِكِ النَّاسِ ۙ اِلٰهِ النَّاسِ ۙ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۙ الَّذِىْ يُوَسْوِسُ فِىْ صُدُوْرِ النَّاسِ ۙ مِنَ الْجِنَّةِ وَالنَّاسِ",u:"Keh dijiye: Main logon ke Rab ki panah mangta hun, logon ke Badshah ki, logon ke Mabood ki, waswasa dalne wale ke shar se...",i:"Shaitan ke waswason se hifazat ki dua hai."},
-{n:"Sayyid-ul-Istighfar",c:1,a:"اَللّٰهُمَّ اَنْتَ رَبِّىْ لَآ اِلٰهَ اِلَّآ اَنْتَ، خَلَقْتَنِىْ وَاَنَا عَبْدُكَ، وَاَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَىَّ، وَاَبُوْءُ لَكَ بِذَنْبِىْ فَاغْفِرْلِىْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ",u:"Aye Allah! Tu mera Rab hai, tere siwa koi mabood nahi. Tu ne mujhe paida kiya aur main tera banda hun...",i:"Istighfar ka sardar hai. Jo yaqeen se subah parhe aur us din mar jaye, Jannat mein jayega; jo shaam parhe aur raat ko mar jaye, woh bhi Jannati hai. (Bukhari)"},
-{n:"Subah ki Dua (Allahumma bika asbahna)",c:1,a:"اَللّٰهُمَّ بِكَ اَصْبَحْنَا، وَبِكَ اَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَاِلَيْكَ النُّشُوْرُ",u:"Aye Allah! Tere hi hukm se hum ne subah ki, tere hi hukm se shaam ki, tere hi hukm se jeete hain aur tere hi hukm se marte hain, aur teri hi taraf uth kar jana hai.",i:"Nabi ﷺ subah ye dua parha karte thay. (Tirmizi)"},
-{n:"Asbahna wa asbahal mulku lillah",c:1,a:"اَصْبَحْنَا وَاَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",u:"Hum ne subah ki aur saari badshahat Allah ki hai, tamam tareef Allah ke liye hai, Allah ke siwa koi mabood nahi, woh akela hai...",i:"Subah ki masnoon dua, Allah ki badshahat aur wahdaniyat ka iqrar hai. (Muslim)"},
-{n:"Hasbiyallah",c:7,a:"حَسْبِىَ اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَلَيْهِ تَوَكَّلْتُ ۚ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ",u:"Mujhe Allah kafi hai, us ke siwa koi mabood nahi, main ne usi par bharosa kiya, aur woh Arsh-e-Azeem ka Rab hai.",i:"Jo subah shaam saat martaba parhe, Allah us ke duniya aur aakhirat ke tamam ghamon mein kafi ho jata hai. (Abu Dawud)"},
-{n:"Bismillahillazi la yadurru",c:3,a:"بِسْمِ اللّٰهِ الَّذِىْ لَا يَضُرُّ مَعَ اسْمِهٖ شَىْءٌ فِى الْاَرْضِ وَلَا فِى السَّمَآءِ، وَهُوَ السَّمِيْعُ الْعَلِيْمُ",u:"Allah ke naam ke saath, jis ke naam ke saath zameen aur aasman ki koi cheez nuqsan nahi de sakti, aur woh sunne wala, janne wala hai.",i:"Jo subah shaam teen martaba parhe, use koi cheez nuqsan nahi degi. (Abu Dawud, Tirmizi)"},
-{n:"Radheetu billahi Rabba",c:3,a:"رَضِيْتُ بِاللّٰهِ رَبًّا، وَبِالْاِسْلَامِ دِيْنًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",u:"Main Allah ke Rab hone par, Islam ke deen hone par, aur Muhammad ﷺ ke Nabi hone par raazi hun.",i:"Jo subah shaam teen martaba parhe, Qayamat ke din Allah use raazi karega. (Tirmizi)"},
-{n:"Subhanallahi wa bihamdihi",c:100,a:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ",u:"Allah paak hai aur usi ki tareef hai.",i:"Jo roz sau martaba parhe, us ke gunah maaf kar diye jate hain chahe samandar ke jhaag ke barabar hon. (Bukhari, Muslim)"},
-{n:"La ilaha illallah wahdahu",c:10,a:"لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",u:"Allah ke siwa koi mabood nahi, woh akela hai, us ka koi shareek nahi, badshahat usi ki hai aur tareef usi ke liye hai, aur woh har cheez par qadir hai.",i:"Das martaba parhne par das ghulam azad karne ka sawab, sau nekiyan aur shaitan se hifazat milti hai. (Bukhari, Muslim)"},
-{n:"Allahumma inni as'aluka ilman nafi'a",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",u:"Aye Allah! Main tujh se nafa dene wala ilm, paak rizq aur qabool hone wala amal mangta hun.",i:"Nabi ﷺ Fajr ki namaz ke baad ye dua parha karte thay. (Ibn Majah)"},
-{n:"A'uzu bikalimatillahit-tammat",c:3,a:"اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ",u:"Main Allah ke mukammal kalimaat ki panah mangta hun, har us cheez ke shar se jo us ne paida ki.",i:"Jo shaam ko parhe, raat bhar zehreeli cheez nuqsan nahi degi. (Muslim)"}
-]},
-sham:{title:"Shaam ke Azkaar",icon:"🌇",desc:"Asr/Maghrib ke baad parhne wale masnoon azkaar",items:[
-{n:"Ayat-ul-Kursi",c:1,a:"اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ ۚ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۚ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۖ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِىُّ الْعَظِيْمُ",u:"Allah, us ke siwa koi mabood nahi, woh Zinda hai, sab ko qayam rakhne wala hai...",i:"Jo shaam ko parhe, subah tak Allah ki hifazat mein rehta hai."},
-{n:"Surah Al-Ikhlas, Al-Falaq, An-Nas",c:3,a:"قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ اَللّٰهُ الصَّمَدُ ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",u:"Teenon suratein teen teen martaba parhein.",i:"Har cheez se kifayat karti hain. (Abu Dawud, Tirmizi)"},
-{n:"Sayyid-ul-Istighfar",c:1,a:"اَللّٰهُمَّ اَنْتَ رَبِّىْ لَآ اِلٰهَ اِلَّآ اَنْتَ، خَلَقْتَنِىْ وَاَنَا عَبْدُكَ، وَاَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَىَّ، وَاَبُوْءُ لَكَ بِذَنْبِىْ فَاغْفِرْلِىْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ",u:"Aye Allah! Tu mera Rab hai, tere siwa koi mabood nahi...",i:"Jo yaqeen se shaam parhe aur raat ko mar jaye, Jannat mein jayega. (Bukhari)"},
-{n:"Shaam ki Dua (Allahumma bika amsayna)",c:1,a:"اَللّٰهُمَّ بِكَ اَمْسَيْنَا، وَبِكَ اَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَاِلَيْكَ الْمَصِيْرُ",u:"Aye Allah! Tere hi hukm se hum ne shaam ki, tere hi hukm se subah ki, tere hi hukm se jeete hain aur tere hi hukm se marte hain, aur teri hi taraf lautna hai.",i:"Nabi ﷺ shaam ko ye dua parha karte thay. (Tirmizi)"},
-{n:"Amsayna wa amsal mulku lillah",c:1,a:"اَمْسَيْنَا وَاَمْسَى الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",u:"Hum ne shaam ki aur saari badshahat Allah ki hai, tamam tareef Allah ke liye hai...",i:"Shaam ki masnoon dua hai. (Muslim)"},
-{n:"Hasbiyallah",c:7,a:"حَسْبِىَ اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَلَيْهِ تَوَكَّلْتُ ۚ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ",u:"Mujhe Allah kafi hai, us ke siwa koi mabood nahi...",i:"Saat martaba parhne par Allah tamam ghamon mein kafi ho jata hai. (Abu Dawud)"},
-{n:"Bismillahillazi la yadurru",c:3,a:"بِسْمِ اللّٰهِ الَّذِىْ لَا يَضُرُّ مَعَ اسْمِهٖ شَىْءٌ فِى الْاَرْضِ وَلَا فِى السَّمَآءِ، وَهُوَ السَّمِيْعُ الْعَلِيْمُ",u:"Allah ke naam ke saath, jis ke naam ke saath koi cheez nuqsan nahi de sakti...",i:"Teen martaba parhne par koi cheez nuqsan nahi degi. (Abu Dawud)"},
-{n:"A'uzu bikalimatillahit-tammat",c:3,a:"اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ",u:"Main Allah ke mukammal kalimaat ki panah mangta hun, har makhlooq ke shar se.",i:"Raat bhar zehreeli cheezon se hifazat hoti hai. (Muslim)"},
-{n:"Subhanallahi wa bihamdihi",c:100,a:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ",u:"Allah paak hai aur usi ki tareef hai.",i:"Sau martaba parhne par gunah maaf ho jate hain. (Bukhari, Muslim)"},
-{n:"Allahumma inni amsaytu ushhiduka",c:4,a:"اَللّٰهُمَّ اِنِّىْ اَمْسَيْتُ اُشْهِدُكَ، وَاُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَآئِكَتَكَ، وَجَمِيْعَ خَلْقِكَ، اَنَّكَ اَنْتَ اللّٰهُ لَآ اِلٰهَ اِلَّآ اَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ، وَاَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُوْلُكَ",u:"Aye Allah! Main ne shaam ki, tujhe gawah banata hun, tere Arsh uthane walon ko, tere farishton ko aur teri saari makhlooq ko gawah banata hun ke tu hi Allah hai...",i:"Chaar martaba parhne par Allah us ke jism ko aag par haram kar deta hai. (Abu Dawud)"}
-]},
-munajat:{title:"Munajaat — Qur'ani Duayein",icon:"🤲",desc:"Qur'an-e-Kareem mein ambiya aur momineen ki duayein",items:[
-{n:"Rabbana aatina fid-dunya hasanah",c:1,a:"رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",u:"Aye hamare Rab! Humein duniya mein bhi bhalai de aur aakhirat mein bhi bhalai de, aur humein aag ke azaab se bacha. (Al-Baqarah: 201)",i:"Nabi ﷺ sab se zyada ye dua manga karte thay. (Bukhari, Muslim)"},
-{n:"Hazrat Adam (A.S) ki Dua",c:1,a:"رَبَّنَا ظَلَمْنَآ اَنْفُسَنَا وَاِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخٰسِرِيْنَ",u:"Aye hamare Rab! Hum ne apni jaanon par zulm kiya, aur agar tu ne humein na bakhsha aur hum par reham na kiya to hum zaroor nuqsan uthane walon mein se ho jayenge. (Al-A'raf: 23)",i:"Tauba ki sab se pehli aur behtareen dua hai."},
-{n:"Hazrat Yunus (A.S) ki Dua",c:1,a:"لَّآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ ۖ اِنِّىْ كُنْتُ مِنَ الظّٰلِمِيْنَ",u:"Tere siwa koi mabood nahi, tu paak hai, beshak main hi zalimon mein se tha. (Al-Anbiya: 87)",i:"Jo Musalman kisi museebat mein ye dua parhe, Allah us ki dua qabool farmata hai. (Tirmizi)"},
-{n:"Hazrat Zakariya (A.S) ki Dua",c:1,a:"رَبِّ لَا تَذَرْنِىْ فَرْدًا وَّاَنْتَ خَيْرُ الْوٰرِثِيْنَ",u:"Aye mere Rab! Mujhe akela na chhor, aur tu sab se behtar waris hai. (Al-Anbiya: 89)",i:"Aulad aur tanhaai door karne ki dua hai."},
-{n:"Hazrat Musa (A.S) ki Dua",c:1,a:"رَبِّ اشْرَحْ لِىْ صَدْرِىْ ۙ وَيَسِّرْ لِىْ اَمْرِىْ ۙ وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِىْ ۙ يَفْقَهُوْا قَوْلِىْ",u:"Aye mere Rab! Mera seena khol de, mera kaam aasan kar de, aur meri zuban ki girah khol de taake log meri baat samajh saken. (Ta-Ha: 25-28)",i:"Ilm, bayan aur mushkil kaam aasan hone ki dua hai."},
-{n:"Hazrat Ibrahim (A.S) ki Dua",c:1,a:"رَبِّ اجْعَلْنِىْ مُقِيْمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِىْ ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",u:"Aye mere Rab! Mujhe namaz qayam karne wala bana aur meri aulad ko bhi. Aye hamare Rab! Aur meri dua qabool farma. (Ibrahim: 40)",i:"Apne aur aulad ke liye namaz ki pabandi ki dua hai."},
-{n:"Walidain ke liye Dua",c:1,a:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِىْ صَغِيْرًا",u:"Aye mere Rab! Un dono (walidain) par reham farma jaisa unhon ne bachpan mein mujhe pala. (Al-Isra: 24)",i:"Walidain ke haq mein sab se behtareen Qur'ani dua hai."},
-{n:"Ilm mein izafe ki Dua",c:1,a:"رَّبِّ زِدْنِىْ عِلْمًا",u:"Aye mere Rab! Mere ilm mein izafa farma. (Ta-Ha: 114)",i:"Allah ne Nabi ﷺ ko ilm mein izafe ki dua mangne ka hukm diya."},
-{n:"Sabr aur sabit qadmi ki Dua",c:1,a:"رَبَّنَآ اَفْرِغْ عَلَيْنَا صَبْرًا وَّثَبِّتْ اَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكٰفِرِيْنَ",u:"Aye hamare Rab! Hum par sabr undel de, hamare qadam jama de aur kafir qaum par hamari madad farma. (Al-Baqarah: 250)",i:"Mushkil aur aazmaish mein sabr ki dua hai."},
-{n:"Dil ki hidayat ki Dua",c:1,a:"رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ اِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَّدُنْكَ رَحْمَةً ۚ اِنَّكَ اَنْتَ الْوَهَّابُ",u:"Aye hamare Rab! Hidayat dene ke baad hamare dilon ko tedha na kar, aur humein apne paas se rehmat ata farma, beshak tu hi bohat dene wala hai. (Aal-e-Imran: 8)",i:"Imaan par isteqamat ki dua hai."},
-{n:"Ashab-e-Kahf ki Dua",c:1,a:"رَبَّنَآ اٰتِنَا مِنْ لَّدُنْكَ رَحْمَةً وَّهَيِّئْ لَنَا مِنْ اَمْرِنَا رَشَدًا",u:"Aye hamare Rab! Humein apne paas se rehmat ata farma aur hamare muamle mein hamare liye bhalai ka raasta tayyar kar de. (Al-Kahf: 10)",i:"Har muamle mein rehmat aur sahi raaste ki dua hai."},
-{n:"Hazrat Ayyub (A.S) ki Dua",c:1,a:"اَنِّىْ مَسَّنِىَ الضُّرُّ وَاَنْتَ اَرْحَمُ الرّٰحِمِيْنَ",u:"Mujhe takleef pohanchi hai aur tu sab reham karne walon se zyada reham karne wala hai. (Al-Anbiya: 83)",i:"Bimari aur takleef mein shifa ki dua hai."}
-]},
-rozmarra:{title:"Rozmarra ki Duayein",icon:"☀️",desc:"Khana, sona, safar, ghar aur har kaam ki masnoon duayein",items:[
-{n:"Khana khane se pehle",c:1,a:"بِسْمِ اللّٰهِ وَعَلٰى بَرَكَةِ اللّٰهِ",u:"Allah ke naam se aur Allah ki barkat par (khata hun).",i:"Bismillah parhne se shaitan khane mein shareek nahi hota. (Muslim)"},
-{n:"Khana khane ke baad",c:1,a:"اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ",u:"Tamam tareef Allah ke liye hai jis ne humein khilaya, pilaya aur Musalman banaya.",i:"Nabi ﷺ khane ke baad ye dua parha karte thay. (Abu Dawud)"},
-{n:"Sone se pehle",c:1,a:"اَللّٰهُمَّ بِاسْمِكَ اَمُوْتُ وَاَحْيَا",u:"Aye Allah! Tere naam ke saath marta hun aur jeeta hun.",i:"Nabi ﷺ sone se pehle ye dua parhte thay. (Bukhari)"},
-{n:"Neend se jaagne par",c:1,a:"اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَحْيَانَا بَعْدَ مَآ اَمَاتَنَا وَاِلَيْهِ النُّشُوْرُ",u:"Tamam tareef Allah ke liye hai jis ne humein marne (neend) ke baad zinda kiya, aur usi ki taraf uth kar jana hai.",i:"Jaagne ki masnoon dua hai. (Bukhari)"},
-{n:"Ghar se nikalte waqt",c:1,a:"بِسْمِ اللّٰهِ، تَوَكَّلْتُ عَلَى اللّٰهِ، وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",u:"Allah ke naam se, main ne Allah par bharosa kiya, aur gunah se bachne aur neki ki taqat Allah hi se hai.",i:"Jo ye parhe, use kaha jata hai: tu kifayat kiya gaya, hifazat kiya gaya, aur shaitan us se door ho jata hai. (Abu Dawud)"},
-{n:"Ghar mein dakhil hote waqt",c:1,a:"بِسْمِ اللّٰهِ وَلَجْنَا، وَبِسْمِ اللّٰهِ خَرَجْنَا، وَعَلٰى رَبِّنَا تَوَكَّلْنَا",u:"Allah ke naam se hum dakhil hue, Allah ke naam se nikle, aur apne Rab par bharosa kiya.",i:"Ghar mein barkat aur shaitan se hifazat hoti hai. (Abu Dawud)"},
-{n:"Masjid mein dakhil hote waqt",c:1,a:"اَللّٰهُمَّ افْتَحْ لِىْ اَبْوَابَ رَحْمَتِكَ",u:"Aye Allah! Mere liye apni rehmat ke darwaze khol de.",i:"Masjid mein dakhil hone ki masnoon dua hai. (Muslim)"},
-{n:"Masjid se nikalte waqt",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ مِنْ فَضْلِكَ",u:"Aye Allah! Main tujh se tere fazl ka sawal karta hun.",i:"Masjid se nikalne ki masnoon dua hai. (Muslim)"},
-{n:"Safar ki Dua",c:1,a:"سُبْحَانَ الَّذِىْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ ۙ وَاِنَّآ اِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ",u:"Paak hai woh zaat jis ne is sawari ko hamare qaboo mein kar diya, halanke hum is ko qaboo karne wale na thay, aur beshak hum apne Rab ki taraf lautne wale hain.",i:"Safar mein hifazat aur barkat ki dua hai. (Muslim)"},
-{n:"Bimari mein Shifa ki Dua",c:1,a:"اَللّٰهُمَّ رَبَّ النَّاسِ، اَذْهِبِ الْبَاْسَ، اِشْفِ اَنْتَ الشَّافِىْ، لَا شِفَآءَ اِلَّا شِفَآؤُكَ، شِفَآءً لَّا يُغَادِرُ سَقَمًا",u:"Aye Allah! Logon ke Rab! Takleef door kar de, shifa de, tu hi shifa dene wala hai, teri shifa ke siwa koi shifa nahi, aisi shifa de jo koi bimari na chhore.",i:"Nabi ﷺ bimar ke liye ye dua parha karte thay. (Bukhari, Muslim)"},
-{n:"Pareshani aur Gham ki Dua",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",u:"Aye Allah! Main teri panah mangta hun gham aur pareshani se, aajzi aur susti se, bukhl aur buzdili se, qarz ke bojh aur logon ke ghalbe se.",i:"Gham, qarz aur susti se panah ki masnoon dua hai. (Bukhari)"},
-{n:"Qarz se nijaat ki Dua",c:1,a:"اَللّٰهُمَّ اكْفِنِىْ بِحَلَالِكَ عَنْ حَرَامِكَ، وَاَغْنِنِىْ بِفَضْلِكَ عَمَّنْ سِوَاكَ",u:"Aye Allah! Mujhe apne halal se haram se kafi kar de, aur apne fazl se apne siwa sab se be-niyaz kar de.",i:"Agar pahaar ke barabar qarz ho to bhi Allah ada kar dega. (Tirmizi)"},
-{n:"Barish ki Dua",c:1,a:"اَللّٰهُمَّ صَيِّبًا نَافِعًا",u:"Aye Allah! Nafa dene wali barish barsa.",i:"Barish dekh kar Nabi ﷺ ye dua parhte thay. (Bukhari)"},
-{n:"Aaina dekhne ki Dua",c:1,a:"اَللّٰهُمَّ اَنْتَ حَسَّنْتَ خَلْقِىْ فَحَسِّنْ خُلُقِىْ",u:"Aye Allah! Tu ne meri soorat achi banayi, pas mere akhlaq bhi ache bana de.",i:"Aaina dekhne ki masnoon dua hai. (Ahmad)"},
-{n:"Chheenk par (Alhamdulillah)",c:1,a:"اَلْحَمْدُ لِلّٰهِ",u:"Tamam tareef Allah ke liye hai.",i:"Chheenkne wala Alhamdulillah kahe, sunne wala Yarhamukallah kahe. (Bukhari)"},
-{n:"Wuzu ke baad ki Dua",c:1,a:"اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ، اَللّٰهُمَّ اجْعَلْنِىْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِىْ مِنَ الْمُتَطَهِّرِيْنَ",u:"Main gawahi deta hun ke Allah ke siwa koi mabood nahi, woh akela hai, aur Muhammad ﷺ us ke bande aur Rasool hain. Aye Allah! Mujhe tauba karne walon aur paak rehne walon mein bana de.",i:"Jo wuzu ke baad ye parhe, Jannat ke aathon darwaze us ke liye khul jate hain. (Muslim, Tirmizi)"}
-]},
-darood:{title:"Darood-o-Salam",icon:"🕌",desc:"Nabi Kareem ﷺ par darood bhejne ki fazeelat aur alfaz",items:[
-{n:"Darood-e-Ibrahimi",c:1,a:"اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ",u:"Aye Allah! Muhammad ﷺ aur Aal-e-Muhammad par rehmat nazil farma, jaisa tu ne Ibrahim (A.S) aur Aal-e-Ibrahim par rehmat nazil farmayi...",i:"Namaz mein parha jane wala sab se afzal darood hai. (Bukhari, Muslim)"},
-{n:"Mukhtasar Darood",c:100,a:"صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ",u:"Allah un par rehmat aur salamti nazil farmaye.",i:"Jo ek martaba darood bheje, Allah us par das rehmatein nazil farmata hai. (Muslim)"},
-{n:"Jummay ke din Darood",c:100,a:"اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ",u:"Aye Allah! Hamare Sardar Muhammad ﷺ par rehmat, salamti aur barkat nazil farma.",i:"Jummay ke din kasrat se darood parho, tumhara darood mujh par pesh kiya jata hai. (Abu Dawud)"},
-{n:"Subah Shaam Darood",c:10,a:"اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ",u:"Aye Allah! Muhammad ﷺ aur Aal-e-Muhammad par rehmat nazil farma.",i:"Jo subah shaam das das martaba darood parhe, Qayamat ke din meri shafa'at payega. (Tabarani)"}
-]},
-tasbeeh:{title:"Tasbeeh-o-Zikr",icon:"📿",desc:"Rozana ke asaan aur azeem sawab wale azkaar, counter ke saath",items:[
-{n:"Subhanallah",c:100,a:"سُبْحَانَ اللّٰهِ",u:"Allah paak hai.",i:"Do kalme zuban par halke, meezan mein bhari aur Rahman ko mehboob hain: Subhanallahi wa bihamdihi, Subhanallahil Azeem. (Bukhari, Muslim)"},
-{n:"Alhamdulillah",c:100,a:"اَلْحَمْدُ لِلّٰهِ",u:"Tamam tareef Allah ke liye hai.",i:"Alhamdulillah meezan ko bhar deta hai. (Muslim)"},
-{n:"Allahu Akbar",c:100,a:"اَللّٰهُ اَكْبَرُ",u:"Allah sab se bara hai.",i:"Namaz ke baad 33 martaba Subhanallah, Alhamdulillah, Allahu Akbar parhne se gunah maaf ho jate hain. (Muslim)"},
-{n:"La ilaha illallah",c:100,a:"لَآ اِلٰهَ اِلَّا اللّٰهُ",u:"Allah ke siwa koi mabood nahi.",i:"Sab se afzal zikr La ilaha illallah hai. (Tirmizi)"},
-{n:"Astaghfirullah",c:100,a:"اَسْتَغْفِرُ اللّٰهَ",u:"Main Allah se bakhshish mangta hun.",i:"Nabi ﷺ rozana sau martaba istighfar karte thay. (Muslim)"},
-{n:"Subhanallahi wa bihamdihi, Subhanallahil Azeem",c:100,a:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ، سُبْحَانَ اللّٰهِ الْعَظِيْمِ",u:"Allah paak hai aur usi ki tareef hai, Allah paak hai jo azeem hai.",i:"Zuban par halke, meezan mein bhari, Rahman ko mehboob do kalme. (Bukhari, Muslim)"},
-{n:"La hawla wa la quwwata illa billah",c:100,a:"لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",u:"Gunah se bachne aur neki ki taqat Allah hi se hai.",i:"Ye Jannat ke khazanon mein se ek khazana hai. (Bukhari, Muslim)"},
-{n:"Hasbunallah wa ni'mal wakeel",c:100,a:"حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ",u:"Allah humein kafi hai aur woh behtareen kaarsaz hai.",i:"Museebat mein Hazrat Ibrahim (A.S) aur Nabi ﷺ ne ye kalma parha. (Bukhari)"}
-]}
-,
-namaz:{title:"Namaz ki Duayein",icon:"🧎",desc:"Wuzu, namaz aur namaz ke baad ke azkaar",items:[
-{n:"Sana (Subhanakallahumma)",c:1,a:"سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",u:"Aye Allah! Tu paak hai aur teri tareef hai, tera naam barkat wala hai, teri shaan buland hai, aur tere siwa koi mabood nahi.",i:"Namaz ki ibtida mein parhi jane wali sana hai. (Muslim)"},
-{n:"Ruku ki Tasbeeh",c:3,a:"سُبْحَانَ رَبِّىَ الْعَظِيْمِ",u:"Mera Rab paak hai jo azeem hai.",i:"Ruku mein kam az kam teen martaba parhna masnoon hai. (Abu Dawud)"},
-{n:"Sajday ki Tasbeeh",c:3,a:"سُبْحَانَ رَبِّىَ الْاَعْلٰى",u:"Mera Rab paak hai jo sab se buland hai.",i:"Sajday mein banda Allah ke sab se qareeb hota hai, kasrat se dua karein. (Muslim)"},
-{n:"Attahiyyat (Tashahhud)",c:1,a:"اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِىُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",u:"Tamam qawli, badni aur mali ibadatein Allah ke liye hain. Aye Nabi! Aap par salam, Allah ki rehmat aur barkatein hon...",i:"Namaz ke qa'day mein parha jata hai. (Bukhari, Muslim)"},
-{n:"Namaz ke baad Astaghfirullah",c:3,a:"اَسْتَغْفِرُ اللّٰهَ",u:"Main Allah se bakhshish mangta hun.",i:"Nabi ﷺ namaz ke baad teen martaba istighfar karte thay. (Muslim)"},
-{n:"Namaz ke baad Tasbeeh-e-Fatima",c:33,a:"سُبْحَانَ اللّٰهِ، اَلْحَمْدُ لِلّٰهِ، اَللّٰهُ اَكْبَرُ",u:"Allah paak hai, tamam tareef Allah ke liye hai, Allah sab se bara hai. (Har ek 33 martaba)",i:"Har namaz ke baad parhne se gunah maaf ho jate hain. (Muslim)"},
-{n:"Ayat-ul-Kursi namaz ke baad",c:1,a:"اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ",u:"Allah, us ke siwa koi mabood nahi, woh Zinda hai, sab ko qayam rakhne wala hai... (mukammal Ayat-ul-Kursi parhein)",i:"Jo har farz namaz ke baad parhe, Jannat mein dakhil hone se sirf maut rok hai. (Nasai)"},
-{n:"Allahumma a'inni ala zikrika",c:1,a:"اَللّٰهُمَّ اَعِنِّىْ عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",u:"Aye Allah! Apne zikr, shukr aur achi ibadat par meri madad farma.",i:"Nabi ﷺ ne Hazrat Muaz (R.A) ko har namaz ke baad parhne ki wasiyat ki. (Abu Dawud)"}
-]},
-quran:{title:"Qur'an ki Suratein",icon:"📖",desc:"Fazeelat wali suratein aur un ki ahmiyat",items:[
-{n:"Surah Al-Fatiha",c:1,a:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ الرَّحْمٰنِ الرَّحِيْمِ ۙ مٰلِكِ يَوْمِ الدِّيْنِ ۙ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۙ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ",u:"Tamam tareef Allah ke liye hai jo tamam jahanon ka Rab hai, nihayat meharban, reham wala, roz-e-jaza ka malik. Hum teri hi ibadat karte hain aur tujh hi se madad mangte hain. Humein seedha raasta dikha...",i:"Qur'an ki sab se azeem surat, Umm-ul-Kitab, har namaz ki har rakat mein farz hai. (Bukhari)"},
-{n:"Surah Al-Mulk",c:1,a:"تَبَارَكَ الَّذِىْ بِیَدِهِ الْمُلْكُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",u:"Barkat wala hai woh jis ke haath mein badshahat hai aur woh har cheez par qadir hai... (mukammal surat parhein)",i:"Jo raat ko parhe, ye surat qabar ke azaab se shafa'at karegi. (Tirmizi)"},
-{n:"Surah Ya-Sin",c:1,a:"يٰسٓ ۚ وَالْقُرْاٰنِ الْحَكِيْمِ ۙ اِنَّكَ لَمِنَ الْمُرْسَلِيْنَ",u:"Ya Sin. Hikmat wale Qur'an ki qasam, beshak aap rasoolon mein se hain... (mukammal surat parhein)",i:"Surah Ya-Sin Qur'an ka dil hai. (Tirmizi)"},
-{n:"Surah Al-Kahf (Jummay ko)",c:1,a:"اَلْحَمْدُ لِلّٰهِ الَّذِىْٓ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتٰبَ وَلَمْ يَجْعَلْ لَّهٗ عِوَجًا",u:"Tamam tareef Allah ke liye hai jis ne apne bande par kitab nazil ki aur us mein koi tedh nahi rakhi... (mukammal surat parhein)",i:"Jo Jummay ko parhe, agle Jummay tak us ke liye noor roshan rehta hai. (Hakim)"},
-{n:"Surah Al-Baqarah ki aakhri do ayat",c:1,a:"اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَ ۚ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰئِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ",u:"Rasool us par imaan laya jo us ke Rab ki taraf se nazil hua aur momineen bhi. Sab Allah, us ke farishton, kitabon aur rasoolon par imaan laye... (Al-Baqarah: 285-286 mukammal parhein)",i:"Jo raat ko parhe, ye dono ayat us ke liye kafi ho jati hain. (Bukhari, Muslim)"},
-{n:"Surah Al-Waqi'ah",c:1,a:"اِذَا وَقَعَتِ الْوَاقِعَةُ ۙ لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ",u:"Jab woh waqia (Qayamat) waqe ho jayegi, us ke waqe hone mein koi jhoot nahi... (mukammal surat parhein)",i:"Jo har raat parhe, use kabhi faqa nahi hoga. (Bayhaqi)"}
-]},
-hifazat:{title:"Hifazat ki Duayein",icon:"🛡️",desc:"Har shar, nazar aur museebat se hifazat",items:[
-{n:"Nazar-e-bad se hifazat",c:1,a:"اُعِيْذُكُمَا بِكَلِمَاتِ اللّٰهِ التَّآمَّةِ، مِنْ كُلِّ شَيْطَانٍ وَّهَآمَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَّآمَّةٍ",u:"Main tum dono ko Allah ke mukammal kalimaat ki panah mein deta hun, har shaitan, zehreeli cheez aur nazar-e-bad se.",i:"Nabi ﷺ Hazrat Hasan aur Husain (R.A) ke liye ye dua parha karte thay. (Bukhari)"},
-{n:"Dushman ke shar se",c:1,a:"اَللّٰهُمَّ اِنَّا نَجْعَلُكَ فِىْ نُحُوْرِهِمْ، وَنَعُوْذُ بِكَ مِنْ شُرُوْرِهِمْ",u:"Aye Allah! Hum tujhe un (dushmanon) ke muqable mein karte hain aur un ke shar se teri panah mangte hain.",i:"Dushman se khauf ho to ye dua parhein. (Abu Dawud)"},
-{n:"Museebat mein Inna lillahi",c:1,a:"اِنَّا لِلّٰهِ وَاِنَّآ اِلَيْهِ رٰجِعُوْنَ، اَللّٰهُمَّ اْجُرْنِىْ فِىْ مُصِيْبَتِىْ وَاَخْلِفْ لِىْ خَيْرًا مِّنْهَا",u:"Beshak hum Allah ke hain aur usi ki taraf lautne wale hain. Aye Allah! Meri museebat mein mujhe ajar de aur mujhe is se behtar badla ata farma.",i:"Jo museebat mein parhe, Allah use ajar aur behtar badla deta hai. (Muslim)"},
-{n:"Buri qismat se panah",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنْ جَهْدِ الْبَلَآءِ، وَدَرَكِ الشَّقَآءِ، وَسُوْءِ الْقَضَآءِ، وَشَمَاتَةِ الْاَعْدَآءِ",u:"Aye Allah! Main teri panah mangta hun sakht museebat se, badbakhti ke pohanchne se, buri taqdeer se aur dushmanon ke khush hone se.",i:"Nabi ﷺ ye dua manga karte thay. (Bukhari, Muslim)"},
-{n:"Jadoo aur shar se (Mu'awwizat)",c:3,a:"قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ مِنْ شَرِّ مَا خَلَقَ",u:"Surah Al-Falaq aur Surah An-Nas teen teen martaba parhein.",i:"Har shar aur jadoo se hifazat ka behtareen zariya hain."}
-]},
-rizq:{title:"Rizq aur Barkat",icon:"💰",desc:"Halal rizq, barkat aur tangi se nijaat ki duayein",items:[
-{n:"Halal rizq ki Dua",c:1,a:"اَللّٰهُمَّ اكْفِنِىْ بِحَلَالِكَ عَنْ حَرَامِكَ، وَاَغْنِنِىْ بِفَضْلِكَ عَمَّنْ سِوَاكَ",u:"Aye Allah! Mujhe apne halal se haram se kafi kar de aur apne fazl se sab se be-niyaz kar de.",i:"Qarz aur tangi door karne ki dua hai. (Tirmizi)"},
-{n:"Subah ki barkat ki Dua",c:1,a:"اَللّٰهُمَّ بَارِكْ لِاُمَّتِىْ فِىْ بُكُوْرِهَا",u:"Aye Allah! Meri ummat ke liye un ki subah mein barkat ata farma.",i:"Nabi ﷺ ne subah ke waqt mein barkat ki dua ki. (Tirmizi)"},
-{n:"Istighfar se rizq",c:100,a:"اَسْتَغْفِرُ اللّٰهَ الَّذِىْ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ وَاَتُوْبُ اِلَيْهِ",u:"Main Allah se bakhshish mangta hun, jis ke siwa koi mabood nahi, woh Zinda hai, qayam rakhne wala hai, aur main usi ki taraf tauba karta hun.",i:"Kasrat-e-istighfar se Allah rizq, baarish aur aulad mein barkat deta hai. (Surah Nuh)"},
-{n:"Ya Razzaq ka wird",c:100,a:"يَا رَزَّاقُ",u:"Aye rizq dene wale!",i:"Allah ke naam Ar-Razzaq ke waseele se halal rizq ki dua karein."}
-]},
-ramadan:{title:"Ramadan aur Hajj",icon:"🌙",desc:"Roza, Laylatul Qadr, Hajj aur Umrah ki duayein",items:[
-{n:"Roza kholne ki Dua",c:1,a:"ذَهَبَ الظَّمَاُ وَابْتَلَّتِ الْعُرُوْقُ، وَثَبَتَ الْاَجْرُ اِنْ شَآءَ اللّٰهُ",u:"Pyaas chali gayi, ragein tar ho gayin, aur ajar sabit ho gaya, In Sha Allah.",i:"Iftar ke waqt ki masnoon dua hai. (Abu Dawud)"},
-{n:"Laylatul Qadr ki Dua",c:1,a:"اَللّٰهُمَّ اِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّىْ",u:"Aye Allah! Tu maaf karne wala hai, maafi ko pasand karta hai, pas mujhe maaf kar de.",i:"Hazrat Aisha (R.A) ko Nabi ﷺ ne Laylatul Qadr mein ye dua sikhayi. (Tirmizi)"},
-{n:"Talbiyah (Hajj/Umrah)",c:1,a:"لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، اِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ",u:"Hazir hun Aye Allah! Hazir hun. Hazir hun, tera koi shareek nahi, hazir hun. Beshak tamam tareef, nemat aur badshahat teri hi hai, tera koi shareek nahi.",i:"Hajj aur Umrah ka sab se azeem shiar hai. (Bukhari, Muslim)"},
-{n:"Rukn-e-Yamani ki Dua",c:1,a:"رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",u:"Aye hamare Rab! Humein duniya aur aakhirat mein bhalai de aur aag ke azaab se bacha.",i:"Tawaf mein Rukn-e-Yamani aur Hajar-e-Aswad ke darmiyan parhi jati hai. (Abu Dawud)"}
-]}
-
-,
-mishkat:{title:"Mishkat-ul-Masabih ki Duayein",icon:"📚",desc:"Kitab-ud-Da'wat (Hadees 2223-2504) se muntakhab masnoon duayein",items:[
-{n:"Karb aur takleef ki Dua (Mishkat 2417)",c:1,a:"لَآ اِلٰهَ اِلَّا اللّٰهُ الْعَظِيْمُ الْحَلِيْمُ، لَآ اِلٰهَ اِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيْمِ، لَآ اِلٰهَ اِلَّا اللّٰهُ رَبُّ السَّمٰوٰتِ وَرَبُّ الْاَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيْمِ",u:"Allah Azeem aur Haleem ke siwa koi mabood nahi, Arsh-e-Azeem ke Rab ke siwa koi mabood nahi, aasmanon, zameen aur Arsh-e-Kareem ke Rab ke siwa koi mabood nahi.",i:"Nabi ﷺ karb aur takleef ke waqt ye dua parha karte thay. (Muttafaq Alaih, Mishkat 2417)"},
-{n:"Ya Zal Jalali wal Ikram (Mishkat 2432)",c:1,a:"يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",u:"Aye jalal aur ikram wale!",i:"Nabi ﷺ ne farmaya: Teri dua qabool ho gayi, ab mang. (Tirmizi, Mishkat 2432)"},
-{n:"Afiyat ki Dua (Mishkat 2432)",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْعَافِيَةَ",u:"Aye Allah! Main tujh se afiyat mangta hun.",i:"Sabr mangne wale ko Nabi ﷺ ne afiyat mangne ki taleem di. (Tirmizi)"},
-{n:"Dua ki fazeelat (Mishkat)",c:1,a:"اَلدُّعَآءُ هُوَ الْعِبَادَةُ",u:"Dua hi ibadat hai.",i:"Nabi ﷺ ne farmaya: Dua hi ibadat hai, phir ayat parhi: Mujh se dua karo, main qabool karunga. (Tirmizi)"},
-{n:"Ism-e-Azam ki Dua",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ بِاَنِّىْ اَشْهَدُ اَنَّكَ اَنْتَ اللّٰهُ لَآ اِلٰهَ اِلَّآ اَنْتَ، اَلْاَحَدُ الصَّمَدُ، الَّذِىْ لَمْ يَلِدْ وَلَمْ يُوْلَدْ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",u:"Aye Allah! Main tujh se is waseele se mangta hun ke main gawahi deta hun tu hi Allah hai, tere siwa koi mabood nahi, tu akela, be-niyaz hai...",i:"Nabi ﷺ ne farmaya: Us ne Allah ke Ism-e-Azam se dua ki, jis se manga jaye to ata hota hai aur dua ki jaye to qabool hoti hai. (Tirmizi, Mishkat)"},
-{n:"Allahumma inni as'aluka bi anna lakal hamd",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ بِاَنَّ لَكَ الْحَمْدُ، لَآ اِلٰهَ اِلَّآ اَنْتَ، اَلْمَنَّانُ، بَدِيْعُ السَّمٰوٰتِ وَالْاَرْضِ، يَا ذَا الْجَلَالِ وَالْاِكْرَامِ، يَا حَىُّ يَا قَيُّوْمُ",u:"Aye Allah! Main tujh se mangta hun is liye ke tamam tareef teri hai, tere siwa koi mabood nahi, tu ehsan karne wala, aasmanon aur zameen ko ijaad karne wala hai, aye jalal-o-ikram wale, aye Zinda, aye Qayam rakhne wale.",i:"Ye bhi Ism-e-Azam wali dua hai. (Tirmizi, Mishkat)"},
-{n:"Gham door karne ki Dua (Mishkat)",c:1,a:"اَللّٰهُمَّ اِنِّىْ عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ اَمَتِكَ، نَاصِيَتِىْ بِيَدِكَ، مَاضٍ فِىَّ حُكْمُكَ، عَدْلٌ فِىَّ قَضَآؤُكَ، اَسْاَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهٖ نَفْسَكَ، اَوْ اَنْزَلْتَهٗ فِىْ كِتَابِكَ، اَوْ عَلَّمْتَهٗ اَحَدًا مِّنْ خَلْقِكَ، اَوِ اسْتَاْثَرْتَ بِهٖ فِىْ عِلْمِ الْغَيْبِ عِنْدَكَ، اَنْ تَجْعَلَ الْقُرْاٰنَ رَبِيْعَ قَلْبِىْ، وَنُوْرَ صَدْرِىْ، وَجَلَآءَ حُزْنِىْ، وَذَهَابَ هَمِّىْ",u:"Aye Allah! Main tera banda hun, tere bande ka beta hun, teri bandi ka beta hun, meri peshani tere haath mein hai...",i:"Jo gham mein ye dua parhe, Allah us ka gham door karke khushi ata farmata hai. (Ahmad, Mishkat)"},
-{n:"Allahumma rahmataka arju",c:1,a:"اَللّٰهُمَّ رَحْمَتَكَ اَرْجُوْ، فَلَا تَكِلْنِىْ اِلٰى نَفْسِىْ طَرْفَةَ عَيْنٍ، وَاَصْلِحْ لِىْ شَاْنِىْ كُلَّهٗ، لَآ اِلٰهَ اِلَّآ اَنْتَ",u:"Aye Allah! Main teri rehmat ka umeedwar hun, mujhe palak jhapakne ke barabar bhi mere nafs ke hawale na kar, aur mere tamam muamlat durust farma, tere siwa koi mabood nahi.",i:"Museebat zada ke liye Nabi ﷺ ki sikhayi dua hai. (Abu Dawud, Mishkat)"},
-{n:"La ilaha illa anta, Subhanaka (Mishkat)",c:1,a:"لَآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ اِنِّىْ كُنْتُ مِنَ الظّٰلِمِيْنَ",u:"Tere siwa koi mabood nahi, tu paak hai, beshak main zalimon mein se tha.",i:"Hazrat Yunus (A.S) ki dua, jo Musalman museebat mein parhe Allah qabool farmata hai. (Tirmizi, Mishkat)"},
-{n:"Allahumma inni a'uzu bika minal baras",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُوْنِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الْاَسْقَامِ",u:"Aye Allah! Main teri panah mangta hun bars, pagalpan, korh aur buri bimariyon se.",i:"Nabi ﷺ buri bimariyon se panah manga karte thay. (Abu Dawud, Mishkat)"},
-{n:"Allahumma aafini fi badani",c:3,a:"اَللّٰهُمَّ عَافِنِىْ فِىْ بَدَنِىْ، اَللّٰهُمَّ عَافِنِىْ فِىْ سَمْعِىْ، اَللّٰهُمَّ عَافِنِىْ فِىْ بَصَرِىْ، لَآ اِلٰهَ اِلَّآ اَنْتَ",u:"Aye Allah! Mere badan mein afiyat de, meri sama'at mein afiyat de, meri basarat mein afiyat de, tere siwa koi mabood nahi.",i:"Subah shaam teen martaba parhne ki masnoon dua hai. (Abu Dawud, Mishkat)"},
-{n:"Allahumma inni as'alukal afwa wal afiyah",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِى الدُّنْيَا وَالْاٰخِرَةِ",u:"Aye Allah! Main tujh se duniya aur aakhirat mein maafi aur afiyat mangta hun.",i:"Hazrat Abbas (R.A) ko Nabi ﷺ ne afiyat mangne ki taleem di. (Tirmizi, Mishkat)"},
-{n:"Ya Muqallibal quloob",c:1,a:"يَا مُقَلِّبَ الْقُلُوْبِ ثَبِّتْ قَلْبِىْ عَلٰى دِيْنِكَ",u:"Aye dilon ko pherne wale! Mere dil ko apne deen par sabit rakh.",i:"Nabi ﷺ sab se zyada ye dua manga karte thay. (Tirmizi, Mishkat)"},
-{n:"Allahumma musarrifal quloob",c:1,a:"اَللّٰهُمَّ مُصَرِّفَ الْقُلُوْبِ صَرِّفْ قُلُوْبَنَا عَلٰى طَاعَتِكَ",u:"Aye Allah! Dilon ko pherne wale! Hamare dilon ko apni ita'at ki taraf pher de.",i:"Dil ki isteqamat ki masnoon dua hai. (Muslim, Mishkat)"},
-{n:"Allahumma inni a'uzu bika min ilmin la yanfa'",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنْ عِلْمٍ لَّا يَنْفَعُ، وَمِنْ قَلْبٍ لَّا يَخْشَعُ، وَمِنْ نَفْسٍ لَّا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَّا يُسْتَجَابُ لَهَا",u:"Aye Allah! Main teri panah mangta hun us ilm se jo nafa na de, us dil se jo na dare, us nafs se jo sair na ho, aur us dua se jo qabool na ho.",i:"Nabi ﷺ ki masnoon panah wali dua hai. (Muslim, Mishkat)"},
-{n:"Allahumma atina fi dunya (Mishkat)",c:1,a:"رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",u:"Aye hamare Rab! Humein duniya aur aakhirat mein bhalai de aur aag ke azaab se bacha.",i:"Nabi ﷺ ki sab se zyada mangi jane wali dua. (Bukhari, Muslim, Mishkat)"},
-{n:"Allahumma inni as'aluka minal khairi kullih",c:1,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ مِنَ الْخَيْرِ كُلِّهٖ عَاجِلِهٖ وَاٰجِلِهٖ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ اَعْلَمْ، وَاَعُوْذُ بِكَ مِنَ الشَّرِّ كُلِّهٖ عَاجِلِهٖ وَاٰجِلِهٖ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ اَعْلَمْ",u:"Aye Allah! Main tujh se tamam bhalai mangta hun, jald wali bhi aur dair wali bhi, jo main janta hun aur jo nahi janta, aur tamam burai se teri panah mangta hun...",i:"Hazrat Aisha (R.A) ko Nabi ﷺ ne jame' dua sikhayi. (Ibn Majah, Mishkat)"},
-{n:"Allahumma inni as'alukal jannah",c:3,a:"اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْجَنَّةَ، وَاَعُوْذُ بِكَ مِنَ النَّارِ",u:"Aye Allah! Main tujh se Jannat mangta hun aur aag se teri panah mangta hun.",i:"Jo teen martaba Jannat mange, Jannat kehti hai: Aye Allah! Use Jannat mein dakhil kar. (Tirmizi, Mishkat)"},
-{n:"Allahumma ajirni minan nar",c:7,a:"اَللّٰهُمَّ اَجِرْنِىْ مِنَ النَّارِ",u:"Aye Allah! Mujhe aag se bacha.",i:"Fajr aur Maghrib ke baad saat martaba parhne par aag se hifazat likhi jati hai. (Abu Dawud, Mishkat)"},
-{n:"Subhanallahi wa bihamdihi adada khalqih",c:3,a:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ عَدَدَ خَلْقِهٖ، وَرِضَا نَفْسِهٖ، وَزِنَةَ عَرْشِهٖ، وَمِدَادَ كَلِمَاتِهٖ",u:"Allah paak hai aur usi ki tareef hai, us ki makhlooq ki tadaad ke barabar, us ki raza ke barabar, us ke Arsh ke wazan ke barabar aur us ke kalimaat ki siyahi ke barabar.",i:"Ye kalma teen martaba parhna lambi tasbeeh se bhari hai. (Muslim, Mishkat)"}
-]}
-
+ "subah": {
+  "title": "صبح کے اذکار",
+  "icon": "🌅",
+  "desc": "فجر کے بعد پڑھنے والے مسنون اذکار",
+  "items": [
+   {
+    "n": "آیۃ الکرسی",
+    "c": 1,
+    "a": "اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ ۚ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۚ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۖ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِىُّ الْعَظِيْمُ",
+    "u": "اللہ، اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو قائم رکھنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ آسمانوں اور زمین میں جو کچھ ہے سب اسی کا ہے...",
+    "i": "جو صبح پڑھے، شام تک اللہ کی حفاظت میں رہتا ہے اور شیطان اس کے قریب نہیں آتا۔ (حصن المسلم)"
+   },
+   {
+    "n": "سورۃ الاخلاص",
+    "c": 3,
+    "a": "قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ اَللّٰهُ الصَّمَدُ ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+    "u": "کہہ دیجیے: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس نے کسی کو جنا، نہ وہ جنا گیا۔ اور کوئی اس کا ہمسر نہیں۔",
+    "i": "تینوں معوذات (اخلاص، فلق، ناس) صبح شام تین تین مرتبہ پڑھنا ہر چیز سے کفایت کرتا ہے۔ (ابو داؤد، ترمذی)"
+   },
+   {
+    "n": "سورۃ الفلق",
+    "c": 3,
+    "a": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ مِنْ شَرِّ مَا خَلَقَ ۙ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ",
+    "u": "کہہ دیجیے: میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی...",
+    "i": "ہر شر، حسد اور جادو سے حفاظت کی دعا ہے۔"
+   },
+   {
+    "n": "سورۃ الناس",
+    "c": 3,
+    "a": "قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ مَلِكِ النَّاسِ ۙ اِلٰهِ النَّاسِ ۙ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۙ الَّذِىْ يُوَسْوِسُ فِىْ صُدُوْرِ النَّاسِ ۙ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    "u": "کہہ دیجیے: میں لوگوں کے رب کی پناہ مانگتا ہوں، لوگوں کے بادشاہ کی، لوگوں کے معبود کی، وسوسہ ڈالنے والے کے شر سے...",
+    "i": "شیطان کے وسوسوں سے حفاظت کی دعا ہے۔"
+   },
+   {
+    "n": "سید الاستغفار",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اَنْتَ رَبِّىْ لَآ اِلٰهَ اِلَّآ اَنْتَ، خَلَقْتَنِىْ وَاَنَا عَبْدُكَ، وَاَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَىَّ، وَاَبُوْءُ لَكَ بِذَنْبِىْ فَاغْفِرْلِىْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ",
+    "u": "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں...",
+    "i": "استغفار کا سردار ہے۔ جو یقین سے صبح پڑھے اور اس دن مر جائے، جنت میں جائے گا؛ جو شام پڑھے اور رات کو مر جائے، وہ بھی جنتی ہے۔ (بخاری)"
+   },
+   {
+    "n": "صبح کی دعا (اللہم بک اصبحنا)",
+    "c": 1,
+    "a": "اَللّٰهُمَّ بِكَ اَصْبَحْنَا، وَبِكَ اَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَاِلَيْكَ النُّشُوْرُ",
+    "u": "اے اللہ! تیرے ہی حکم سے ہم نے صبح کی، تیرے ہی حکم سے شام کی، تیرے ہی حکم سے جیتے ہیں اور تیرے ہی حکم سے مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔",
+    "i": "نبی ﷺ صبح یہ دعا پڑھا کرتے تھے۔ (ترمذی)"
+   },
+   {
+    "n": "اصبحنا و اصبح الملک للہ",
+    "c": 1,
+    "a": "اَصْبَحْنَا وَاَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",
+    "u": "ہم نے صبح کی اور ساری بادشاہت اللہ کی ہے، تمام تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے...",
+    "i": "صبح کی مسنون دعا، اللہ کی بادشاہت اور وحدانیت کا اقرار ہے۔ (مسلم)"
+   },
+   {
+    "n": "حسبی اللہ",
+    "c": 7,
+    "a": "حَسْبِىَ اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَلَيْهِ تَوَكَّلْتُ ۚ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ",
+    "u": "مجھے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں، میں نے اسی پر بھروسا کیا، اور وہ عرش عظیم کا رب ہے۔",
+    "i": "جو صبح شام سات مرتبہ پڑھے، اللہ اس کے دنیا اور آخرت کے تمام غموں میں کافی ہو جاتا ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "بسم اللہ الذی لا یضر",
+    "c": 3,
+    "a": "بِسْمِ اللّٰهِ الَّذِىْ لَا يَضُرُّ مَعَ اسْمِهٖ شَىْءٌ فِى الْاَرْضِ وَلَا فِى السَّمَآءِ، وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
+    "u": "اللہ کے نام کے ساتھ، جس کے نام کے ساتھ زمین اور آسمان کی کوئی چیز نقصان نہیں دے سکتی، اور وہ سننے والا، جاننے والا ہے۔",
+    "i": "جو صبح شام تین مرتبہ پڑھے، اسے کوئی چیز نقصان نہیں دے گی۔ (ابو داؤد، ترمذی)"
+   },
+   {
+    "n": "رضیت باللہ ربا",
+    "c": 3,
+    "a": "رَضِيْتُ بِاللّٰهِ رَبًّا، وَبِالْاِسْلَامِ دِيْنًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+    "u": "میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر، اور محمد ﷺ کے نبی ہونے پر راضی ہوں۔",
+    "i": "جو صبح شام تین مرتبہ پڑھے، قیامت کے دن اللہ اسے راضی کرے گا۔ (ترمذی)"
+   },
+   {
+    "n": "سبحان اللہ و بحمدہ",
+    "c": 100,
+    "a": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ",
+    "u": "اللہ پاک ہے اور اسی کی تعریف ہے۔",
+    "i": "جو روز سو مرتبہ پڑھے، اس کے گناہ معاف کر دیے جاتے ہیں چاہے سمندر کے جھاگ کے برابر ہوں۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "لا الہ الا اللہ وحدہ",
+    "c": 10,
+    "a": "لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",
+    "u": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہت اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔",
+    "i": "دس مرتبہ پڑھنے پر دس غلام آزاد کرنے کا ثواب، سو نیکیاں اور شیطان سے حفاظت ملتی ہے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "اللہم انی اسالک علما نافعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+    "u": "اے اللہ! میں تجھ سے نفع دینے والا علم، پاک رزق اور قبول ہونے والا عمل مانگتا ہوں۔",
+    "i": "نبی ﷺ فجر کی نماز کے بعد یہ دعا پڑھا کرتے تھے۔ (ابن ماجہ)"
+   },
+   {
+    "n": "اعوذ بکلمات اللہ التامات",
+    "c": 3,
+    "a": "اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    "u": "میں اللہ کے مکمل کلمات کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی۔",
+    "i": "جو شام کو پڑھے، رات بھر زہریلی چیز نقصان نہیں دے گی۔ (مسلم)"
+   }
+  ]
+ },
+ "sham": {
+  "title": "شام کے اذکار",
+  "icon": "🌇",
+  "desc": "عصر/مغرب کے بعد پڑھنے والے مسنون اذکار",
+  "items": [
+   {
+    "n": "آیۃ الکرسی",
+    "c": 1,
+    "a": "اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ ۚ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۚ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۖ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِىُّ الْعَظِيْمُ",
+    "u": "اللہ، اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو قائم رکھنے والا ہے...",
+    "i": "جو شام کو پڑھے، صبح تک اللہ کی حفاظت میں رہتا ہے۔"
+   },
+   {
+    "n": "سورۃ الاخلاص، الفلق، الناس",
+    "c": 3,
+    "a": "قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ اَللّٰهُ الصَّمَدُ ۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+    "u": "تینوں سورتیں تین تین مرتبہ پڑھیں۔",
+    "i": "ہر چیز سے کفایت کرتی ہیں۔ (ابو داؤد، ترمذی)"
+   },
+   {
+    "n": "سید الاستغفار",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اَنْتَ رَبِّىْ لَآ اِلٰهَ اِلَّآ اَنْتَ، خَلَقْتَنِىْ وَاَنَا عَبْدُكَ، وَاَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَىَّ، وَاَبُوْءُ لَكَ بِذَنْبِىْ فَاغْفِرْلِىْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ",
+    "u": "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں...",
+    "i": "جو یقین سے شام پڑھے اور رات کو مر جائے، جنت میں جائے گا۔ (بخاری)"
+   },
+   {
+    "n": "شام کی دعا (اللہم بک امسینا)",
+    "c": 1,
+    "a": "اَللّٰهُمَّ بِكَ اَمْسَيْنَا، وَبِكَ اَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَاِلَيْكَ الْمَصِيْرُ",
+    "u": "اے اللہ! تیرے ہی حکم سے ہم نے شام کی، تیرے ہی حکم سے صبح کی، تیرے ہی حکم سے جیتے ہیں اور تیرے ہی حکم سے مرتے ہیں، اور تیری ہی طرف لوٹنا ہے۔",
+    "i": "نبی ﷺ شام کو یہ دعا پڑھا کرتے تھے۔ (ترمذی)"
+   },
+   {
+    "n": "امسینا و امسی الملک للہ",
+    "c": 1,
+    "a": "اَمْسَيْنَا وَاَمْسَى الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",
+    "u": "ہم نے شام کی اور ساری بادشاہت اللہ کی ہے، تمام تعریف اللہ کے لیے ہے...",
+    "i": "شام کی مسنون دعا ہے۔ (مسلم)"
+   },
+   {
+    "n": "حسبی اللہ",
+    "c": 7,
+    "a": "حَسْبِىَ اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَلَيْهِ تَوَكَّلْتُ ۚ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ",
+    "u": "مجھے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں...",
+    "i": "سات مرتبہ پڑھنے پر اللہ تمام غموں میں کافی ہو جاتا ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "بسم اللہ الذی لا یضر",
+    "c": 3,
+    "a": "بِسْمِ اللّٰهِ الَّذِىْ لَا يَضُرُّ مَعَ اسْمِهٖ شَىْءٌ فِى الْاَرْضِ وَلَا فِى السَّمَآءِ، وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
+    "u": "اللہ کے نام کے ساتھ، جس کے نام کے ساتھ کوئی چیز نقصان نہیں دے سکتی...",
+    "i": "تین مرتبہ پڑھنے پر کوئی چیز نقصان نہیں دے گی۔ (ابو داؤد)"
+   },
+   {
+    "n": "اعوذ بکلمات اللہ التامات",
+    "c": 3,
+    "a": "اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    "u": "میں اللہ کے مکمل کلمات کی پناہ مانگتا ہوں، ہر مخلوق کے شر سے۔",
+    "i": "رات بھر زہریلی چیزوں سے حفاظت ہوتی ہے۔ (مسلم)"
+   },
+   {
+    "n": "سبحان اللہ و بحمدہ",
+    "c": 100,
+    "a": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ",
+    "u": "اللہ پاک ہے اور اسی کی تعریف ہے۔",
+    "i": "سو مرتبہ پڑھنے پر گناہ معاف ہو جاتے ہیں۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "اللہم انی امسیت اشہدک",
+    "c": 4,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَمْسَيْتُ اُشْهِدُكَ، وَاُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَآئِكَتَكَ، وَجَمِيْعَ خَلْقِكَ، اَنَّكَ اَنْتَ اللّٰهُ لَآ اِلٰهَ اِلَّآ اَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ، وَاَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُوْلُكَ",
+    "u": "اے اللہ! میں نے شام کی، تجھے گواہ بناتا ہوں، تیرے عرش اٹھانے والوں کو، تیرے فرشتوں کو اور تیری ساری مخلوق کو گواہ بناتا ہوں کہ تو ہی اللہ ہے...",
+    "i": "چار مرتبہ پڑھنے پر اللہ اس کے جسم کو آگ پر حرام کر دیتا ہے۔ (ابو داؤد)"
+   }
+  ]
+ },
+ "munajat": {
+  "title": "مناجات — قرآنی دعائیں",
+  "icon": "🤲",
+  "desc": "قرآن کریم میں انبیاء اور مومنین کی دعائیں",
+  "items": [
+   {
+    "n": "ربنا آتنا فی الدنیا حسنہ",
+    "c": 1,
+    "a": "رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",
+    "u": "اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی بھلائی دے، اور ہمیں آگ کے عذاب سے بچا۔ (البقرہ: ۲۰۱)",
+    "i": "نبی ﷺ سب سے زیادہ یہ دعا مانگا کرتے تھے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "حضرت آدم علیہ السلام کی دعا",
+    "c": 1,
+    "a": "رَبَّنَا ظَلَمْنَآ اَنْفُسَنَا وَاِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخٰسِرِيْنَ",
+    "u": "اے ہمارے رب! ہم نے اپنی جانوں پر ظلم کیا، اور اگر تو نے ہمیں نہ بخشا اور ہم پر رحم نہ کیا تو ہم ضرور نقصان اٹھانے والوں میں سے ہو جائیں گے۔ (الاعراف: ۲۳)",
+    "i": "توبہ کی سب سے پہلی اور بہترین دعا ہے۔"
+   },
+   {
+    "n": "حضرت یونس علیہ السلام کی دعا",
+    "c": 1,
+    "a": "لَّآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ ۖ اِنِّىْ كُنْتُ مِنَ الظّٰلِمِيْنَ",
+    "u": "تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں ہی ظالموں میں سے تھا۔ (الانبیاء: ۸۷)",
+    "i": "جو مسلمان کسی مصیبت میں یہ دعا پڑھے، اللہ اس کی دعا قبول فرماتا ہے۔ (ترمذی)"
+   },
+   {
+    "n": "حضرت زکریا علیہ السلام کی دعا",
+    "c": 1,
+    "a": "رَبِّ لَا تَذَرْنِىْ فَرْدًا وَّاَنْتَ خَيْرُ الْوٰرِثِيْنَ",
+    "u": "اے میرے رب! مجھے اکیلا نہ چھوڑ، اور تو سب سے بہتر وارث ہے۔ (الانبیاء: ۸۹)",
+    "i": "اولاد اور تنہائی دور کرنے کی دعا ہے۔"
+   },
+   {
+    "n": "حضرت موسیٰ علیہ السلام کی دعا",
+    "c": 1,
+    "a": "رَبِّ اشْرَحْ لِىْ صَدْرِىْ ۙ وَيَسِّرْ لِىْ اَمْرِىْ ۙ وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِىْ ۙ يَفْقَهُوْا قَوْلِىْ",
+    "u": "اے میرے رب! میرا سینہ کھول دے، میرا کام آسان کر دے، اور میری زبان کی گرہ کھول دے تاکہ لوگ میری بات سمجھ سکیں۔ (طہٰ: ۲۵-۲۸)",
+    "i": "علم، بیان اور مشکل کام آسان ہونے کی دعا ہے۔"
+   },
+   {
+    "n": "حضرت ابراہیم علیہ السلام کی دعا",
+    "c": 1,
+    "a": "رَبِّ اجْعَلْنِىْ مُقِيْمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِىْ ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+    "u": "اے میرے رب! مجھے نماز قائم کرنے والا بنا اور میری اولاد کو بھی۔ اے ہمارے رب! اور میری دعا قبول فرما۔ (ابراہیم: ۴۰)",
+    "i": "اپنے اور اولاد کے لیے نماز کی پابندی کی دعا ہے۔"
+   },
+   {
+    "n": "والدین کے لیے دعا",
+    "c": 1,
+    "a": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِىْ صَغِيْرًا",
+    "u": "اے میرے رب! ان دونوں (والدین) پر رحم فرما جیسا انہوں نے بچپن میں مجھے پالا۔ (الاسراء: ۲۴)",
+    "i": "والدین کے حق میں سب سے بہترین قرآنی دعا ہے۔"
+   },
+   {
+    "n": "علم میں اضافے کی دعا",
+    "c": 1,
+    "a": "رَّبِّ زِدْنِىْ عِلْمًا",
+    "u": "اے میرے رب! میرے علم میں اضافہ فرما۔ (طہٰ: ۱۱۴)",
+    "i": "اللہ نے نبی ﷺ کو علم میں اضافے کی دعا مانگنے کا حکم دیا۔"
+   },
+   {
+    "n": "صبر اور ثابت قدمی کی دعا",
+    "c": 1,
+    "a": "رَبَّنَآ اَفْرِغْ عَلَيْنَا صَبْرًا وَّثَبِّتْ اَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكٰفِرِيْنَ",
+    "u": "اے ہمارے رب! ہم پر صبر انڈیل دے، ہمارے قدم جما دے اور کافر قوم پر ہماری مدد فرما۔ (البقرہ: ۲۵۰)",
+    "i": "مشکل اور آزمائش میں صبر کی دعا ہے۔"
+   },
+   {
+    "n": "دل کی ہدایت کی دعا",
+    "c": 1,
+    "a": "رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ اِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَّدُنْكَ رَحْمَةً ۚ اِنَّكَ اَنْتَ الْوَهَّابُ",
+    "u": "اے ہمارے رب! ہدایت دینے کے بعد ہمارے دلوں کو ٹیڑھا نہ کر، اور ہمیں اپنے پاس سے رحمت عطا فرما، بے شک تو ہی بہت دینے والا ہے۔ (آل عمران: ۸)",
+    "i": "ایمان پر استقامت کی دعا ہے۔"
+   },
+   {
+    "n": "اصحاب کہف کی دعا",
+    "c": 1,
+    "a": "رَبَّنَآ اٰتِنَا مِنْ لَّدُنْكَ رَحْمَةً وَّهَيِّئْ لَنَا مِنْ اَمْرِنَا رَشَدًا",
+    "u": "اے ہمارے رب! ہمیں اپنے پاس سے رحمت عطا فرما اور ہمارے معاملے میں ہمارے لیے بھلائی کا راستہ تیار کر دے۔ (الکہف: ۱۰)",
+    "i": "ہر معاملے میں رحمت اور صحیح راستے کی دعا ہے۔"
+   },
+   {
+    "n": "حضرت ایوب علیہ السلام کی دعا",
+    "c": 1,
+    "a": "اَنِّىْ مَسَّنِىَ الضُّرُّ وَاَنْتَ اَرْحَمُ الرّٰحِمِيْنَ",
+    "u": "مجھے تکلیف پہنچی ہے اور تو سب رحم کرنے والوں سے زیادہ رحم کرنے والا ہے۔ (الانبیاء: ۸۳)",
+    "i": "بیماری اور تکلیف میں شفا کی دعا ہے۔"
+   }
+  ]
+ },
+ "rozmarra": {
+  "title": "روزمرہ کی دعائیں",
+  "icon": "☀️",
+  "desc": "کھانا، سونا، سفر، گھر اور ہر کام کی مسنون دعائیں",
+  "items": [
+   {
+    "n": "کھانا کھانے سے پہلے",
+    "c": 1,
+    "a": "بِسْمِ اللّٰهِ وَعَلٰى بَرَكَةِ اللّٰهِ",
+    "u": "اللہ کے نام سے اور اللہ کی برکت پر (کھاتا ہوں)۔",
+    "i": "بسم اللہ پڑھنے سے شیطان کھانے میں شریک نہیں ہوتا۔ (مسلم)"
+   },
+   {
+    "n": "کھانا کھانے کے بعد",
+    "c": 1,
+    "a": "اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ",
+    "u": "تمام تعریف اللہ کے لیے ہے جس نے ہمیں کھلایا، پلایا اور مسلمان بنایا۔",
+    "i": "نبی ﷺ کھانے کے بعد یہ دعا پڑھا کرتے تھے۔ (ابو داؤد)"
+   },
+   {
+    "n": "سونے سے پہلے",
+    "c": 1,
+    "a": "اَللّٰهُمَّ بِاسْمِكَ اَمُوْتُ وَاَحْيَا",
+    "u": "اے اللہ! تیرے نام کے ساتھ مرتا ہوں اور جیتا ہوں۔",
+    "i": "نبی ﷺ سونے سے پہلے یہ دعا پڑھتے تھے۔ (بخاری)"
+   },
+   {
+    "n": "نیند سے جاگنے پر",
+    "c": 1,
+    "a": "اَلْحَمْدُ لِلّٰهِ الَّذِىْ اَحْيَانَا بَعْدَ مَآ اَمَاتَنَا وَاِلَيْهِ النُّشُوْرُ",
+    "u": "تمام تعریف اللہ کے لیے ہے جس نے ہمیں مرنے (نیند) کے بعد زندہ کیا، اور اسی کی طرف اٹھ کر جانا ہے۔",
+    "i": "جاگنے کی مسنون دعا ہے۔ (بخاری)"
+   },
+   {
+    "n": "گھر سے نکلتے وقت",
+    "c": 1,
+    "a": "بِسْمِ اللّٰهِ، تَوَكَّلْتُ عَلَى اللّٰهِ، وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",
+    "u": "اللہ کے نام سے، میں نے اللہ پر بھروسا کیا، اور گناہ سے بچنے اور نیکی کی طاقت اللہ ہی سے ہے۔",
+    "i": "جو یہ پڑھے، اسے کہا جاتا ہے: تو کفایت کیا گیا، حفاظت کیا گیا، اور شیطان اس سے دور ہو جاتا ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "گھر میں داخل ہوتے وقت",
+    "c": 1,
+    "a": "بِسْمِ اللّٰهِ وَلَجْنَا، وَبِسْمِ اللّٰهِ خَرَجْنَا، وَعَلٰى رَبِّنَا تَوَكَّلْنَا",
+    "u": "اللہ کے نام سے ہم داخل ہوئے، اللہ کے نام سے نکلے، اور اپنے رب پر بھروسا کیا۔",
+    "i": "گھر میں برکت اور شیطان سے حفاظت ہوتی ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "مسجد میں داخل ہوتے وقت",
+    "c": 1,
+    "a": "اَللّٰهُمَّ افْتَحْ لِىْ اَبْوَابَ رَحْمَتِكَ",
+    "u": "اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے۔",
+    "i": "مسجد میں داخل ہونے کی مسنون دعا ہے۔ (مسلم)"
+   },
+   {
+    "n": "مسجد سے نکلتے وقت",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ مِنْ فَضْلِكَ",
+    "u": "اے اللہ! میں تجھ سے تیرے فضل کا سوال کرتا ہوں۔",
+    "i": "مسجد سے نکلنے کی مسنون دعا ہے۔ (مسلم)"
+   },
+   {
+    "n": "سفر کی دعا",
+    "c": 1,
+    "a": "سُبْحَانَ الَّذِىْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ ۙ وَاِنَّآ اِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ",
+    "u": "پاک ہے وہ ذات جس نے اس سواری کو ہمارے قابو میں کر دیا، حالانکہ ہم اس کو قابو کرنے والے نہ تھے، اور بے شک ہم اپنے رب کی طرف لوٹنے والے ہیں۔",
+    "i": "سفر میں حفاظت اور برکت کی دعا ہے۔ (مسلم)"
+   },
+   {
+    "n": "بیماری میں شفا کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ رَبَّ النَّاسِ، اَذْهِبِ الْبَاْسَ، اِشْفِ اَنْتَ الشَّافِىْ، لَا شِفَآءَ اِلَّا شِفَآؤُكَ، شِفَآءً لَّا يُغَادِرُ سَقَمًا",
+    "u": "اے اللہ! لوگوں کے رب! تکلیف دور کر دے، شفا دے، تو ہی شفا دینے والا ہے، تیری شفا کے سوا کوئی شفا نہیں، ایسی شفا دے جو کوئی بیماری نہ چھوڑے۔",
+    "i": "نبی ﷺ بیمار کے لیے یہ دعا پڑھا کرتے تھے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "پریشانی اور غم کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+    "u": "اے اللہ! میں تیری پناہ مانگتا ہوں غم اور پریشانی سے، عاجزی اور سستی سے، بخل اور بزدلی سے، قرض کے بوجھ اور لوگوں کے غلبے سے۔",
+    "i": "غم، قرض اور سستی سے پناہ کی مسنون دعا ہے۔ (بخاری)"
+   },
+   {
+    "n": "قرض سے نجات کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اكْفِنِىْ بِحَلَالِكَ عَنْ حَرَامِكَ، وَاَغْنِنِىْ بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+    "u": "اے اللہ! مجھے اپنے حلال سے حرام سے کافی کر دے، اور اپنے فضل سے اپنے سوا سب سے بے نیاز کر دے۔",
+    "i": "اگر پہاڑ کے برابر قرض ہو تو بھی اللہ ادا کر دے گا۔ (ترمذی)"
+   },
+   {
+    "n": "بارش کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ صَيِّبًا نَافِعًا",
+    "u": "اے اللہ! نفع دینے والی بارش برسا۔",
+    "i": "بارش دیکھ کر نبی ﷺ یہ دعا پڑھتے تھے۔ (بخاری)"
+   },
+   {
+    "n": "آئینہ دیکھنے کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اَنْتَ حَسَّنْتَ خَلْقِىْ فَحَسِّنْ خُلُقِىْ",
+    "u": "اے اللہ! تو نے میری صورت اچھی بنائی، پس میرے اخلاق بھی اچھے بنا دے۔",
+    "i": "آئینہ دیکھنے کی مسنون دعا ہے۔ (احمد)"
+   },
+   {
+    "n": "چھینک پر (الحمد للہ)",
+    "c": 1,
+    "a": "اَلْحَمْدُ لِلّٰهِ",
+    "u": "تمام تعریف اللہ کے لیے ہے۔",
+    "i": "چھینکنے والا الحمد للہ کہے، سننے والا یرحمک اللہ کہے۔ (بخاری)"
+   },
+   {
+    "n": "وضو کے بعد کی دعا",
+    "c": 1,
+    "a": "اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ، اَللّٰهُمَّ اجْعَلْنِىْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِىْ مِنَ الْمُتَطَهِّرِيْنَ",
+    "u": "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اور محمد ﷺ اس کے بندے اور رسول ہیں۔ اے اللہ! مجھے توبہ کرنے والوں اور پاک رہنے والوں میں بنا دے۔",
+    "i": "جو وضو کے بعد یہ پڑھے، جنت کے آٹھوں دروازے اس کے لیے کھل جاتے ہیں۔ (مسلم، ترمذی)"
+   }
+  ]
+ },
+ "darood": {
+  "title": "درود و سلام",
+  "icon": "🕌",
+  "desc": "نبی کریم ﷺ پر درود بھیجنے کی فضیلت اور الفاظ",
+  "items": [
+   {
+    "n": "درودِ ابراہیمی",
+    "c": 1,
+    "a": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَّجِيْدٌ",
+    "u": "اے اللہ! محمد ﷺ اور آلِ محمد پر رحمت نازل فرما، جیسا تو نے ابراہیم علیہ السلام اور آلِ ابراہیم پر رحمت نازل فرمائی۔۔۔",
+    "i": "نماز میں پڑھا جانے والا سب سے افضل درود ہے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "مختصر درود",
+    "c": 100,
+    "a": "صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ",
+    "u": "اللہ ان پر رحمت اور سلامتی نازل فرمائے۔",
+    "i": "جو ایک مرتبہ درود بھیجے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔ (مسلم)"
+   },
+   {
+    "n": "جمعہ کے دن درود",
+    "c": 100,
+    "a": "اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ",
+    "u": "اے اللہ! ہمارے سردار محمد ﷺ پر رحمت، سلامتی اور برکت نازل فرما۔",
+    "i": "جمعہ کے دن کثرت سے درود پڑھو، تمہارا درود مجھ پر پیش کیا جاتا ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "صبح شام درود",
+    "c": 10,
+    "a": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ",
+    "u": "اے اللہ! محمد ﷺ اور آلِ محمد پر رحمت نازل فرما۔",
+    "i": "جو صبح شام دس دس مرتبہ درود پڑھے، قیامت کے دن میری شفاعت پائے گا۔ (طبرانی)"
+   }
+  ]
+ },
+ "tasbeeh": {
+  "title": "تسبیح و ذکر",
+  "icon": "📿",
+  "desc": "روزانہ کے آسان اور عظیم ثواب والے اذکار، کاؤنٹر کے ساتھ",
+  "items": [
+   {
+    "n": "سبحان اللہ",
+    "c": 100,
+    "a": "سُبْحَانَ اللّٰهِ",
+    "u": "اللہ پاک ہے۔",
+    "i": "دو کلمے زبان پر ہلکے، میزان میں بھاری اور رحمن کو محبوب ہیں: سبحان اللہ وبحمدہ، سبحان اللہ العظیم۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "الحمد للہ",
+    "c": 100,
+    "a": "اَلْحَمْدُ لِلّٰهِ",
+    "u": "تمام تعریف اللہ کے لیے ہے۔",
+    "i": "الحمد للہ میزان کو بھر دیتا ہے۔ (مسلم)"
+   },
+   {
+    "n": "اللہ اکبر",
+    "c": 100,
+    "a": "اَللّٰهُ اَكْبَرُ",
+    "u": "اللہ سب سے بڑا ہے۔",
+    "i": "نماز کے بعد ۳۳ مرتبہ سبحان اللہ، الحمد للہ، اللہ اکبر پڑھنے سے گناہ معاف ہو جاتے ہیں۔ (مسلم)"
+   },
+   {
+    "n": "لا الہ الا اللہ",
+    "c": 100,
+    "a": "لَآ اِلٰهَ اِلَّا اللّٰهُ",
+    "u": "اللہ کے سوا کوئی معبود نہیں۔",
+    "i": "سب سے افضل ذکر لا الہ الا اللہ ہے۔ (ترمذی)"
+   },
+   {
+    "n": "استغفر اللہ",
+    "c": 100,
+    "a": "اَسْتَغْفِرُ اللّٰهَ",
+    "u": "میں اللہ سے بخشش مانگتا ہوں۔",
+    "i": "نبی ﷺ روزانہ سو مرتبہ استغفار کرتے تھے۔ (مسلم)"
+   },
+   {
+    "n": "سبحان اللہ وبحمدہ، سبحان اللہ العظیم",
+    "c": 100,
+    "a": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ، سُبْحَانَ اللّٰهِ الْعَظِيْمِ",
+    "u": "اللہ پاک ہے اور اسی کی تعریف ہے، اللہ پاک ہے جو عظیم ہے۔",
+    "i": "زبان پر ہلکے، میزان میں بھاری، رحمن کو محبوب دو کلمے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "لا حول ولا قوۃ الا باللہ",
+    "c": 100,
+    "a": "لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ",
+    "u": "گناہ سے بچنے اور نیکی کی طاقت اللہ ہی سے ہے۔",
+    "i": "یہ جنت کے خزانوں میں سے ایک خزانہ ہے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "حسبنا اللہ ونعم الوکیل",
+    "c": 100,
+    "a": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ",
+    "u": "اللہ ہمیں کافی ہے اور وہ بہترین کارساز ہے۔",
+    "i": "مصیبت میں حضرت ابراہیم علیہ السلام اور نبی ﷺ نے یہ کلمہ پڑھا۔ (بخاری)"
+   }
+  ]
+ },
+ "namaz": {
+  "title": "نماز کی دعائیں",
+  "icon": "🧎",
+  "desc": "وضو، نماز اور نماز کے بعد کے اذکار",
+  "items": [
+   {
+    "n": "ثنا (سبحانک اللھم)",
+    "c": 1,
+    "a": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+    "u": "اے اللہ! تو پاک ہے اور تیری تعریف ہے، تیرا نام برکت والا ہے، تیری شان بلند ہے، اور تیرے سوا کوئی معبود نہیں۔",
+    "i": "نماز کی ابتدا میں پڑھی جانے والی ثنا ہے۔ (مسلم)"
+   },
+   {
+    "n": "رکوع کی تسبیح",
+    "c": 3,
+    "a": "سُبْحَانَ رَبِّىَ الْعَظِيْمِ",
+    "u": "میرا رب پاک ہے جو عظیم ہے۔",
+    "i": "رکوع میں کم از کم تین مرتبہ پڑھنا مسنون ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "سجدے کی تسبیح",
+    "c": 3,
+    "a": "سُبْحَانَ رَبِّىَ الْاَعْلٰى",
+    "u": "میرا رب پاک ہے جو سب سے بلند ہے۔",
+    "i": "سجدے میں بندہ اللہ کے سب سے قریب ہوتا ہے، کثرت سے دعا کریں۔ (مسلم)"
+   },
+   {
+    "n": "التحیات (تشہد)",
+    "c": 1,
+    "a": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِىُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+    "u": "تمام قولی، بدنی اور مالی عبادتیں اللہ کے لیے ہیں۔ اے نبی! آپ پر سلام، اللہ کی رحمت اور برکتیں ہوں۔۔۔",
+    "i": "نماز کے قعدے میں پڑھا جاتا ہے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "نماز کے بعد استغفر اللہ",
+    "c": 3,
+    "a": "اَسْتَغْفِرُ اللّٰهَ",
+    "u": "میں اللہ سے بخشش مانگتا ہوں۔",
+    "i": "نبی ﷺ نماز کے بعد تین مرتبہ استغفار کرتے تھے۔ (مسلم)"
+   },
+   {
+    "n": "نماز کے بعد تسبیحِ فاطمہ",
+    "c": 33,
+    "a": "سُبْحَانَ اللّٰهِ، اَلْحَمْدُ لِلّٰهِ، اَللّٰهُ اَكْبَرُ",
+    "u": "اللہ پاک ہے، تمام تعریف اللہ کے لیے ہے، اللہ سب سے بڑا ہے۔ (ہر ایک ۳۳ مرتبہ)",
+    "i": "ہر نماز کے بعد پڑھنے سے گناہ معاف ہو جاتے ہیں۔ (مسلم)"
+   },
+   {
+    "n": "آیۃ الکرسی نماز کے بعد",
+    "c": 1,
+    "a": "اللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ ۚ لَا تَاْخُذُهُ سِنَةٌ وَّلَا نَوْمٌ",
+    "u": "اللہ، اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو قائم رکھنے والا ہے۔۔۔ (مکمل آیۃ الکرسی پڑھیں)",
+    "i": "جو ہر فرض نماز کے بعد پڑھے، جنت میں داخل ہونے سے صرف موت روک ہے۔ (نسائی)"
+   },
+   {
+    "n": "اللھم اعنی علی ذکرک",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اَعِنِّىْ عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+    "u": "اے اللہ! اپنے ذکر، شکر اور اچھی عبادت پر میری مدد فرما۔",
+    "i": "نبی ﷺ نے حضرت معاذ رضی اللہ عنہ کو ہر نماز کے بعد پڑھنے کی وصیت کی۔ (ابو داؤد)"
+   }
+  ]
+ },
+ "quran": {
+  "title": "قرآن کی سورتیں",
+  "icon": "📖",
+  "desc": "فضیلت والی سورتیں اور ان کی اہمیت",
+  "items": [
+   {
+    "n": "سورۃ الفاتحہ",
+    "c": 1,
+    "a": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ الرَّحْمٰنِ الرَّحِيْمِ ۙ مٰلِكِ يَوْمِ الدِّيْنِ ۙ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۙ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ",
+    "u": "تمام تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے، نہایت مہربان، رحم والا، روزِ جزا کا مالک۔ ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا۔۔۔",
+    "i": "قرآن کی سب سے عظیم سورت، ام الکتاب، ہر نماز کی ہر رکعت میں فرض ہے۔ (بخاری)"
+   },
+   {
+    "n": "سورۃ الملک",
+    "c": 1,
+    "a": "تَبَارَكَ الَّذِىْ بِیَدِهِ الْمُلْكُ وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيْرٌ",
+    "u": "برکت والا ہے وہ جس کے ہاتھ میں بادشاہت ہے اور وہ ہر چیز پر قادر ہے۔۔۔ (مکمل سورت پڑھیں)",
+    "i": "جو رات کو پڑھے، یہ سورت قبر کے عذاب سے شفاعت کرے گی۔ (ترمذی)"
+   },
+   {
+    "n": "سورۃ یٰسین",
+    "c": 1,
+    "a": "يٰسٓ ۚ وَالْقُرْاٰنِ الْحَكِيْمِ ۙ اِنَّكَ لَمِنَ الْمُرْسَلِيْنَ",
+    "u": "یٰسین۔ حکمت والے قرآن کی قسم، بے شک آپ رسولوں میں سے ہیں۔۔۔ (مکمل سورت پڑھیں)",
+    "i": "سورۃ یٰسین قرآن کا دل ہے۔ (ترمذی)"
+   },
+   {
+    "n": "سورۃ الکہف (جمعہ کو)",
+    "c": 1,
+    "a": "اَلْحَمْدُ لِلّٰهِ الَّذِىْٓ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتٰبَ وَلَمْ يَجْعَلْ لَّهٗ عِوَجًا",
+    "u": "تمام تعریف اللہ کے لیے ہے جس نے اپنے بندے پر کتاب نازل کی اور اس میں کوئی ٹیڑھ نہیں رکھی۔۔۔ (مکمل سورت پڑھیں)",
+    "i": "جو جمعہ کو پڑھے، اگلے جمعہ تک اس کے لیے نور روشن رہتا ہے۔ (حاکم)"
+   },
+   {
+    "n": "سورۃ البقرہ کی آخری دو آیات",
+    "c": 1,
+    "a": "اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَ ۚ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰئِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ",
+    "u": "رسول اس پر ایمان لایا جو اس کے رب کی طرف سے نازل ہوا اور مومنین بھی۔ سب اللہ، اس کے فرشتوں، کتابوں اور رسولوں پر ایمان لائے۔۔۔ (البقرہ: ۲۸۵-۲۸۶ مکمل پڑھیں)",
+    "i": "جو رات کو پڑھے، یہ دونوں آیات اس کے لیے کافی ہو جاتی ہیں۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "سورۃ الواقعہ",
+    "c": 1,
+    "a": "اِذَا وَقَعَتِ الْوَاقِعَةُ ۙ لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ",
+    "u": "جب وہ واقعہ (قیامت) واقع ہو جائے گی، اس کے واقع ہونے میں کوئی جھوٹ نہیں۔۔۔ (مکمل سورت پڑھیں)",
+    "i": "جو ہر رات پڑھے، اسے کبھی فاقہ نہیں ہوگا۔ (بیہقی)"
+   }
+  ]
+ },
+ "hifazat": {
+  "title": "حفاظت کی دعائیں",
+  "icon": "🛡️",
+  "desc": "ہر شر، نظر اور مصیبت سے حفاظت",
+  "items": [
+   {
+    "n": "نظرِ بد سے حفاظت",
+    "c": 1,
+    "a": "اُعِيْذُكُمَا بِكَلِمَاتِ اللّٰهِ التَّآمَّةِ، مِنْ كُلِّ شَيْطَانٍ وَّهَآمَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَّآمَّةٍ",
+    "u": "میں تم دونوں کو اللہ کے مکمل کلمات کی پناہ میں دیتا ہوں، ہر شیطان، زہریلی چیز اور نظرِ بد سے۔",
+    "i": "نبی ﷺ حضرت حسن اور حسین رضی اللہ عنہما کے لیے یہ دعا پڑھا کرتے تھے۔ (بخاری)"
+   },
+   {
+    "n": "دشمن کے شر سے",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنَّا نَجْعَلُكَ فِىْ نُحُوْرِهِمْ، وَنَعُوْذُ بِكَ مِنْ شُرُوْرِهِمْ",
+    "u": "اے اللہ! ہم تجھے ان (دشمنوں) کے مقابلے میں کرتے ہیں اور ان کے شر سے تیری پناہ مانگتے ہیں۔",
+    "i": "دشمن سے خوف ہو تو یہ دعا پڑھیں۔ (ابو داؤد)"
+   },
+   {
+    "n": "مصیبت میں انا للہ",
+    "c": 1,
+    "a": "اِنَّا لِلّٰهِ وَاِنَّآ اِلَيْهِ رٰجِعُوْنَ، اَللّٰهُمَّ اْجُرْنِىْ فِىْ مُصِيْبَتِىْ وَاَخْلِفْ لِىْ خَيْرًا مِّنْهَا",
+    "u": "بے شک ہم اللہ کے ہیں اور اسی کی طرف لوٹنے والے ہیں۔ اے اللہ! میری مصیبت میں مجھے اجر دے اور مجھے اس سے بہتر بدلہ عطا فرما۔",
+    "i": "جو مصیبت میں پڑھے، اللہ اسے اجر اور بہتر بدلہ دیتا ہے۔ (مسلم)"
+   },
+   {
+    "n": "بری قسمت سے پناہ",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنْ جَهْدِ الْبَلَآءِ، وَدَرَكِ الشَّقَآءِ، وَسُوْءِ الْقَضَآءِ، وَشَمَاتَةِ الْاَعْدَآءِ",
+    "u": "اے اللہ! میں تیری پناہ مانگتا ہوں سخت مصیبت سے، بدبختی کے پہنچنے سے، بری تقدیر سے اور دشمنوں کے خوش ہونے سے۔",
+    "i": "نبی ﷺ یہ دعا مانگا کرتے تھے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "جادو اور شر سے (معوذات)",
+    "c": 3,
+    "a": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ مِنْ شَرِّ مَا خَلَقَ",
+    "u": "سورۃ الفلق اور سورۃ الناس تین تین مرتبہ پڑھیں۔",
+    "i": "ہر شر اور جادو سے حفاظت کا بہترین ذریعہ ہیں۔"
+   }
+  ]
+ },
+ "rizq": {
+  "title": "رزق اور برکت",
+  "icon": "💰",
+  "desc": "حلال رزق، برکت اور تنگی سے نجات کی دعائیں",
+  "items": [
+   {
+    "n": "حلال رزق کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اكْفِنِىْ بِحَلَالِكَ عَنْ حَرَامِكَ، وَاَغْنِنِىْ بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+    "u": "اے اللہ! مجھے اپنے حلال سے حرام سے کافی کر دے اور اپنے فضل سے سب سے بے نیاز کر دے۔",
+    "i": "قرض اور تنگی دور کرنے کی دعا ہے۔ (ترمذی)"
+   },
+   {
+    "n": "صبح کی برکت کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ بَارِكْ لِاُمَّتِىْ فِىْ بُكُوْرِهَا",
+    "u": "اے اللہ! میری امت کے لیے ان کی صبح میں برکت عطا فرما۔",
+    "i": "نبی ﷺ نے صبح کے وقت میں برکت کی دعا کی۔ (ترمذی)"
+   },
+   {
+    "n": "استغفار سے رزق",
+    "c": 100,
+    "a": "اَسْتَغْفِرُ اللّٰهَ الَّذِىْ لَآ اِلٰهَ اِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ وَاَتُوْبُ اِلَيْهِ",
+    "u": "میں اللہ سے بخشش مانگتا ہوں، جس کے سوا کوئی معبود نہیں، وہ زندہ ہے، قائم رکھنے والا ہے، اور میں اسی کی طرف توبہ کرتا ہوں۔",
+    "i": "کثرتِ استغفار سے اللہ رزق، بارش اور اولاد میں برکت دیتا ہے۔ (سورۃ نوح)"
+   },
+   {
+    "n": "یا رزاق کا ورد",
+    "c": 100,
+    "a": "يَا رَزَّاقُ",
+    "u": "اے رزق دینے والے!",
+    "i": "اللہ کے نام الرزاق کے وسیلے سے حلال رزق کی دعا کریں۔"
+   }
+  ]
+ },
+ "ramadan": {
+  "title": "رمضان اور حج",
+  "icon": "🌙",
+  "desc": "روزہ، لیلۃ القدر، حج اور عمرہ کی دعائیں",
+  "items": [
+   {
+    "n": "روزہ کھولنے کی دعا",
+    "c": 1,
+    "a": "ذَهَبَ الظَّمَاُ وَابْتَلَّتِ الْعُرُوْقُ، وَثَبَتَ الْاَجْرُ اِنْ شَآءَ اللّٰهُ",
+    "u": "پیاس چلی گئی، رگیں تر ہو گئیں، اور اجر ثابت ہو گیا، ان شاء اللہ۔",
+    "i": "افطار کے وقت کی مسنون دعا ہے۔ (ابو داؤد)"
+   },
+   {
+    "n": "لیلۃ القدر کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّىْ",
+    "u": "اے اللہ! تو معاف کرنے والا ہے، معافی کو پسند کرتا ہے، پس مجھے معاف کر دے۔",
+    "i": "حضرت عائشہ رضی اللہ عنہا کو نبی ﷺ نے لیلۃ القدر میں یہ دعا سکھائی۔ (ترمذی)"
+   },
+   {
+    "n": "تلبیہ (حج/عمرہ)",
+    "c": 1,
+    "a": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، اِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ",
+    "u": "حاضر ہوں اے اللہ! حاضر ہوں۔ حاضر ہوں، تیرا کوئی شریک نہیں، حاضر ہوں۔ بے شک تمام تعریف، نعمت اور بادشاہت تیری ہی ہے، تیرا کوئی شریک نہیں۔",
+    "i": "حج اور عمرہ کا سب سے عظیم شعار ہے۔ (بخاری، مسلم)"
+   },
+   {
+    "n": "رکنِ یمانی کی دعا",
+    "c": 1,
+    "a": "رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",
+    "u": "اے ہمارے رب! ہمیں دنیا اور آخرت میں بھلائی دے اور آگ کے عذاب سے بچا۔",
+    "i": "طواف میں رکنِ یمانی اور حجرِ اسود کے درمیان پڑھی جاتی ہے۔ (ابو داؤد)"
+   }
+  ]
+ },
+ "mishkat": {
+  "title": "مشکوٰۃ المصابیح کی دعائیں",
+  "icon": "📚",
+  "desc": "کتاب الدعوات سے منتخب مسنون دعائیں",
+  "items": [
+   {
+    "n": "کرب اور تکلیف کی دعا (مشکوٰۃ ۲۴۱۷)",
+    "c": 1,
+    "a": "لَآ اِلٰهَ اِلَّا اللّٰهُ الْعَظِيْمُ الْحَلِيْمُ، لَآ اِلٰهَ اِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيْمِ، لَآ اِلٰهَ اِلَّا اللّٰهُ رَبُّ السَّمٰوٰتِ وَرَبُّ الْاَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيْمِ",
+    "u": "اللہ عظیم اور حلیم کے سوا کوئی معبود نہیں، عرشِ عظیم کے رب کے سوا کوئی معبود نہیں، آسمانوں، زمین اور عرشِ کریم کے رب کے سوا کوئی معبود نہیں۔",
+    "i": "نبی ﷺ کرب اور تکلیف کے وقت یہ دعا پڑھا کرتے تھے۔ (متفق علیہ، مشکوٰۃ ۲۴۱۷)"
+   },
+   {
+    "n": "یا ذا الجلال والاکرام (مشکوٰۃ ۲۴۳۲)",
+    "c": 1,
+    "a": "يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+    "u": "اے جلال اور اکرام والے!",
+    "i": "نبی ﷺ نے فرمایا: تیری دعا قبول ہو گئی، اب مانگ۔ (ترمذی، مشکوٰۃ ۲۴۳۲)"
+   },
+   {
+    "n": "عافیت کی دعا (مشکوٰۃ ۲۴۳۲)",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْعَافِيَةَ",
+    "u": "اے اللہ! میں تجھ سے عافیت مانگتا ہوں۔",
+    "i": "صبر مانگنے والے کو نبی ﷺ نے عافیت مانگنے کی تعلیم دی۔ (ترمذی)"
+   },
+   {
+    "n": "دعا کی فضیلت (مشکوٰۃ)",
+    "c": 1,
+    "a": "اَلدُّعَآءُ هُوَ الْعِبَادَةُ",
+    "u": "دعا ہی عبادت ہے۔",
+    "i": "نبی ﷺ نے فرمایا: دعا ہی عبادت ہے، پھر آیت پڑھی: مجھ سے دعا کرو، میں قبول کروں گا۔ (ترمذی)"
+   },
+   {
+    "n": "اسمِ اعظم کی دعا",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ بِاَنِّىْ اَشْهَدُ اَنَّكَ اَنْتَ اللّٰهُ لَآ اِلٰهَ اِلَّآ اَنْتَ، اَلْاَحَدُ الصَّمَدُ، الَّذِىْ لَمْ يَلِدْ وَلَمْ يُوْلَدْ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+    "u": "اے اللہ! میں تجھ سے اس وسیلے سے مانگتا ہوں کہ میں گواہی دیتا ہوں تو ہی اللہ ہے، تیرے سوا کوئی معبود نہیں، تو اکیلا، بے نیاز ہے۔۔۔",
+    "i": "نبی ﷺ نے فرمایا: اس نے اللہ کے اسمِ اعظم سے دعا کی، جس سے مانگا جائے تو عطا ہوتا ہے اور دعا کی جائے تو قبول ہوتی ہے۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اسئلک بان لک الحمد",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ بِاَنَّ لَكَ الْحَمْدُ، لَآ اِلٰهَ اِلَّآ اَنْتَ، اَلْمَنَّانُ، بَدِيْعُ السَّمٰوٰتِ وَالْاَرْضِ، يَا ذَا الْجَلَالِ وَالْاِكْرَامِ، يَا حَىُّ يَا قَيُّوْمُ",
+    "u": "اے اللہ! میں تجھ سے مانگتا ہوں اس لیے کہ تمام تعریف تیری ہے، تیرے سوا کوئی معبود نہیں، تو احسان کرنے والا، آسمانوں اور زمین کو ایجاد کرنے والا ہے، اے جلال و اکرام والے، اے زندہ، اے قائم رکھنے والے۔",
+    "i": "یہ بھی اسمِ اعظم والی دعا ہے۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "غم دور کرنے کی دعا (مشکوٰۃ)",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ اَمَتِكَ، نَاصِيَتِىْ بِيَدِكَ، مَاضٍ فِىَّ حُكْمُكَ، عَدْلٌ فِىَّ قَضَآؤُكَ، اَسْاَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهٖ نَفْسَكَ، اَوْ اَنْزَلْتَهٗ فِىْ كِتَابِكَ، اَوْ عَلَّمْتَهٗ اَحَدًا مِّنْ خَلْقِكَ، اَوِ اسْتَاْثَرْتَ بِهٖ فِىْ عِلْمِ الْغَيْبِ عِنْدَكَ، اَنْ تَجْعَلَ الْقُرْاٰنَ رَبِيْعَ قَلْبِىْ، وَنُوْرَ صَدْرِىْ، وَجَلَآءَ حُزْنِىْ، وَذَهَابَ هَمِّىْ",
+    "u": "اے اللہ! میں تیرا بندہ ہوں، تیرے بندے کا بیٹا ہوں، تیری بندی کا بیٹا ہوں، میری پیشانی تیرے ہاتھ میں ہے۔۔۔",
+    "i": "جو غم میں یہ دعا پڑھے، اللہ اس کا غم دور کرکے خوشی عطا فرماتا ہے۔ (احمد، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم رحمتک ارجو",
+    "c": 1,
+    "a": "اَللّٰهُمَّ رَحْمَتَكَ اَرْجُوْ، فَلَا تَكِلْنِىْ اِلٰى نَفْسِىْ طَرْفَةَ عَيْنٍ، وَاَصْلِحْ لِىْ شَاْنِىْ كُلَّهٗ، لَآ اِلٰهَ اِلَّآ اَنْتَ",
+    "u": "اے اللہ! میں تیری رحمت کا امیدوار ہوں، مجھے پلک جھپکنے کے برابر بھی میرے نفس کے حوالے نہ کر، اور میرے تمام معاملات درست فرما، تیرے سوا کوئی معبود نہیں۔",
+    "i": "مصیبت زدہ کے لیے نبی ﷺ کی سکھائی دعا ہے۔ (ابو داؤد، مشکوٰۃ)"
+   },
+   {
+    "n": "لا الہ الا انت سبحانک (مشکوٰۃ)",
+    "c": 1,
+    "a": "لَآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ اِنِّىْ كُنْتُ مِنَ الظّٰلِمِيْنَ",
+    "u": "تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں ظالموں میں سے تھا۔",
+    "i": "حضرت یونس علیہ السلام کی دعا، جو مسلمان مصیبت میں پڑھے اللہ قبول فرماتا ہے۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اعوذ بک من البرص",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُوْنِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الْاَسْقَامِ",
+    "u": "اے اللہ! میں تیری پناہ مانگتا ہوں برص، پاگل پن، کوڑھ اور بری بیماریوں سے۔",
+    "i": "نبی ﷺ بری بیماریوں سے پناہ مانگا کرتے تھے۔ (ابو داؤد، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم عافنی فی بدنی",
+    "c": 3,
+    "a": "اَللّٰهُمَّ عَافِنِىْ فِىْ بَدَنِىْ، اَللّٰهُمَّ عَافِنِىْ فِىْ سَمْعِىْ، اَللّٰهُمَّ عَافِنِىْ فِىْ بَصَرِىْ، لَآ اِلٰهَ اِلَّآ اَنْتَ",
+    "u": "اے اللہ! میرے بدن میں عافیت دے، میری سماعت میں عافیت دے، میری بصارت میں عافیت دے، تیرے سوا کوئی معبود نہیں۔",
+    "i": "صبح شام تین مرتبہ پڑھنے کی مسنون دعا ہے۔ (ابو داؤد، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اسئلک العفو والعافیہ",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِى الدُّنْيَا وَالْاٰخِرَةِ",
+    "u": "اے اللہ! میں تجھ سے دنیا اور آخرت میں معافی اور عافیت مانگتا ہوں۔",
+    "i": "حضرت عباس رضی اللہ عنہ کو نبی ﷺ نے عافیت مانگنے کی تعلیم دی۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "یا مقلب القلوب",
+    "c": 1,
+    "a": "يَا مُقَلِّبَ الْقُلُوْبِ ثَبِّتْ قَلْبِىْ عَلٰى دِيْنِكَ",
+    "u": "اے دلوں کو پھیرنے والے! میرے دل کو اپنے دین پر ثابت رکھ۔",
+    "i": "نبی ﷺ سب سے زیادہ یہ دعا مانگا کرتے تھے۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم مصرف القلوب",
+    "c": 1,
+    "a": "اَللّٰهُمَّ مُصَرِّفَ الْقُلُوْبِ صَرِّفْ قُلُوْبَنَا عَلٰى طَاعَتِكَ",
+    "u": "اے اللہ! دلوں کو پھیرنے والے! ہمارے دلوں کو اپنی اطاعت کی طرف پھیر دے۔",
+    "i": "دل کی استقامت کی مسنون دعا ہے۔ (مسلم، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اعوذ بک من علم لا ینفع",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَعُوْذُ بِكَ مِنْ عِلْمٍ لَّا يَنْفَعُ، وَمِنْ قَلْبٍ لَّا يَخْشَعُ، وَمِنْ نَفْسٍ لَّا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَّا يُسْتَجَابُ لَهَا",
+    "u": "اے اللہ! میں تیری پناہ مانگتا ہوں اس علم سے جو نفع نہ دے، اس دل سے جو نہ ڈرے، اس نفس سے جو سیر نہ ہو، اور اس دعا سے جو قبول نہ ہو۔",
+    "i": "نبی ﷺ کی مسنون پناہ والی دعا ہے۔ (مسلم، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم آتنا فی الدنیا (مشکوٰۃ)",
+    "c": 1,
+    "a": "رَبَّنَآ اٰتِنَا فِى الدُّنْيَا حَسَنَةً وَّفِى الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",
+    "u": "اے ہمارے رب! ہمیں دنیا اور آخرت میں بھلائی دے اور آگ کے عذاب سے بچا۔",
+    "i": "نبی ﷺ کی سب سے زیادہ مانگی جانے والی دعا۔ (بخاری، مسلم، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اسئلک من الخیر کلہ",
+    "c": 1,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ مِنَ الْخَيْرِ كُلِّهٖ عَاجِلِهٖ وَاٰجِلِهٖ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ اَعْلَمْ، وَاَعُوْذُ بِكَ مِنَ الشَّرِّ كُلِّهٖ عَاجِلِهٖ وَاٰجِلِهٖ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ اَعْلَمْ",
+    "u": "اے اللہ! میں تجھ سے تمام بھلائی مانگتا ہوں، جلد والی بھی اور دیر والی بھی، جو میں جانتا ہوں اور جو نہیں جانتا، اور تمام برائی سے تیری پناہ مانگتا ہوں۔۔۔",
+    "i": "حضرت عائشہ رضی اللہ عنہا کو نبی ﷺ نے جامع دعا سکھائی۔ (ابن ماجہ، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم انی اسئلک الجنہ",
+    "c": 3,
+    "a": "اَللّٰهُمَّ اِنِّىْ اَسْاَلُكَ الْجَنَّةَ، وَاَعُوْذُ بِكَ مِنَ النَّارِ",
+    "u": "اے اللہ! میں تجھ سے جنت مانگتا ہوں اور آگ سے تیری پناہ مانگتا ہوں۔",
+    "i": "جو تین مرتبہ جنت مانگے، جنت کہتی ہے: اے اللہ! اسے جنت میں داخل کر۔ (ترمذی، مشکوٰۃ)"
+   },
+   {
+    "n": "اللھم اجرنی من النار",
+    "c": 7,
+    "a": "اَللّٰهُمَّ اَجِرْنِىْ مِنَ النَّارِ",
+    "u": "اے اللہ! مجھے آگ سے بچا۔",
+    "i": "فجر اور مغرب کے بعد سات مرتبہ پڑھنے پر آگ سے حفاظت لکھی جاتی ہے۔ (ابو داؤد، مشکوٰۃ)"
+   },
+   {
+    "n": "سبحان اللہ وبحمدہ عدد خلقہ",
+    "c": 3,
+    "a": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ عَدَدَ خَلْقِهٖ، وَرِضَا نَفْسِهٖ، وَزِنَةَ عَرْشِهٖ، وَمِدَادَ كَلِمَاتِهٖ",
+    "u": "اللہ پاک ہے اور اسی کی تعریف ہے، اس کی مخلوق کی تعداد کے برابر، اس کی رضا کے برابر، اس کے عرش کے وزن کے برابر اور اس کے کلمات کی سیاہی کے برابر۔",
+    "i": "یہ کلمہ تین مرتبہ پڑھنا لمبی تسبیح سے بھاری ہے۔ (مسلم، مشکوٰۃ)"
+   }
+  ]
+ }
 };

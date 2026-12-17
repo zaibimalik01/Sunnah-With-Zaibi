@@ -23,11 +23,11 @@ main{max-width:860px;margin:0 auto;padding:14px 16px 30px}
 .fdesc{display:block;margin-top:10px;color:#3d6b58;font-size:.9rem;line-height:1.6}
 .back{border:1px solid rgba(11,107,74,.4);background:#fff;color:#0b6b4a;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(11,61,46,.12)}
 .card{background:rgba(255,255,255,.88);border:1px solid rgba(184,134,11,.4);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 14px 34px rgba(11,61,46,.12);animation:rise .55s both}
-.card h3{color:#0b6b4a;font-size:1.12rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h3{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;color:#0b6b4a;font-size:1.12rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .badge{background:rgba(212,175,90,.22);border:1px solid rgba(184,134,11,.5);color:#8a6508;border-radius:999px;padding:3px 12px;font-size:.8rem}
-.arabic{direction:rtl;text-align:right;font-size:1.65rem;line-height:2.3;margin:16px 0;color:#0b3d2e}
-.urdu{color:#2c4a3d;line-height:1.85;font-size:.98rem}
-.imp{margin-top:13px;background:rgba(16,185,129,.12);border-left:4px solid #10b981;border-radius:12px;padding:12px 14px;color:#14532d;line-height:1.75;font-size:.92rem}
+.arabic{font-family:'Traditional Arabic','Amiri',serif;direction:rtl;text-align:right;font-size:1.65rem;line-height:2.3;margin:16px 0;color:#0b3d2e}
+.urdu{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;color:#2c4a3d;line-height:2.2;font-size:.98rem}
+.imp{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;margin-top:13px;background:rgba(16,185,129,.12);border-left:4px solid #10b981;border-radius:12px;padding:12px 14px;color:#14532d;line-height:2.1;font-size:.98rem}
 .imp b{color:#0b6b4a}
 .counter{display:flex;align-items:center;gap:14px;margin-top:16px}
 .count-btn{width:74px;height:74px;border-radius:50%;border:none;cursor:pointer;font-size:1.25rem;font-weight:800;color:#fff;background:radial-gradient(circle at 32% 28%,#34d399,#0b6b4a 65%,#064e36);box-shadow:0 10px 24px rgba(11,107,74,.35),inset 0 2px 3px rgba(255,255,255,.6);transition:transform .1s}
