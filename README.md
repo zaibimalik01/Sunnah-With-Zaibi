@@ -1,4 +1,4 @@
-# 🕌 Azkaar — by Malik Zada
+# 🕌 Sunnah With Zaibi — Azkaar by Malik Zada
 
 A beautiful, installable Islamic web app with morning & evening azkaar, Qur'ani munajaat, daily masnoon duayein, darood-o-salam and tasbeeh counter — Arabic text, Urdu translation and fazeelat (importance) with every dua.
 
@@ -12,7 +12,7 @@ A beautiful, installable Islamic web app with morning & evening azkaar, Qur'ani 
 - 🎨 Beautiful dark-green & gold design with footer and social icons
 
 ## 🌐 Live Demo
-👉 https://zaibimalik01.github.io/Azkaar/
+👉 https://zaibimalik01.github.io/Sunnah-With-Zaibi/
 
 ## 🛠 Technologies
 HTML5 · CSS3 · JavaScript · PWA (Manifest + Service Worker)
