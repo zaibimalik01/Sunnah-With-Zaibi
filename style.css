@@ -5,12 +5,12 @@ header{text-align:center;padding:42px 18px 10px;animation:rise .7s both}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .logo{font-size:3.4rem;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2))}
 h1{font-size:2.6rem;letter-spacing:.02em;background:linear-gradient(90deg,#0b6b4a,#b8860b,#0b6b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:1.5rem;margin-top:10px;color:#0b6b4a;line-height:2;font-weight:700}
+.tag{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:1.5rem;margin-top:10px;color:#0b6b4a;line-height:2;font-weight:700}
 .tagu{color:#3d6b58;font-size:.92rem;margin-top:2px}
 .by{margin-top:12px;color:#3d6b58}.by b{color:#b8860b}
 main{max-width:860px;margin:0 auto;padding:14px 16px 30px}
 .sec-head{text-align:center;margin:14px 0 18px}
-.sec-head h2{font-size:1.7rem;color:#0b6b4a}
+.sec-head h2{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:1.7rem;line-height:1.9;color:#0b6b4a}
 .sec-head p{color:#3d6b58;margin-top:5px;font-size:.94rem}
 .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .folder{position:relative;text-align:left;border:1px solid rgba(184,134,11,.4);background:linear-gradient(160deg,#fffdf5,#fff7dd);border-radius:6px 22px 22px 22px;padding:30px 20px 20px;cursor:pointer;box-shadow:0 12px 28px rgba(11,61,46,.14);transition:transform .2s,box-shadow .2s;animation:rise .55s both;font-family:inherit}
@@ -18,9 +18,9 @@ main{max-width:860px;margin:0 auto;padding:14px 16px 30px}
 .folder:hover{transform:translateY(-5px);box-shadow:0 20px 36px rgba(11,61,46,.2)}
 .folder:active{transform:scale(.98)}
 .ficon{font-size:2.5rem;display:block;margin-bottom:10px}
-.folder b{font-size:1.18rem;color:#0b3d2e;display:block}
+.folder b{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:1.18rem;line-height:1.9;color:#0b3d2e;display:block}
 .folder small{display:inline-block;margin-top:7px;background:rgba(11,107,74,.12);color:#0b6b4a;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem}
-.fdesc{display:block;margin-top:10px;color:#3d6b58;font-size:.9rem;line-height:1.6}
+.fdesc{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;display:block;margin-top:10px;color:#3d6b58;font-size:.9rem;line-height:1.9}
 .back{border:1px solid rgba(11,107,74,.4);background:#fff;color:#0b6b4a;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(11,61,46,.12)}
 .card{background:rgba(255,255,255,.88);border:1px solid rgba(184,134,11,.4);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 14px 34px rgba(11,61,46,.12);animation:rise .55s both}
 .card h3{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;color:#0b6b4a;font-size:1.12rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
