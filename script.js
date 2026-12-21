@@ -41,4 +41,4 @@ function render(k){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 home();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});

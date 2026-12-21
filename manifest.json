@@ -1,9 +1,9 @@
 {
   "name": "Sunnah With Zaibi",
   "short_name": "Sunnah With Zaibi",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/Sunnah-With-Zaibi/",
+  "start_url": "/Sunnah-With-Zaibi/",
+  "scope": "/Sunnah-With-Zaibi/",
   "display": "standalone",
   "background_color": "#fdf8ec",
   "theme_color": "#0b3d2e",

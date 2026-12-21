@@ -1,4 +1,4 @@
-const C='sunnah-with-zaibi-v14';
+const C='sunnah-with-zaibi-v15';
 const FILES=['./','./index.html','./style.css','./script.js','./data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>
@@ -6,7 +6,7 @@ self.addEventListener('install',e=>{
   ))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sunnah-with-zaibi-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
