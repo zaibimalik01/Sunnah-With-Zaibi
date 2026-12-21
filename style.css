@@ -11,7 +11,7 @@ h1{font-size:2.6rem;letter-spacing:.02em;background:linear-gradient(90deg,#0b6b4
 main{max-width:860px;margin:0 auto;padding:14px 16px 30px}
 .sec-head{text-align:center;margin:14px 0 18px}
 .sec-head h2{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:1.7rem;line-height:1.9;color:#0b6b4a}
-.sec-head p{color:#3d6b58;margin-top:5px;font-size:.94rem}
+.sec-head p{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;color:#3d6b58;margin-top:5px;font-size:.94rem;line-height:1.9}
 .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .folder{position:relative;text-align:left;border:1px solid rgba(184,134,11,.4);background:linear-gradient(160deg,#fffdf5,#fff7dd);border-radius:6px 22px 22px 22px;padding:30px 20px 20px;cursor:pointer;box-shadow:0 12px 28px rgba(11,61,46,.14);transition:transform .2s,box-shadow .2s;animation:rise .55s both;font-family:inherit}
 .folder:before{content:'';position:absolute;top:-13px;left:0;width:46%;height:15px;background:linear-gradient(160deg,#f6d365,#e8c04a);border-radius:10px 14px 0 0;border:1px solid rgba(184,134,11,.4);border-bottom:none}
