@@ -154,3 +154,10 @@ body.dark .place-label select,body.dark .set-row select{background:#0a2e22;color
 body.dark .menu-btn{background:linear-gradient(160deg,#0d3a2a,#0a2e22);color:#f6d365}
 body.dark .compass{background:radial-gradient(circle,#0d3a2a,#0a2e22 70%,#06231a)}
 body.dark .empty-note{background:rgba(255,255,255,.06)}
+.reminder-card{background:linear-gradient(160deg,#fff7dd,#f6e3a1);border:1px solid rgba(184,134,11,.65);border-radius:22px;padding:18px 20px;margin:16px 0 4px;box-shadow:0 14px 30px rgba(184,134,11,.25);animation:rise .55s both}
+.reminder-card h3{color:#7a5606;margin-bottom:8px;font-size:1.05rem}
+.reminder-card p{color:#4a3803;line-height:2;font-size:calc(1rem*var(--fs));margin-bottom:12px}
+body:not(.ltr) .reminder-card p{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;direction:rtl;text-align:right}
+body.dark .reminder-card{background:linear-gradient(160deg,#3a2c05,#2c2104)}
+body.dark .reminder-card h3{color:#f6d365}
+body.dark .reminder-card p{color:#fdf3d3}

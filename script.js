@@ -124,6 +124,7 @@ function home(){
   current=null;
   const shown=cat==='all'?keys:keys.filter(k=>CAT[cat].includes(k));
   main.innerHTML=`<section id="daily" class="daily"></section>
+  <section id="reminder"></section>
   <div class="searchbar"><span>🔎</span><input id="searchInput" type="search" placeholder="${L().search}" aria-label="${L().search}"></div>
   <div id="searchResults"></div>
   <div class="sec-head"><h2>${t().folders}</h2><p>${t().hint}</p></div>
@@ -138,6 +139,7 @@ function home(){
   main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>render(f.dataset.k));
   main.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;home();});
   bindSearch();
+  dailyReminder();
   daily();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -477,6 +479,31 @@ function settingsView(){
   document.getElementById('audioLangSelect').onchange=e=>localStorage.setItem('swz-audio-lang',e.target.value);
   bindPlaceControls(settingsView);
   window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- daily reminder (rotates by day, fully offline, no push) ---- */
+const REMINDERS=[
+{ur:'آج 100 مرتبہ سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ پڑھیں، گناہ معاف ہوں گے چاہے سمندر کی جھاگ کے برابر ہوں۔',en:'Today recite SubhanAllahi wa bihamdihi 100 times — sins are forgiven even if like the foam of the sea.',ko:'오늘 수브한알라히 와 비함디히를 100번 읽으세요. 바다 거품만큼 많아도 죄가 용서됩니다.'},
+{ur:'آج فجر کے بعد صبح کے اذکار ضرور پڑھیں، دن بھر حفاظت رہے گی۔',en:'Today read the Morning Azkaar after Fajr — protection all day.',ko:'오늘 파즈르 후 아침 아즈카르를 꼭 읽으세요. 하루 종일 보호받습니다.'},
+{ur:'آج 33 مرتبہ سُبْحَانَ اللّٰه، 33 مرتبہ اَلْحَمْدُ لِلّٰه، 34 مرتبہ اَللّٰهُ أَكْبَر پڑھیں۔',en:'Today recite SubhanAllah 33, Alhamdulillah 33 and Allahu Akbar 34 times.',ko:'오늘 수브한알라 33번, 알함두릴라 33번, 알라후 아크바르 34번 읽으세요.'},
+{ur:'آج سونے سے پہلے آیۃ الکرسی پڑھیں، رات بھر اللہ کی حفاظت میں رہیں گے۔',en:'Tonight read Ayat al-Kursi before sleeping — Allah will guard you all night.',ko:'오늘 밤 자기 전에 아야툴 쿠르시를 읽으세요. 밤새 알라께서 지켜 주십니다.'},
+{ur:'آج نبی ﷺ پر 100 مرتبہ درود بھیجیں۔',en:'Today send blessings (Durood) upon the Prophet ﷺ 100 times.',ko:'오늘 예언자 ﷺ께 두루드를 100번 보내세요.'},
+{ur:'آج سورۃ الملک پڑھیں، یہ قبر کے عذاب سے شفاعت کرتی ہے۔',en:'Today read Surah Al-Mulk — it intercedes against the punishment of the grave.',ko:'오늘 수라 알물크를 읽으세요. 무덤의 벌로부터 중재해 줍니다.'},
+{ur:'آج 100 مرتبہ أَسْتَغْفِرُ اللّٰهَ پڑھ کر توبہ کریں۔',en:'Today seek forgiveness: recite Astaghfirullah 100 times.',ko:'오늘 아스타그피룰라를 100번 읽으며 용서를 구하세요.'},
+{ur:'آج ہر نماز کے بعد تسبیحِ فاطمہ پڑھنے کی کوشش کریں۔',en:'Today try to read Tasbeeh-e-Fatima after every prayer.',ko:'오늘 매 예배 후 타스비 파티마를 읽어 보세요.'},
+{ur:'آج سورۃ الکہف کی پہلی دس آیات پڑھیں، دجال کے فتنے سے حفاظت ہوگی۔',en:'Today read the first ten verses of Surah Al-Kahf — protection from the trial of Dajjal.',ko:'오늘 수라 알카흐프의 처음 열 구절을 읽으세요. 다잘의 시련으로부터 보호됩니다.'},
+{ur:'آج شام کے اذکار مغرب سے پہلے پڑھ لیں۔',en:'Today read the Evening Azkaar before Maghrib.',ko:'오늘 마그립 전에 저녁 아즈카르를 읽으세요.'},
+{ur:'آج 100 مرتبہ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ پڑھیں۔',en:'Today recite La ilaha illallahu wahdahu la sharika lah 100 times.',ko:'오늘 라 일라하 일랄라후 와흐다후 라 샤리카 라후를 100번 읽으세요.'},
+{ur:'آج والدین کے لیے خاص دعا کریں: رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا۔',en:'Today make a special dua for your parents: Rabbi irhamhuma kama rabbayani sagheera.',ko:'오늘 부모님을 위해 특별히 기도하세요: 랍비 이르함후마 카마 랍바야니 사기라.'},
+{ur:'آج سورۃ یٰسٓ پڑھیں، یہ قرآن کا دل ہے۔',en:'Today read Surah Ya-Sin — the heart of the Quran.',ko:'오늘 수라 야신을 읽으세요. 꾸란의 심장입니다.'},
+{ur:'آج کسی ایک شخص کی مدد کریں یا صدقہ دیں، چاہے مسکراہٹ ہی کیوں نہ ہو۔',en:'Today help someone or give charity — even a smile counts.',ko:'오늘 누군가를 돕거나 자선을 베푸세요. 미소도 자선입니다.'}];
+const REMINDER_TITLE={ur:'⏰ آج کی یاددہانی',en:'⏰ Daily Reminder',ko:'⏰ 오늘의 알림'};
+function dailyReminder(){
+  const box=document.getElementById('reminder');if(!box)return;
+  const day=Math.floor(Date.now()/864e5);
+  const r=REMINDERS[day%REMINDERS.length];
+  box.innerHTML=`<div class="reminder-card"><h3>${REMINDER_TITLE[lang]}</h3><p>${esc(r[lang])}</p>
+  <button class="act" id="reminderTasbeeh">📿 ${L().menuTasbeeh.replace(/^📿 /,'')}</button></div>`;
+  document.getElementById('reminderTasbeeh').onclick=tasbeehView;
 }
 /* ---- side menu drawer ---- */
 function buildDrawer(){
