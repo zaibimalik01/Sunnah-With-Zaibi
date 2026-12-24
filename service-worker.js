@@ -1,4 +1,4 @@
-const C='sunnah-with-zaibi-v19';
+const C='sunnah-with-zaibi-v20';
 const FILES=['./','./index.html','./style.css','./script.js','./data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];

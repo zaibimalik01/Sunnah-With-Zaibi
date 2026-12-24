@@ -5,8 +5,8 @@ let lang=localStorage.getItem('swz-lang')||'ur';
 if(!['ur','en','ko'].includes(lang))lang='ur';
 let current=null,cat='all';
 const UI={
-ur:{dir:'rtl',folders:'📁 اذکار کے فولڈر',hint:'کسی فولڈر پر کلک کریں، اس کی دعائیں کھل جائیں گی',duas:'دعائیں',back:'← واپس فولڈر',times:'مرتبہ',tarjuma:'ترجمہ:',fazeelat:'فضیلت / اہمیت:',reset:'دوبارہ',readMore:'مزید پڑھیں ▼',readLess:'بند کریں ▲',tag:'“خبردار! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔” (الرعد: 28)',by:'از',dailyAyah:'📖 آج کی آیت',dailyHadith:'📜 آج کی حدیث',loading:'لوڈ ہو رہا ہے…',offline:'انٹرنیٹ نہیں ہے — آف لائن دعائیں نیچے موجود ہیں۔',fallback:'نوٹ: اس دعا کا ترجمہ فی الحال اردو میں ہے۔',cats:{all:'سب',azkaar:'اذکار و دعائیں',books:'کتبِ حدیث',history:'تاریخ و سیرت'}},
-en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation (Urdu):',fazeelat:'Virtue / Importance (Urdu):',reset:'Reset',readMore:'Read More ▼',readLess:'Read Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
+ur:{dir:'rtl',folders:'📁 اذکار کے فولڈر',hint:'کسی فولڈر پر کلک کریں، اس کی دعائیں کھل جائیں گی',duas:'دعائیں',back:'← واپس فولڈر',times:'مرتبہ',tarjuma:'ترجمہ:',fazeelat:'فضیلت / اہمیت:',reset:'دوبارہ',readMore:'مزید پڑھیں ▼',readLess:'کم دکھائیں ▲',tag:'“خبردار! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔” (الرعد: 28)',by:'از',dailyAyah:'📖 آج کی آیت',dailyHadith:'📜 آج کی حدیث',loading:'لوڈ ہو رہا ہے…',offline:'انٹرنیٹ نہیں ہے — آف لائن دعائیں نیچے موجود ہیں۔',fallback:'نوٹ: اس دعا کا ترجمہ فی الحال اردو میں ہے۔',cats:{all:'سب',azkaar:'اذکار و دعائیں',books:'کتبِ حدیث',history:'تاریخ و سیرت'}},
+en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation (Urdu):',fazeelat:'Virtue / Importance (Urdu):',reset:'Reset',readMore:'Read More ▼',readLess:'Show Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
 ko:{dir:'ltr',folders:'📁 두아 폴더',hint:'폴더를 눌러 두아를 열어 보세요',duas:'개의 두아',back:'← 폴더로 돌아가기',times:'회',tarjuma:'번역 (우르두어):',fazeelat:'덕목 / 중요성 (우르두어):',reset:'초기화',readMore:'더 읽기 ▼',readLess:'접기 ▲',tag:'“실로 알라를 기억함으로써 마음이 평안을 얻느니라.” (아르라드: 28)',by:'제작',dailyAyah:'📖 오늘의 아야',dailyHadith:'📜 오늘의 하디스',loading:'불러오는 중…',offline:'인터넷이 없습니다 — 아래 오프라인 두아는 그대로 사용할 수 있습니다.',fallback:'참고: 이 두아의 번역은 현재 우르두어로 제공됩니다.',cats:{all:'전체',azkaar:'아즈카르와 두아',books:'하디스 책',history:'역사와 시라'}}
 };
 const F={
@@ -45,6 +45,41 @@ seerat:{en:['Seerah of the Prophet ﷺ','From his blessed birth to his passing']
 const CAT={azkaar:['subah','sham','munajat','rozmarra','darood','tasbeeh','namaz','quran','hifazat','rizq','ramadan'],books:['mishkat','bukhari','muslim','abudawud','tirmizi','nasai','ibnmajah','muwatta','musnadahmad','ibnhibban','mustadrak','mishkat2','hisnehaseen','kitabuddua','amalyaum','adhkar'],history:['anbiya','ghazwaat','islamic-history','seerat']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=()=>UI[lang];
+
+// Inline Read More (Facebook/WhatsApp style): preview stays, the rest
+// continues right after it in the same paragraph. Short text gets no button.
+function collapsible(text,limit,firstLine){
+  text=String(text??'');
+  if(text.length<=limit)return esc(text);
+  let cut=-1;
+  if(firstLine){
+    const nl=text.indexOf('\n');
+    if(nl>0&&nl<=limit)cut=nl;
+  }
+  if(cut<0){
+    if(text.length<=limit)return esc(text);
+    cut=text.lastIndexOf(' ',limit);
+    const nl=text.lastIndexOf('\n',limit);
+    if(nl>cut&&nl>limit*0.4)cut=nl;
+    if(cut<limit*0.4)cut=limit;
+  }
+  const preview=text.slice(0,cut).replace(/\s+$/,'');
+  let rest=text.slice(cut);
+  if(!rest.startsWith('\n'))rest=' '+rest.replace(/^\s+/,'');
+  if(!rest.trim())return esc(text);
+  return `<span class="rm-preview">${esc(preview)}</span><span class="rm-ellipsis">… </span><span class="rm-rest" hidden>${esc(rest)}</span> <button class="read-more" type="button" aria-expanded="false">${t().readMore}</button>`;
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.read-more');if(!btn)return;
+  const wrap=btn.parentElement,rest=wrap.querySelector('.rm-rest'),dots=wrap.querySelector('.rm-ellipsis');
+  if(!rest)return;
+  const open=rest.hidden;
+  rest.hidden=!open;
+  if(dots)dots.hidden=open;
+  btn.textContent=open?t().readLess:t().readMore;
+  btn.setAttribute('aria-expanded',open);
+  btn.classList.toggle('open',open);
+});
 function fTitle(k){return lang==='ur'||!F[k]?DATA[k].title:F[k][lang][0]}
 function fDesc(k){return lang==='ur'||!F[k]?DATA[k].desc:F[k][lang][1]}
 function applyLang(){
@@ -61,7 +96,7 @@ async function daily(){
   const box=document.getElementById('daily');if(!box)return;
   const day=Math.floor(Date.now()/864e5),[s,a]=AYAT[day%AYAT.length];
   box.innerHTML=`<div class="daily-card"><h3>${t().dailyAyah}</h3><p class="daily-load">${t().loading}</p></div><div class="daily-card"><h3>${t().dailyHadith}</h3><p class="daily-load">${t().loading}</p></div>`;
-  const showAyah=res=>{box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${esc(res.arabic_text)}</p><p class="daily-tr">${esc(res.translation)}</p><p class="src">Source: QuranEnc.com — ${QKEY[lang][1]}</p>`;};
+  const showAyah=res=>{box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${collapsible(res.arabic_text,260)}</p><p class="daily-tr">${collapsible(res.translation,340)}</p><p class="src">Source: QuranEnc.com — ${QKEY[lang][1]}</p>`;};
   try{
     const r=await fetch(`https://quranenc.com/api/v1/translation/aya/${QKEY[lang][0]}/${s}/${a}`);
     const j=await r.json(),res=j.result;
@@ -72,7 +107,7 @@ async function daily(){
     try{const saved=JSON.parse(localStorage.getItem('swz-ayah-'+lang)||'null');if(saved&&saved.res){showAyah(saved.res);done=true;}}catch(_){}
     if(!done)box.children[0].innerHTML=`<h3>${t().dailyAyah}</h3><p class="daily-load">${t().offline}</p>`;
   }
-  const showHadith=j=>{box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${esc(j.hadeeth_ar)}</p><p class="daily-tr">${esc(j.hadeeth)}</p><p class="src">${esc(j.attribution)} · ${esc(j.grade)}<br>Source: HadeethEnc.com</p>`;};
+  const showHadith=j=>{box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${collapsible(j.hadeeth_ar,260)}</p><p class="daily-tr">${collapsible(j.hadeeth,340)}</p><p class="src">${esc(j.attribution)} · ${esc(j.grade)}<br>Source: HadeethEnc.com</p>`;};
   try{
     const hl=lang==='ur'?'ur':'en';
     const r=await fetch(`https://hadeethenc.com/api/v1/hadeeths/one?language=${hl}&id=4560`);
@@ -110,12 +145,10 @@ function render(k){
   <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+s.items.map((it,i)=>`
   <article class="card" style="animation-delay:${i*50}ms">
     <h3><span>${i+1}. ${esc(it.n)}</span><span class="badge">${it.c} ${t().times}</span></h3>
-    <p class="arabic">${esc(it.a)}</p>
-    ${it.full?`<button class="read-more" type="button">${t().readMore}</button>
-    <div class="full-surah" hidden>${it.full.split('\n').map(line=>line?`<p class="arabic full-line">${esc(line)}</p>`:'<div class="full-gap"></div>').join('')}</div>`:''}
+    <p class="arabic">${it.full?collapsible(it.full,260,true):collapsible(it.a,260)}</p>
     ${lang!=='ur'?`<p class="fallback">${t().fallback}</p>`:''}
-    <p class="urdu"><b>${t().tarjuma}</b> ${esc(it.u)}</p>
-    <div class="imp"><b>${t().fazeelat}</b> ${esc(it.i)}</div>
+    <p class="urdu"><b>${t().tarjuma}</b> ${collapsible(it.u,340)}</p>
+    <div class="imp"><b>${t().fazeelat}</b> ${collapsible(it.i,240)}</div>
     <div class="counter">
       <button class="count-btn" data-c="${it.c}">0</button>
       <div class="bar"><i></i></div>
@@ -127,8 +160,6 @@ function render(k){
     const btn=card.querySelector('.count-btn'),bar=card.querySelector('.bar i'),target=+btn.dataset.c;let n=0;
     btn.onclick=()=>{if(n<target){n++;btn.textContent=n;bar.style.width=(n/target*100)+'%';if(navigator.vibrate)navigator.vibrate(15);if(n===target){btn.classList.add('done');btn.textContent='✓';if(navigator.vibrate)navigator.vibrate([60,40,60]);}}};
     card.querySelector('.reset').onclick=()=>{n=0;btn.textContent=0;btn.classList.remove('done');bar.style.width=0};
-    const rm=card.querySelector('.read-more');
-    if(rm){const full=card.querySelector('.full-surah');rm.onclick=()=>{const open=full.hidden;full.hidden=!open;rm.textContent=open?t().readLess:t().readMore;rm.classList.toggle('open',open);};}
   });
   window.scrollTo({top:0,behavior:'smooth'});
 }
