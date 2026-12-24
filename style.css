@@ -44,6 +44,9 @@ footer{text-align:center;padding:26px 16px 38px;border-top:1px solid rgba(184,13
 .soc svg{width:30px;height:30px;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .soc:after{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0));border-radius:17px 17px 50% 50%}
 .copy{margin-top:18px;color:#3d6b58;font-size:.88rem;line-height:1.8}
+.partner{margin-top:10px;color:#0b6b4a;font-size:.92rem;font-weight:700;line-height:1.9}
+.partner a{color:#0b6b4a;text-decoration:none;border-bottom:1px solid rgba(184,134,11,.7)}
+.partner a:hover{color:#b8860b}
 .read-more{display:inline-block;margin:2px 0 8px;border:1px solid rgba(184,134,11,.65);background:linear-gradient(160deg,#fff7dd,#f6e3a1);color:#7a5606;border-radius:999px;padding:9px 20px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',system-ui,sans-serif;box-shadow:0 6px 16px rgba(184,134,11,.25);transition:transform .15s,box-shadow .15s}
 .read-more:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(184,134,11,.35)}
 .read-more:active{transform:scale(.97)}

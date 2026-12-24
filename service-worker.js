@@ -1,4 +1,4 @@
-const C='sunnah-with-zaibi-v15';
+const C='sunnah-with-zaibi-v16';
 const FILES=['./','./index.html','./style.css','./script.js','./data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>
