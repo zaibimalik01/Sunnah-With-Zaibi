@@ -6,8 +6,8 @@ if(!['ur','en','ko'].includes(lang))lang='ur';
 let current=null,cat='all';
 const UI={
 ur:{dir:'rtl',folders:'📁 اذکار کے فولڈر',hint:'کسی فولڈر پر کلک کریں، اس کی دعائیں کھل جائیں گی',duas:'دعائیں',back:'← واپس فولڈر',times:'مرتبہ',tarjuma:'ترجمہ:',fazeelat:'فضیلت / اہمیت:',reset:'دوبارہ',readMore:'مزید پڑھیں ▼',readLess:'کم دکھائیں ▲',tag:'“خبردار! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔” (الرعد: 28)',by:'از',dailyAyah:'📖 آج کی آیت',dailyHadith:'📜 آج کی حدیث',loading:'لوڈ ہو رہا ہے…',offline:'انٹرنیٹ نہیں ہے — آف لائن دعائیں نیچے موجود ہیں۔',fallback:'نوٹ: اس دعا کا ترجمہ فی الحال اردو میں ہے۔',cats:{all:'سب',azkaar:'اذکار و دعائیں',books:'کتبِ حدیث',history:'تاریخ و سیرت'}},
-en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation (Urdu):',fazeelat:'Virtue / Importance (Urdu):',reset:'Reset',readMore:'Read More ▼',readLess:'Show Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
-ko:{dir:'ltr',folders:'📁 두아 폴더',hint:'폴더를 눌러 두아를 열어 보세요',duas:'개의 두아',back:'← 폴더로 돌아가기',times:'회',tarjuma:'번역 (우르두어):',fazeelat:'덕목 / 중요성 (우르두어):',reset:'초기화',readMore:'더 읽기 ▼',readLess:'접기 ▲',tag:'“실로 알라를 기억함으로써 마음이 평안을 얻느니라.” (아르라드: 28)',by:'제작',dailyAyah:'📖 오늘의 아야',dailyHadith:'📜 오늘의 하디스',loading:'불러오는 중…',offline:'인터넷이 없습니다 — 아래 오프라인 두아는 그대로 사용할 수 있습니다.',fallback:'참고: 이 두아의 번역은 현재 우르두어로 제공됩니다.',cats:{all:'전체',azkaar:'아즈카르와 두아',books:'하디스 책',history:'역사와 시라'}}
+en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation:',fazeelat:'Virtue / Importance:',reset:'Reset',readMore:'Read More ▼',readLess:'Show Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
+ko:{dir:'ltr',folders:'📁 두아 폴더',hint:'폴더를 눌러 두아를 열어 보세요',duas:'개의 두아',back:'← 폴더로 돌아가기',times:'회',tarjuma:'번역:',fazeelat:'덕목 / 중요성:',reset:'초기화',readMore:'더 읽기 ▼',readLess:'접기 ▲',tag:'“실로 알라를 기억함으로써 마음이 평안을 얻느니라.” (아르라드: 28)',by:'제작',dailyAyah:'📖 오늘의 아야',dailyHadith:'📜 오늘의 하디스',loading:'불러오는 중…',offline:'인터넷이 없습니다 — 아래 오프라인 두아는 그대로 사용할 수 있습니다.',fallback:'참고: 이 두아의 번역은 현재 우르두어로 제공됩니다.',cats:{all:'전체',azkaar:'아즈카르와 두아',books:'하디스 책',history:'역사와 시라'}}
 };
 const F={
 subah:{en:['Morning Azkaar','Authentic remembrances after Fajr'],ko:['아침 아즈카르','파즈르 후의 예언자적 기념']},
@@ -183,11 +183,10 @@ function toggleFav(id){const s=favSet();s.has(id)?s.delete(id):s.add(id);localSt
 function cardHTML(k,it,i){
   const id=k+':'+i,on=favSet().has(id);
   return `<article class="card" data-id="${id}" style="animation-delay:${Math.min(i,12)*50}ms">
-    <h3><span>${i+1}. ${esc(it.n)}</span><span class="badge">${it.c} ${t().times}</span></h3>
+    <h3><span>${i+1}. ${esc(locTitle(id,it))}</span><span class="badge">${it.c} ${t().times}</span></h3>
     <p class="arabic">${it.full?collapsible(it.full,260,true):collapsible(it.a,260)}</p>
-    ${lang!=='ur'?`<p class="fallback">${t().fallback}</p>`:''}
-    <p class="urdu"><b>${t().tarjuma}</b> ${collapsible(it.u,340)}</p>
-    <div class="imp"><b>${t().fazeelat}</b> ${collapsible(it.i,240)}</div>
+    <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}</b> ${collapsible(locText(id,it),340)}</p>
+    <div class="imp" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().fazeelat}</b> ${collapsible(locImp(id,it),240)}</div>
     <div class="actions">
       <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
       <button class="act listen-btn">🔊 ${L().listen}</button>
@@ -201,6 +200,10 @@ function cardHTML(k,it,i){
   </article>`;
 }
 function itemOf(id){const [k,i]=id.split(':');return DATA[k]&&DATA[k].items[+i];}
+function trOf(id){return (typeof TR!=='undefined'&&TR[id])||{};}
+function locTitle(id,it){const tr=trOf(id);return lang==='en'?(tr.ne||it.n):lang==='ko'?(tr.nk||it.n):it.n;}
+function locText(id,it){const tr=trOf(id);return lang==='en'?(tr.ue||it.u):lang==='ko'?(tr.uk||it.u):it.u;}
+function locImp(id,it){const tr=trOf(id);return lang==='en'?(tr.ie||it.i):lang==='ko'?(tr.ik||it.i):it.i;}
 function bindCards(root){
   root.querySelectorAll('.card').forEach(card=>{
     const btn=card.querySelector('.count-btn'),bar=card.querySelector('.bar i'),target=+btn.dataset.c;let n=0;
@@ -215,34 +218,52 @@ function bindCards(root){
 }
 async function shareItem(id){
   const it=itemOf(id);if(!it)return;
-  const text=it.n+'\n\n'+(it.a||'')+'\n\n'+(it.u||'')+'\n\n— Sunnah With Zaibi\nhttps://zaibimalik01.github.io/Sunnah-With-Zaibi/';
-  if(navigator.share){try{await navigator.share({title:it.n,text});return;}catch(e){if(e.name==='AbortError')return;}}
+  const text=locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(locText(id,it)||'')+'\n\n— Sunnah With Zaibi\nhttps://zaibimalik01.github.io/Sunnah-With-Zaibi/';
+  if(navigator.share){try{await navigator.share({title:locTitle(id,it),text});return;}catch(e){if(e.name==='AbortError')return;}}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
 /* ---- audio (device TTS, offline-capable) ---- */
-let speakingBtn=null;
+let speakingBtn=null,speakQueue=[],resumeTimer=null;
+function stopSpeak(){try{speechSynthesis.cancel();}catch(e){} if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null;} if(speakingBtn)speakingBtn.textContent='🔊 '+L().listen; speakingBtn=null; speakQueue=[];}
 function speakItem(id,btn){
-  const it=itemOf(id);if(!it||!('speechSynthesis' in window))return;
-  if(speechSynthesis.speaking){speechSynthesis.cancel();if(speakingBtn)speakingBtn.textContent='🔊 '+L().listen;speakingBtn=null;return;}
+  const it=itemOf(id);if(!it)return;
+  if(!('speechSynthesis' in window)){btn.textContent='🔇';setTimeout(()=>btn.textContent='🔊 '+L().listen,1500);return;}
+  if(speakingBtn){const was=speakingBtn;stopSpeak();if(was===btn)return;}
   const audioLang=localStorage.getItem('swz-audio-lang')||lang;
-  const voices=speechSynthesis.getVoices();
-  const pick=code=>voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(code));
+  const tr=trOf(id);
+  const transText=audioLang==='en'?(tr.ue||it.u):audioLang==='ko'?(tr.uk||it.u):it.u;
   const chunks=[];
-  const split=(txt,code)=>{String(txt||'').replace(/\s+/g,' ').match(/[^.!؟۔]{1,180}[.!؟۔]?/g)?.forEach(s=>{if(s.trim())chunks.push([s.trim(),code]);});};
+  const split=(txt,code)=>{
+    const clean=String(txt||'').replace(/[﴿﴾۝۞]/g,' ').replace(/\s+/g,' ').trim();
+    if(!clean)return;
+    const sentences=clean.split(/(?<=[.!?؟۔])\s+/);
+    sentences.forEach(sent=>{
+      let rest=sent.trim();
+      while(rest.length>150){let cut=rest.lastIndexOf(' ',150);if(cut<60)cut=150;chunks.push([rest.slice(0,cut).trim(),code]);rest=rest.slice(cut).trim();}
+      if(rest)chunks.push([rest,code]);
+    });
+  };
   split(it.a,'ar');
-  split(it.u,audioLang==='en'?'en':audioLang==='ko'?'ko':'ur');
+  split(transText,audioLang);
   if(!chunks.length)return;
   speakingBtn=btn;btn.textContent='⏹ '+L().stop;
-  chunks.forEach(([txt,code],idx)=>{
+  try{speechSynthesis.cancel();}catch(e){}
+  const voices=speechSynthesis.getVoices()||[];
+  const pick=code=>voices.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(code));
+  speakQueue=chunks.map(([txt,code],idx)=>{
     const u=new SpeechSynthesisUtterance(txt);
     u.lang=code==='ar'?'ar-SA':code==='ur'?'ur-PK':code==='ko'?'ko-KR':'en-US';
     const v=pick(code);if(v)u.voice=v;
-    u.rate=0.9;
-    if(idx===chunks.length-1)u.onend=u.onerror=()=>{btn.textContent='🔊 '+L().listen;speakingBtn=null;};
-    speechSynthesis.speak(u);
+    u.rate=code==='ar'?0.85:0.95;u.pitch=1;u.volume=1;
+    if(idx===chunks.length-1){u.onend=()=>stopSpeak();u.onerror=()=>stopSpeak();}
+    return u;
   });
+  // Chrome Android bug: long speech pauses; resume periodically.
+  resumeTimer=setInterval(()=>{try{if(speechSynthesis.speaking&&speechSynthesis.paused)speechSynthesis.resume();}catch(e){}},4000);
+  speakQueue.forEach(u=>speechSynthesis.speak(u));
+  try{speechSynthesis.resume();}catch(e){}
 }
-if('speechSynthesis' in window)speechSynthesis.getVoices();
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
 /* ---- search ---- */
 function bindSearch(){
   const inp=document.getElementById('searchInput'),box=document.getElementById('searchResults');
@@ -253,7 +274,7 @@ function bindSearch(){
     const hits=[];
     for(const k of keys){
       DATA[k].items.forEach((it,i)=>{
-        const hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+fTitle(k)).toLowerCase();
+        const tr=trOf(k+':'+i);const hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+(tr.ne||'')+' '+(tr.ue||'')+' '+(tr.nk||'')+' '+(tr.uk||'')+' '+fTitle(k)).toLowerCase();
         if(hay.includes(q))hits.push([k,it,i]);
       });
       if(hits.length>=40)break;
