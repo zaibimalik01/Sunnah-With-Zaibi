@@ -89,7 +89,7 @@ function applyLang(){
   const tag=document.getElementById('tagu');if(tag)tag.textContent=t().tag;
   const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>Malik Zada</b>';
 }
-document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();current?render(current):home();});
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();refreshView();});
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEY={ur:['urdu_junagarhi','Muhammad Junagarhi, v1.1.3'],en:['english_rwwad','Rowwad Translation Center, v1.0.22'],ko:['korean_rwwad','Rowwad Translation Center, v1.0.11']};
 async function daily(){
@@ -124,6 +124,8 @@ function home(){
   current=null;
   const shown=cat==='all'?keys:keys.filter(k=>CAT[cat].includes(k));
   main.innerHTML=`<section id="daily" class="daily"></section>
+  <div class="searchbar"><span>🔎</span><input id="searchInput" type="search" placeholder="${L().search}" aria-label="${L().search}"></div>
+  <div id="searchResults"></div>
   <div class="sec-head"><h2>${t().folders}</h2><p>${t().hint}</p></div>
   <div class="cats">${Object.keys(t().cats).map(c=>`<button class="cat ${c===cat?'active':''}" data-c="${c}">${t().cats[c]}</button>`).join('')}</div>
   <div class="folders">`+shown.map((k,i)=>{const s=DATA[k];return `
@@ -135,6 +137,7 @@ function home(){
     </button>`}).join('')+`</div>`;
   main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>render(f.dataset.k));
   main.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;home();});
+  bindSearch();
   daily();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -142,27 +145,376 @@ function render(k){
   current=k;
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+s.items.map((it,i)=>`
-  <article class="card" style="animation-delay:${i*50}ms">
+  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+s.items.map((it,i)=>cardHTML(k,it,i)).join('');
+  document.getElementById('back').onclick=home;
+  bindCards(main);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ================= Features (2026-12-24): menu, search, favorites,
+   tasbeeh, prayer times, qibla, dark mode, font size, share, audio.
+   All work offline after install; settings in localStorage. ============ */
+const LX={
+ur:{menuHome:'🏠 ہوم',menuQuran:'📖 قرآن',menuHadith:'📜 کتبِ حدیث',menuDuas:'🤲 اذکار و دعائیں',menuHistory:'🕌 تاریخ و سیرت',menuFav:'❤️ پسندیدہ',menuTasbeeh:'📿 تسبیح',menuPrayer:'🕋 نماز کے اوقات',menuQibla:'🧭 قبلہ کی سمت',menuSettings:'⚙️ ترتیبات',search:'دعا یا حدیث تلاش کریں…',noResults:'کوئی نتیجہ نہیں ملا',results:'نتائج',favEmpty:'ابھی کوئی پسندیدہ نہیں۔ کسی دعا پر ❤️ دبائیں، وہ یہاں آ جائے گی۔',share:'شیئر',listen:'سنیں',stop:'روکیں',fav:'پسندیدہ',tasbeehTitle:'📿 تسبیح کاؤنٹر',target:'ہدف',free:'آزاد',total:'کل',prayerTitle:'🕋 نماز کے اوقات',qiblaTitle:'🧭 قبلہ کی سمت',settingsTitle:'⚙️ ترتیبات',detect:'📍 میری جگہ معلوم کریں',chooseCity:'یا شہر چنیں',locating:'جگہ معلوم ہو رہی ہے…',locDenied:'جگہ کی اجازت نہیں ملی — نیچے سے شہر چن لیں۔',yourPlace:'آپ کی جگہ',nextPrayer:'اگلی نماز',inTime:'میں',qiblaFrom:'قبلہ اس سمت میں ہے',degrees:'درجے',fromNorth:'شمال سے',distance:'مکہ مکرمہ سے فاصلہ',km:'کلومیٹر',compassHint:'موبائل گھمائیں، تیر قبلے کی طرف رہے گا۔ اگر کمپاس نہ چلے تو درجے دیکھ کر سمت معلوم کریں۔',enableCompass:'کمپاس چلائیں',darkMode:'🌙 ڈارک موڈ',fontSize:'🔠 حرف کا سائز',language:'🌐 زبان',method:'حساب کا طریقہ',asrMethod:'عصر کا وقت',hanafi:'حنفی',shafi:'شافعی / مالکی / حنبلی',audioLang:'🔊 آواز کی زبان',audioNote:'آواز موبائل کی اپنی آواز سے چلتی ہے، انٹرنیٹ کے بغیر بھی۔ جس زبان کی آواز موبائل میں نہ ہو، وہ نہیں چلے گی۔',offlineNote:'یہ سب انسٹال کے بعد انٹرنیٹ کے بغیر بھی چلتا ہے۔',prayers:{fajr:'فجر',sunrise:'طلوعِ آفتاب',dhuhr:'ظہر',asr:'عصر',maghrib:'مغرب',isha:'عشاء'},dirs:['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'],copied:'کاپی ہو گیا ✓'},
+en:{menuHome:'🏠 Home',menuQuran:'📖 Quran',menuHadith:'📜 Hadith Books',menuDuas:'🤲 Azkaar & Duas',menuHistory:'🕌 History & Seerah',menuFav:'❤️ Favorites',menuTasbeeh:'📿 Tasbeeh',menuPrayer:'🕋 Prayer Times',menuQibla:'🧭 Qibla Direction',menuSettings:'⚙️ Settings',search:'Search a dua or hadith…',noResults:'No results found',results:'results',favEmpty:'No favorites yet. Tap ❤️ on any dua and it will appear here.',share:'Share',listen:'Listen',stop:'Stop',fav:'Favorite',tasbeehTitle:'📿 Tasbeeh Counter',target:'Target',free:'Free',total:'Total',prayerTitle:'🕋 Prayer Times',qiblaTitle:'🧭 Qibla Direction',settingsTitle:'⚙️ Settings',detect:'📍 Detect my location',chooseCity:'or choose a city',locating:'Finding your location…',locDenied:'Location permission denied — choose a city below.',yourPlace:'Your place',nextPrayer:'Next prayer',inTime:'in',qiblaFrom:'The Qibla is in this direction',degrees:'degrees',fromNorth:'from North',distance:'Distance to Makkah',km:'km',compassHint:'Turn your phone; the arrow keeps pointing to the Qibla. If the compass does not move, use the degrees.',enableCompass:'Enable compass',darkMode:'🌙 Dark mode',fontSize:'🔠 Font size',language:'🌐 Language',method:'Calculation method',asrMethod:'Asr time',hanafi:'Hanafi',shafi:'Shafi / Maliki / Hanbali',audioLang:'🔊 Audio language',audioNote:'Audio uses your phone’s own voice, even without internet. A language whose voice is not on the phone will not play.',offlineNote:'All of this works offline after install, without internet.',prayers:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},dirs:['North','North-East','East','South-East','South','South-West','West','North-West'],copied:'Copied ✓'},
+ko:{menuHome:'🏠 홈',menuQuran:'📖 꾸란',menuHadith:'📜 하디스 책',menuDuas:'🤲 아즈카르와 두아',menuHistory:'🕌 역사와 시라',menuFav:'❤️ 즐겨찾기',menuTasbeeh:'📿 타스비',menuPrayer:'🕋 예배 시간',menuQibla:'🧭 키블라 방향',menuSettings:'⚙️ 설정',search:'두아나 하디스 검색…',noResults:'결과가 없습니다',results:'개 결과',favEmpty:'즐겨찾기가 없습니다. 두아의 ❤️를 누르면 여기에 나타납니다.',share:'공유',listen:'듣기',stop:'중지',fav:'즐겨찾기',tasbeehTitle:'📿 타스비 카운터',target:'목표',free:'자유',total:'합계',prayerTitle:'🕋 예배 시간',qiblaTitle:'🧭 키블라 방향',settingsTitle:'⚙️ 설정',detect:'📍 내 위치 찾기',chooseCity:'또는 도시 선택',locating:'위치를 찾는 중…',locDenied:'위치 권한이 없습니다 — 아래에서 도시를 선택하세요.',yourPlace:'내 위치',nextPrayer:'다음 예배',inTime:'후',qiblaFrom:'키블라는 이 방향입니다',degrees:'도',fromNorth:'북쪽 기준',distance:'메카까지 거리',km:'km',compassHint:'휴대폰을 돌리면 화살표가 키블라를 가리킵니다. 나침반이 움직이지 않으면 도수를 보세요.',enableCompass:'나침반 켜기',darkMode:'🌙 다크 모드',fontSize:'🔠 글자 크기',language:'🌐 언어',method:'계산 방법',asrMethod:'아스르 시간',hanafi:'하나피',shafi:'샤피 / 말리키 / 한발리',audioLang:'🔊 음성 언어',audioNote:'음성은 휴대폰 자체 음성으로 재생되며 인터넷이 없어도 됩니다. 휴대폰에 없는 언어 음성은 재생되지 않습니다.',offlineNote:'설치 후 인터넷 없이도 모두 작동합니다.',prayers:{fajr:'파즈르',sunrise:'일출',dhuhr:'주흐르',asr:'아스르',maghrib:'마그립',isha:'이샤'},dirs:['북','북동','동','남동','남','남서','서','북서'],copied:'복사됨 ✓'}
+};
+const L=()=>LX[lang];
+let view='home';
+function refreshView(){
+  if(view==='home'){current?render(current):home();}
+  else if(view==='fav')favView();
+  else if(view==='tasbeeh')tasbeehView();
+  else if(view==='prayer')prayerView();
+  else if(view==='qibla')qiblaView();
+  else if(view==='settings')settingsView();
+}
+/* ---- settings: dark mode + font size ---- */
+function applyPrefs(){
+  document.body.classList.toggle('dark',localStorage.getItem('swz-dark')==='1');
+  const fs=parseFloat(localStorage.getItem('swz-font')||'1');
+  document.documentElement.style.setProperty('--fs',fs);
+}
+/* ---- favorites ---- */
+const favSet=()=>new Set(JSON.parse(localStorage.getItem('swz-fav')||'[]'));
+function toggleFav(id){const s=favSet();s.has(id)?s.delete(id):s.add(id);localStorage.setItem('swz-fav',JSON.stringify([...s]));return s.has(id);}
+/* ---- card with actions ---- */
+function cardHTML(k,it,i){
+  const id=k+':'+i,on=favSet().has(id);
+  return `<article class="card" data-id="${id}" style="animation-delay:${Math.min(i,12)*50}ms">
     <h3><span>${i+1}. ${esc(it.n)}</span><span class="badge">${it.c} ${t().times}</span></h3>
     <p class="arabic">${it.full?collapsible(it.full,260,true):collapsible(it.a,260)}</p>
     ${lang!=='ur'?`<p class="fallback">${t().fallback}</p>`:''}
     <p class="urdu"><b>${t().tarjuma}</b> ${collapsible(it.u,340)}</p>
     <div class="imp"><b>${t().fazeelat}</b> ${collapsible(it.i,240)}</div>
+    <div class="actions">
+      <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
+      <button class="act listen-btn">🔊 ${L().listen}</button>
+      <button class="act share-btn">↗ ${L().share}</button>
+    </div>
     <div class="counter">
       <button class="count-btn" data-c="${it.c}">0</button>
       <div class="bar"><i></i></div>
       <button class="reset">${t().reset}</button>
     </div>
-  </article>`).join('');
-  document.getElementById('back').onclick=home;
-  main.querySelectorAll('.card').forEach(card=>{
+  </article>`;
+}
+function itemOf(id){const [k,i]=id.split(':');return DATA[k]&&DATA[k].items[+i];}
+function bindCards(root){
+  root.querySelectorAll('.card').forEach(card=>{
     const btn=card.querySelector('.count-btn'),bar=card.querySelector('.bar i'),target=+btn.dataset.c;let n=0;
     btn.onclick=()=>{if(n<target){n++;btn.textContent=n;bar.style.width=(n/target*100)+'%';if(navigator.vibrate)navigator.vibrate(15);if(n===target){btn.classList.add('done');btn.textContent='✓';if(navigator.vibrate)navigator.vibrate([60,40,60]);}}};
     card.querySelector('.reset').onclick=()=>{n=0;btn.textContent=0;btn.classList.remove('done');bar.style.width=0};
+    const fav=card.querySelector('.fav-btn');
+    fav.onclick=()=>{const on=toggleFav(card.dataset.id);fav.textContent=on?'❤️':'🤍';fav.classList.toggle('on',on);if(view==='fav'&&!on)favView();};
+    card.querySelector('.share-btn').onclick=()=>shareItem(card.dataset.id);
+    const lb=card.querySelector('.listen-btn');
+    lb.onclick=()=>speakItem(card.dataset.id,lb);
   });
+}
+async function shareItem(id){
+  const it=itemOf(id);if(!it)return;
+  const text=it.n+'\n\n'+(it.a||'')+'\n\n'+(it.u||'')+'\n\n— Sunnah With Zaibi\nhttps://zaibimalik01.github.io/Sunnah-With-Zaibi/';
+  if(navigator.share){try{await navigator.share({title:it.n,text});return;}catch(e){if(e.name==='AbortError')return;}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+/* ---- audio (device TTS, offline-capable) ---- */
+let speakingBtn=null;
+function speakItem(id,btn){
+  const it=itemOf(id);if(!it||!('speechSynthesis' in window))return;
+  if(speechSynthesis.speaking){speechSynthesis.cancel();if(speakingBtn)speakingBtn.textContent='🔊 '+L().listen;speakingBtn=null;return;}
+  const audioLang=localStorage.getItem('swz-audio-lang')||lang;
+  const voices=speechSynthesis.getVoices();
+  const pick=code=>voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(code));
+  const chunks=[];
+  const split=(txt,code)=>{String(txt||'').replace(/\s+/g,' ').match(/[^.!؟۔]{1,180}[.!؟۔]?/g)?.forEach(s=>{if(s.trim())chunks.push([s.trim(),code]);});};
+  split(it.a,'ar');
+  split(it.u,audioLang==='en'?'en':audioLang==='ko'?'ko':'ur');
+  if(!chunks.length)return;
+  speakingBtn=btn;btn.textContent='⏹ '+L().stop;
+  chunks.forEach(([txt,code],idx)=>{
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang=code==='ar'?'ar-SA':code==='ur'?'ur-PK':code==='ko'?'ko-KR':'en-US';
+    const v=pick(code);if(v)u.voice=v;
+    u.rate=0.9;
+    if(idx===chunks.length-1)u.onend=u.onerror=()=>{btn.textContent='🔊 '+L().listen;speakingBtn=null;};
+    speechSynthesis.speak(u);
+  });
+}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+/* ---- search ---- */
+function bindSearch(){
+  const inp=document.getElementById('searchInput'),box=document.getElementById('searchResults');
+  if(!inp)return;
+  inp.oninput=()=>{
+    const q=inp.value.trim().toLowerCase();
+    if(q.length<2){box.innerHTML='';return;}
+    const hits=[];
+    for(const k of keys){
+      DATA[k].items.forEach((it,i)=>{
+        const hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+fTitle(k)).toLowerCase();
+        if(hay.includes(q))hits.push([k,it,i]);
+      });
+      if(hits.length>=40)break;
+    }
+    box.innerHTML=`<div class="sec-head"><h2>🔎 ${hits.length} ${L().results}</h2></div>`+
+      (hits.length?hits.slice(0,40).map(([k,it,i])=>`<p class="search-folder">${DATA[k].icon} ${esc(fTitle(k))}</p>`+cardHTML(k,it,i)).join('')
+        :`<p class="empty-note">${L().noResults}</p>`);
+    bindCards(box);
+  };
+}
+/* ---- favorites view ---- */
+function favView(){
+  view='fav';current=null;
+  const ids=[...favSet()].filter(id=>itemOf(id));
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L().menuFav}</h2><p>${ids.length} ${t().duas}</p></div>`+
+  (ids.length?ids.map(id=>{const k=id.split(':')[0];return `<p class="search-folder">${DATA[k].icon} ${esc(fTitle(k))}</p>`+cardHTML(k,itemOf(id),+id.split(':')[1]);}).join('')
+    :`<p class="empty-note">${L().favEmpty}</p>`);
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  bindCards(main);window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- tasbeeh ---- */
+const DHIKR=[['سُبْحَانَ اللّٰه','SubhanAllah'],['اَلْحَمْدُ لِلّٰه','Alhamdulillah'],['اَللّٰهُ أَكْبَر','Allahu Akbar'],['لَا إِلٰهَ إِلَّا اللّٰه','La ilaha illallah'],['أَسْتَغْفِرُ اللّٰه','Astaghfirullah'],['اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ','Allahumma salli ala Muhammad']];
+function tasbeehView(){
+  view='tasbeeh';current=null;
+  let idx=+localStorage.getItem('swz-tasbeeh-idx')||0;
+  let target=+localStorage.getItem('swz-tasbeeh-target')||33;
+  let count=+localStorage.getItem('swz-tasbeeh-count')||0;
+  let total=+localStorage.getItem('swz-tasbeeh-total')||0;
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L().tasbeehTitle}</h2><p>${L().offlineNote}</p></div>
+  <div class="cats">${DHIKR.map((d,i)=>`<button class="cat ${i===idx?'active':''}" data-i="${i}">${d[1]}</button>`).join('')}</div>
+  <div class="tasbeeh-box">
+    <p class="arabic tasbeeh-word">${DHIKR[idx][0]}</p>
+    <button id="tasbeehBtn" class="tasbeeh-btn">${count}</button>
+    <div class="bar tasbeeh-bar"><i style="width:${target?Math.min(100,count/target*100):0}%"></i></div>
+    <p class="tasbeeh-meta">${L().target}: <b>${target||L().free}</b> · ${L().total}: <b id="tasbeehTotal">${total}</b></p>
+    <div class="cats">${[33,99,100,0].map(v=>`<button class="cat ${v===target?'active':''}" data-t="${v}">${v||L().free}</button>`).join('')}</div>
+    <button class="reset" id="tasbeehReset">${t().reset}</button>
+  </div>`;
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{localStorage.setItem('swz-tasbeeh-idx',b.dataset.i);localStorage.setItem('swz-tasbeeh-count',0);tasbeehView();});
+  main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{localStorage.setItem('swz-tasbeeh-target',b.dataset.t);tasbeehView();});
+  const btn=document.getElementById('tasbeehBtn'),bar=main.querySelector('.tasbeeh-bar i');
+  btn.onclick=()=>{
+    count++;total++;
+    localStorage.setItem('swz-tasbeeh-count',count);localStorage.setItem('swz-tasbeeh-total',total);
+    btn.textContent=count;document.getElementById('tasbeehTotal').textContent=total;
+    if(target)bar.style.width=Math.min(100,count/target*100)+'%';
+    if(navigator.vibrate)navigator.vibrate(15);
+    if(target&&count===target){btn.classList.add('done');btn.textContent='✓ '+count;if(navigator.vibrate)navigator.vibrate([80,50,80,50,160]);}
+  };
+  document.getElementById('tasbeehReset').onclick=()=>{localStorage.setItem('swz-tasbeeh-count',0);tasbeehView();};
   window.scrollTo({top:0,behavior:'smooth'});
 }
+/* ---- location, prayer times, qibla ---- */
+const CITIES=[
+['Karachi, Pakistan',24.8608,67.0011,'Asia/Karachi'],['Lahore, Pakistan',31.5497,74.3436,'Asia/Karachi'],
+['Islamabad, Pakistan',33.7294,73.0931,'Asia/Karachi'],['Makkah, Saudi Arabia',21.3891,39.8579,'Asia/Riyadh'],
+['Madinah, Saudi Arabia',24.5247,39.5692,'Asia/Riyadh'],['Dubai, UAE',25.2048,55.2708,'Asia/Dubai'],
+['Seoul, South Korea',37.5665,126.9780,'Asia/Seoul'],['Busan, South Korea',35.1796,129.0756,'Asia/Seoul'],
+['Kuala Lumpur, Malaysia',3.1390,101.6869,'Asia/Kuala_Lumpur'],['Jakarta, Indonesia',-6.2088,106.8456,'Asia/Jakarta'],
+['Dhaka, Bangladesh',23.8103,90.4125,'Asia/Dhaka'],['Delhi, India',28.6139,77.2090,'Asia/Kolkata'],
+['Istanbul, Türkiye',41.0082,28.9784,'Europe/Istanbul'],['London, UK',51.5074,-0.1278,'Europe/London'],
+['Berlin, Germany',52.5200,13.4050,'Europe/Berlin'],['Paris, France',48.8566,2.3522,'Europe/Paris'],
+['Moscow, Russia',55.7558,37.6173,'Europe/Moscow'],['New York, USA',40.7128,-74.0060,'America/New_York'],
+['Chicago, USA',41.8781,-87.6298,'America/Chicago'],['Los Angeles, USA',34.0522,-118.2437,'America/Los_Angeles'],
+['Toronto, Canada',43.6532,-79.3832,'America/Toronto'],['Sydney, Australia',-33.8688,151.2093,'Australia/Sydney']];
+function tzOffset(tz,date){
+  try{
+    const s=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'longOffset'}).format(date);
+    const m=s.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/);
+    if(m)return +m[1]+(m[2]?Math.sign(+m[1])*(+m[2]/60):0);
+  }catch(e){}
+  return -date.getTimezoneOffset()/60;
+}
+function getPlace(){
+  try{const p=JSON.parse(localStorage.getItem('swz-place')||'null');if(p&&isFinite(p.lat))return p;}catch(e){}
+  return {name:'Karachi, Pakistan',lat:24.8608,lng:67.0011,tz:'Asia/Karachi'};
+}
+function placeControlsHTML(){
+  const p=getPlace();
+  return `<div class="place-box">
+    <p class="place-name">📍 ${L().yourPlace}: <b>${esc(p.name)}</b></p>
+    <button class="cat" id="detectBtn">${L().detect}</button>
+    <label class="place-label">${L().chooseCity}
+      <select id="citySelect"><option value="">—</option>${CITIES.map((c,i)=>`<option value="${i}" ${c[0]===p.name?'selected':''}>${c[0]}</option>`).join('')}</select>
+    </label>
+    <p class="place-msg" id="placeMsg"></p>
+    <p class="place-note">${L().offlineNote}</p>
+  </div>`;
+}
+function bindPlaceControls(rerender){
+  const sel=document.getElementById('citySelect'),msg=document.getElementById('placeMsg');
+  if(sel)sel.onchange=()=>{
+    if(sel.value==='')return;
+    const c=CITIES[+sel.value];
+    localStorage.setItem('swz-place',JSON.stringify({name:c[0],lat:c[1],lng:c[2],tz:c[3]}));
+    rerender();
+  };
+  const btn=document.getElementById('detectBtn');
+  if(btn)btn.onclick=()=>{
+    if(!navigator.geolocation){msg.textContent=L().locDenied;return;}
+    msg.textContent=L().locating;
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+      localStorage.setItem('swz-place',JSON.stringify({
+        name:pos.coords.latitude.toFixed(3)+', '+pos.coords.longitude.toFixed(3),
+        lat:pos.coords.latitude,lng:pos.coords.longitude,tz}));
+      rerender();
+    },()=>{msg.textContent=L().locDenied;},{timeout:12000,maximumAge:600000});
+  };
+}
+function prayerView(){
+  view='prayer';current=null;
+  const p=getPlace(),now=new Date();
+  const method=localStorage.getItem('swz-method')||'Karachi';
+  const asr=+localStorage.getItem('swz-asr')||2;
+  const times=SWZ.prayerTimes(now,p.lat,p.lng,tzOffset(p.tz,now),{method,asr});
+  const order=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+  const nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  let next=order.find(k=>k!=='sunrise'&&times[k]>nowH);
+  let nextDay=false;
+  if(!next){next='fajr';nextDay=true;}
+  const diffH=(nextDay?times[next]+24:times[next])-nowH;
+  const dh=Math.floor(diffH),dm=Math.round((diffH-dh)*60);
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L().prayerTitle}</h2><p>${now.toLocaleDateString(lang==='ur'?'ur-PK':lang==='ko'?'ko-KR':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>
+  ${placeControlsHTML()}
+  <p class="next-prayer">${L().nextPrayer}: <b>${L().prayers[next]}</b> ${SWZ.formatTime(times[next])} · ${L().inTime} ${dh}h ${dm}m</p>
+  <div class="prayer-list">${order.map(k=>`
+    <div class="prayer-row ${k===next?'next':''}"><span>${k==='sunrise'?'🌅':'🕌'} ${L().prayers[k]}</span><b>${SWZ.formatTime(times[k])}</b></div>`).join('')}
+  </div>`;
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  bindPlaceControls(prayerView);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let compassHandler=null;
+function qiblaView(){
+  view='qibla';current=null;
+  const p=getPlace();
+  const bearing=SWZ.qiblaBearing(p.lat,p.lng);
+  const dist=Math.round(SWZ.distanceKm(p.lat,p.lng));
+  const dir=L().dirs[Math.round(bearing/45)%8];
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L().qiblaTitle}</h2><p>${L().qiblaFrom}</p></div>
+  ${placeControlsHTML()}
+  <div class="qibla-box">
+    <div class="compass"><div class="compass-n">N</div><div id="qiblaArrow" class="qibla-arrow" style="transform:rotate(${bearing}deg)">➤</div><div class="compass-kaaba">🕋</div></div>
+    <p class="qibla-deg"><b>${bearing.toFixed(1)}°</b> ${L().fromNorth} · ${dir}</p>
+    <p class="qibla-dist">${L().distance}: <b>${dist.toLocaleString()} ${L().km}</b></p>
+    <button class="cat" id="compassBtn">${L().enableCompass}</button>
+    <p class="place-note">${L().compassHint}</p>
+  </div>`;
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  bindPlaceControls(qiblaView);
+  const arrow=document.getElementById('qiblaArrow');
+  const startCompass=()=>{
+    if(compassHandler)window.removeEventListener('deviceorientationabsolute',compassHandler);
+    compassHandler=e=>{
+      let heading=null;
+      if(typeof e.webkitCompassHeading==='number')heading=e.webkitCompassHeading;
+      else if(e.absolute&&typeof e.alpha==='number')heading=360-e.alpha;
+      if(heading!==null&&arrow.isConnected)arrow.style.transform=`rotate(${bearing-heading}deg)`;
+    };
+    window.addEventListener('deviceorientationabsolute',compassHandler);
+    window.addEventListener('deviceorientation',compassHandler);
+  };
+  document.getElementById('compassBtn').onclick=async()=>{
+    try{
+      if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)
+        await DeviceOrientationEvent.requestPermission();
+    }catch(e){}
+    startCompass();
+  };
+  startCompass();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- settings ---- */
+function settingsView(){
+  view='settings';current=null;
+  const dark=localStorage.getItem('swz-dark')==='1';
+  const fs=parseFloat(localStorage.getItem('swz-font')||'1');
+  const method=localStorage.getItem('swz-method')||'Karachi';
+  const asr=+localStorage.getItem('swz-asr')||2;
+  const audioLang=localStorage.getItem('swz-audio-lang')||lang;
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L().settingsTitle}</h2><p>${L().offlineNote}</p></div>
+  <div class="settings-box">
+    <div class="set-row"><span>${L().language}</span>
+      <span class="langbar inline"><button class="lang-btn" data-lang="ur">اردو</button><button class="lang-btn" data-lang="en">English</button><button class="lang-btn" data-lang="ko">한국어</button></span></div>
+    <div class="set-row"><span>${L().darkMode}</span>
+      <button class="cat ${dark?'active':''}" id="darkToggle">${dark?'ON':'OFF'}</button></div>
+    <div class="set-row"><span>${L().fontSize}</span>
+      <span><button class="cat" id="fontMinus">A−</button> <b>${Math.round(fs*100)}%</b> <button class="cat" id="fontPlus">A+</button></span></div>
+    <div class="set-row"><span>${L().method}</span>
+      <select id="methodSelect">${Object.keys(SWZ.METHODS).map(m=>`<option ${m===method?'selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="set-row"><span>${L().asrMethod}</span>
+      <span><button class="cat ${asr===2?'active':''}" data-asr="2">${L().hanafi}</button>
+      <button class="cat ${asr===1?'active':''}" data-asr="1">${L().shafi}</button></span></div>
+    <div class="set-row"><span>${L().audioLang}</span>
+      <select id="audioLangSelect">
+        <option value="ur" ${audioLang==='ur'?'selected':''}>اردو</option>
+        <option value="en" ${audioLang==='en'?'selected':''}>English</option>
+        <option value="ko" ${audioLang==='ko'?'selected':''}>한국어</option>
+      </select></div>
+    <p class="place-note">${L().audioNote}</p>
+  </div>
+  ${placeControlsHTML()}`;
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  main.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.lang===lang);
+    b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();settingsView();};
+  });
+  document.getElementById('darkToggle').onclick=()=>{
+    localStorage.setItem('swz-dark',dark?'0':'1');applyPrefs();settingsView();
+  };
+  const setFont=v=>{localStorage.setItem('swz-font',Math.min(1.6,Math.max(0.8,Math.round(v*10)/10)));applyPrefs();settingsView();};
+  document.getElementById('fontMinus').onclick=()=>setFont(fs-0.1);
+  document.getElementById('fontPlus').onclick=()=>setFont(fs+0.1);
+  document.getElementById('methodSelect').onchange=e=>localStorage.setItem('swz-method',e.target.value);
+  main.querySelectorAll('[data-asr]').forEach(b=>b.onclick=()=>{localStorage.setItem('swz-asr',b.dataset.asr);settingsView();});
+  document.getElementById('audioLangSelect').onchange=e=>localStorage.setItem('swz-audio-lang',e.target.value);
+  bindPlaceControls(settingsView);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- side menu drawer ---- */
+function buildDrawer(){
+  const box=document.getElementById('drawerItems');if(!box)return;
+  const items=[
+    ['home',L().menuHome],['quran',L().menuQuran],['hadith',L().menuHadith],
+    ['duas',L().menuDuas],['history',L().menuHistory],['fav',L().menuFav],
+    ['tasbeeh',L().menuTasbeeh],['prayer',L().menuPrayer],['qibla',L().menuQibla],
+    ['settings',L().menuSettings]];
+  box.innerHTML=items.map(([v,label])=>`<button class="drawer-item" data-v="${v}">${label}</button>`).join('');
+  box.querySelectorAll('.drawer-item').forEach(b=>b.onclick=()=>{
+    closeDrawer();
+    const v=b.dataset.v;
+    if(v==='home'){view='home';cat='all';home();}
+    else if(v==='quran'){view='home';render('quran');}
+    else if(v==='hadith'){view='home';cat='books';home();}
+    else if(v==='duas'){view='home';cat='azkaar';home();}
+    else if(v==='history'){view='home';cat='history';home();}
+    else if(v==='fav')favView();
+    else if(v==='tasbeeh')tasbeehView();
+    else if(v==='prayer')prayerView();
+    else if(v==='qibla')qiblaView();
+    else if(v==='settings')settingsView();
+  });
+}
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerOverlay').hidden=false;
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').hidden=true;
+}
+document.getElementById('menuBtn').onclick=openDrawer;
+document.getElementById('drawerClose').onclick=closeDrawer;
+document.getElementById('drawerOverlay').onclick=closeDrawer;
+applyPrefs();
+buildDrawer();
 applyLang();
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
