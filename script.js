@@ -61,17 +61,29 @@ async function daily(){
   const box=document.getElementById('daily');if(!box)return;
   const day=Math.floor(Date.now()/864e5),[s,a]=AYAT[day%AYAT.length];
   box.innerHTML=`<div class="daily-card"><h3>${t().dailyAyah}</h3><p class="daily-load">${t().loading}</p></div><div class="daily-card"><h3>${t().dailyHadith}</h3><p class="daily-load">${t().loading}</p></div>`;
+  const showAyah=res=>{box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${esc(res.arabic_text)}</p><p class="daily-tr">${esc(res.translation)}</p><p class="src">Source: QuranEnc.com — ${QKEY[lang][1]}</p>`;};
   try{
     const r=await fetch(`https://quranenc.com/api/v1/translation/aya/${QKEY[lang][0]}/${s}/${a}`);
     const j=await r.json(),res=j.result;
-    box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${esc(res.arabic_text)}</p><p class="daily-tr">${esc(res.translation)}</p><p class="src">Source: QuranEnc.com — ${QKEY[lang][1]}</p>`;
-  }catch(e){box.children[0].innerHTML=`<h3>${t().dailyAyah}</h3><p class="daily-load">${t().offline}</p>`;}
+    try{localStorage.setItem('swz-ayah-'+lang,JSON.stringify({s,a,res}));}catch(e){}
+    showAyah(res);
+  }catch(e){
+    let done=false;
+    try{const saved=JSON.parse(localStorage.getItem('swz-ayah-'+lang)||'null');if(saved&&saved.res){showAyah(saved.res);done=true;}}catch(_){}
+    if(!done)box.children[0].innerHTML=`<h3>${t().dailyAyah}</h3><p class="daily-load">${t().offline}</p>`;
+  }
+  const showHadith=j=>{box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${esc(j.hadeeth_ar)}</p><p class="daily-tr">${esc(j.hadeeth)}</p><p class="src">${esc(j.attribution)} · ${esc(j.grade)}<br>Source: HadeethEnc.com</p>`;};
   try{
     const hl=lang==='ur'?'ur':'en';
     const r=await fetch(`https://hadeethenc.com/api/v1/hadeeths/one?language=${hl}&id=4560`);
     const j=await r.json();
-    box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${esc(j.hadeeth_ar)}</p><p class="daily-tr">${esc(j.hadeeth)}</p><p class="src">${esc(j.attribution)} · ${esc(j.grade)}<br>Source: HadeethEnc.com</p>`;
-  }catch(e){box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="daily-load">${t().offline}</p>`;}
+    try{localStorage.setItem('swz-hadith-'+hl,JSON.stringify(j));}catch(e){}
+    showHadith(j);
+  }catch(e){
+    let done=false;
+    try{const saved=JSON.parse(localStorage.getItem('swz-hadith-'+(lang==='ur'?'ur':'en'))||'null');if(saved){showHadith(saved);done=true;}}catch(_){}
+    if(!done)box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="daily-load">${t().offline}</p>`;
+  }
 }
 function home(){
   current=null;

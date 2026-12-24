@@ -1,7 +1,13 @@
-const C='sunnah-with-zaibi-v18';
+const C='sunnah-with-zaibi-v19';
 const FILES=['./','./index.html','./style.css','./script.js','./data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
+const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];
+const API_FILES=[];
+QKEYS.forEach(k=>AYAT.forEach(([s,a])=>API_FILES.push(`https://quranenc.com/api/v1/translation/aya/${k}/${s}/${a}`)));
+API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=ur&id=4560');
+API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=en&id=4560');
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>
+  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.concat(API_FILES).map(u=>
     fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r);}).catch(()=>{})
   ))).then(()=>self.skipWaiting()));
 });
@@ -10,6 +16,17 @@ self.addEventListener('activate',e=>{
 });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
+  const isApi=e.request.url.includes('quranenc.com/api/')||e.request.url.includes('hadeethenc.com/api/');
+  if(isApi){
+    e.respondWith(caches.match(e.request).then(cached=>{
+      const net=fetch(e.request).then(res=>{
+        if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
+        return res;
+      }).catch(()=>cached||Response.error());
+      return cached||net;
+    }));
+    return;
+  }
   e.respondWith(
     fetch(e.request).then(res=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
