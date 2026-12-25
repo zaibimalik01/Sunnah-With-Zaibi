@@ -1,12 +1,12 @@
-const C='sunnah-with-zaibi-v61';
-const FILES=['./','./index.html','./fonts.css?v=61','./style.css?v=61','./script.js?v=61','./prayer.js?v=61','./data.js?v=61','./translations.js?v=61','./extra-data.js?v=61','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v62';
+const FILES=['./','./index.html','./fonts.css?v=62','./style.css?v=62','./script.js?v=62','./prayer.js?v=62','./data.js?v=62','./translations.js?v=62','./extra-data.js?v=62','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=61','./script.js?v=61','./data.js?v=61'];
+const CORE=['./index.html','./style.css?v=62','./script.js?v=62','./data.js?v=62'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);

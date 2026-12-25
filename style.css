@@ -408,3 +408,20 @@ body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo{font-fami
 .lang-panel-head{min-height:38px}
 .lang-list{scroll-padding-top:6px;padding-top:6px!important}
 .lang-item:first-child,.lang-item:nth-child(2){scroll-margin-top:6px}
+
+/* Malik 2026-12-26 video fix: horizontal slide/blank/duplicate overlap khatam */
+html,body{overflow-x:clip!important;max-width:100%!important}
+body{position:relative;width:100%}
+header,main,footer{max-width:100%;box-sizing:border-box}
+img,video,iframe,svg{max-width:100%}
+.drawer{left:0!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;transform:translateX(-110%)!important;visibility:hidden}
+[dir="rtl"] .drawer{transform:translateX(-110%)!important}
+.drawer.open{transform:none!important;visibility:visible}
+.menu-btn{left:14px!important;right:auto!important;inset-inline-start:auto!important}
+.mail-hp{left:0!important;top:0;transform:scale(0);pointer-events:none}
+.flinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mailing form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+footer .socials{display:flex;flex-wrap:wrap}
+.lang-sheet,.drawer-overlay,.share-overlay{max-width:100vw;overflow-x:clip}
+body.drawer-open{overflow:hidden!important}
+@media(max-width:640px){.mailing form{grid-template-columns:minmax(0,1fr)}}

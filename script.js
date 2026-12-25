@@ -393,7 +393,7 @@ function openShareSheet(title,text,file,imgUrl){
   const cp=lang==='ur'?'🔗 لنک کاپی کریں':lang==='ko'?'🔗 링크 복사':'🔗 Copy Link';
   const close=lang==='ur'?'بند کریں':lang==='ko'?'닫기':'Close';
   const enc=encodeURIComponent(text),encUrl=encodeURIComponent(APP_URL),encTitle=encodeURIComponent(title);
-  const ov=document.createElement('div');ov.className='share-overlay';ov.id='shareOverlay';
+  document.getElementById('shareOverlay')?.remove();const ov=document.createElement('div');ov.className='share-overlay';ov.id='shareOverlay';
   ov.innerHTML=`<div class="share-sheet" role="dialog" aria-label="${head}">
     <h3>↗ ${head}</h3>
     ${imgUrl?`<img class="share-preview" src="${imgUrl}" alt="Sunnah With Zaibi">`:''}
@@ -751,13 +751,21 @@ function buildDrawer(){
   });
 }
 function openDrawer(){
+  window.scrollTo(0,window.scrollY);
   document.getElementById('drawer').classList.add('open');
   document.getElementById('drawerOverlay').hidden=false;
+  document.body.classList.add('drawer-open');
 }
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('drawerOverlay').hidden=true;
+  document.body.classList.remove('drawer-open');
+  window.scrollTo(0,window.scrollY);
 }
+/* Duplicate footer/mailing kabhi na ho: sirf pehla rakho */
+document.querySelectorAll('footer').forEach((f,i)=>{if(i>0)f.remove();});
+document.querySelectorAll('#mailingSection').forEach((f,i)=>{if(i>0)f.remove();});
+window.addEventListener('load',()=>window.scrollTo(0,window.scrollY));
 document.getElementById('menuBtn').onclick=openDrawer;
 document.getElementById('drawerClose').onclick=closeDrawer;
 document.getElementById('drawerOverlay').onclick=closeDrawer;
@@ -1204,7 +1212,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
   };
   function hide(){const el=document.getElementById('installPop');if(el)el.remove();shown=false;}
   function show(){
-    if(shown||isStandalone()||gone())return;
+    if(shown||isStandalone()||gone()||document.getElementById('installPop'))return;
     shown=true;
     const t=TXT[lang]||TXT.en;
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
