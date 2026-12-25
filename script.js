@@ -1309,11 +1309,11 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 
 /* Heavy data lazy-load: homepage pehle khule, pura Quran/hadees baad mein (kam RAM phone blank na ho) */
 (function(){
-  const files=['quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js','add-hadith.js','add-general.js','islam-expand.js'];
+  const files=['translations.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js','add-hadith.js','add-general.js','islam-expand.js'];
   let i=0;
   const next=()=>{
-    if(i>=files.length){try{buildDrawer();if(view==='home'&&!current)home();}catch(e){}return;}
-    const sc=document.createElement('script');sc.src=files[i++]+'?v=47';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
+    if(i>=files.length){try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}return;}
+    const sc=document.createElement('script');sc.src=files[i++]+'?v=48';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
   };
   if(document.readyState==='complete')setTimeout(next,2500);else window.addEventListener('load',()=>setTimeout(next,2500));
 })();

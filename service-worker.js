@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v51';
-const FILES=['./','./index.html','./fonts.css?v=47','./style.css?v=47','./script.js?v=47','./prayer.js?v=47','./data.js?v=47','./translations.js?v=47','./extra-data.js?v=47','./languages.js?v=47','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v52';
+const FILES=['./','./index.html','./fonts.css?v=48','./style.css?v=48','./script.js?v=48','./prayer.js?v=48','./data.js?v=48','./extra-data.js?v=48','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Heavy Quran/hadees files precache nahi: lazy-load par runtime cache hongi,
    taake slow internet par pehli load blank na ho. Offline phir bhi chalengi. */
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
@@ -35,7 +35,7 @@ self.addEventListener('fetch',e=>{
      taake phone puranay buttons/code par atka na rahe. Offline par cache. */
   e.respondWith((async()=>{
     const cached=await caches.match(e.request,{ignoreSearch:true});
-    const net=fetch(e.request,{cache:'no-cache'}).then(res=>{
+    const net=Promise.race([fetch(e.request,{cache:'no-cache'}),new Promise(r=>setTimeout(()=>r(null),3500))]).then(res=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(()=>null);
