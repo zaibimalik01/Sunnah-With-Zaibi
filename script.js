@@ -955,3 +955,44 @@ try{
   }
 }catch(e){home();}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+
+/* ---- Install pop-up (Malik approved 2026-12-25, sirf is app mein) ---- */
+(function(){
+  let deferredPrompt=null, shown=false;
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const gone=()=>{try{return localStorage.getItem('swz-install-dismissed')==='1'||localStorage.getItem('swz-installed')==='1';}catch(e){return false;}};
+  const remember=k=>{try{localStorage.setItem(k,'1');}catch(e){}};
+  const TXT={
+    ur:{t:'Sunnah With Zaibi انسٹال کریں',s:'قرآن، حدیث اور دعائیں موبائل پر، بغیر انٹرنیٹ بھی',b:'انسٹال کریں',hint:'Chrome کے مینو (⋮) سے ”Install app“ دبائیں',ios:'Share بٹن سے ”Add to Home Screen“ دبائیں'},
+    en:{t:'Install Sunnah With Zaibi',s:'Quran, Hadith & Duas on your phone, works offline',b:'Install',hint:'Tap Chrome menu (⋮) and choose “Install app”',ios:'Tap Share, then “Add to Home Screen”'},
+    ko:{t:'Sunnah With Zaibi 설치',s:'휴대폰에서 꾸란, 하디스, 두아를 오프라인으로',b:'설치',hint:'Chrome 메뉴(⋮)에서 “앱 설치”를 누르세요',ios:'공유 버튼에서 “홈 화면에 추가”를 누르세요'}
+  };
+  function hide(){const el=document.getElementById('installPop');if(el)el.remove();shown=false;}
+  function show(){
+    if(shown||isStandalone()||gone())return;
+    shown=true;
+    const t=TXT[lang]||TXT.en;
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    const el=document.createElement('div');
+    el.id='installPop';el.className='install-pop';el.setAttribute('role','dialog');
+    el.innerHTML=`<img src="icon-192.png" alt=""><div class="ip-text"><b>${t.t}</b><small>${t.s}</small><small class="ip-hint" hidden>${ios?t.ios:t.hint}</small></div><button class="ip-install" type="button">${t.b}</button><button class="ip-close" type="button" aria-label="Close">✕</button>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add('show'));
+    el.querySelector('.ip-close').onclick=()=>{remember('swz-install-dismissed');hide();};
+    el.querySelector('.ip-install').onclick=async()=>{
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        try{const c=await deferredPrompt.userChoice;if(c&&c.outcome==='accepted')remember('swz-installed');else remember('swz-install-dismissed');}catch(e){}
+        deferredPrompt=null;hide();
+      }else{
+        el.querySelector('.ip-hint').hidden=false;
+      }
+    };
+  }
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(show,1200);});
+  window.addEventListener('appinstalled',()=>{remember('swz-installed');hide();});
+  /* Prompt na mile to bhi hidayat wala pop-up (Chrome menu / iOS) */
+  setTimeout(()=>{if(!deferredPrompt)show();},4000);
+  /* Language badle to labels bhi badal jayein */
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{if(shown){hide();setTimeout(show,50);}}));
+})();
