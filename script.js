@@ -1309,11 +1309,17 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 
 /* Heavy data lazy-load: homepage pehle khule, pura Quran/hadees baad mein (kam RAM phone blank na ho) */
 (function(){
-  const files=['translations.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js','add-hadith.js','add-general.js','islam-expand.js'];
+  /* Counts pehle sahi hon: translations+expansion files SAB SE PEHLE,
+     Quran ki 9MB files sab se aakhir mein (warna Subah 16 dikhta tha) */
+  const files=['translations.js','add-general.js','islam-expand.js','add-hadith.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
   let i=0;
+  const refresh=()=>{try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}};
   const next=()=>{
-    if(i>=files.length){try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}return;}
-    const sc=document.createElement('script');sc.src=files[i++]+'?v=48';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
+    if(i>=files.length){refresh();return;}
+    const f=files[i++];
+    const sc=document.createElement('script');sc.src=f+'?v=49';
+    sc.onload=()=>{if(i<=4)refresh();next();};
+    sc.onerror=next;document.body.appendChild(sc);
   };
-  if(document.readyState==='complete')setTimeout(next,2500);else window.addEventListener('load',()=>setTimeout(next,2500));
+  next();
 })();

@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v52';
-const FILES=['./','./index.html','./fonts.css?v=48','./style.css?v=48','./script.js?v=48','./prayer.js?v=48','./data.js?v=48','./extra-data.js?v=48','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v53';
+const FILES=['./','./index.html','./fonts.css?v=49','./style.css?v=49','./script.js?v=49','./prayer.js?v=49','./data.js?v=49','./extra-data.js?v=49','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Heavy Quran/hadees files precache nahi: lazy-load par runtime cache hongi,
    taake slow internet par pehli load blank na ho. Offline phir bhi chalengi. */
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
@@ -39,8 +39,12 @@ self.addEventListener('fetch',e=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(()=>null);
-    if(cached){net.catch(()=>{});return cached;}
+    /* HTML/JS hamesha network-first: purana count/code cache se na aaye.
+       Slow net par 3.5s baad cache, offline par cache. */
+    const core=e.request.mode==='navigate'||/\.(html|js)$/.test(new URL(e.request.url).pathname);
+    if(cached&&!core){net.catch(()=>{});return cached;}
     const res=await net;
+    if(!res&&cached)return cached;
     if(res)return res;
     if(e.request.mode==='navigate')return (await caches.match('./index.html'))||(await caches.match('./'))||Response.error();
     return Response.error();
