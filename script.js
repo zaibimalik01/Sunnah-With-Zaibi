@@ -117,7 +117,7 @@ function applyLang(){
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
-const QKEY={ur:['urdu_junagarhi','Muhammad Junagarhi, v1.1.3'],en:['english_rwwad','Rowwad Translation Center, v1.0.22'],ko:['korean_rwwad','Rowwad Translation Center, v1.0.11']};
+const QKEY={ur:['urdu_junagarhi','Muhammad Junagarhi, v1.1.3'],en:['english_rwwad','Rowwad Translation Center, v1.0.22'],ko:['korean_rwwad','Rowwad Translation Center v1.0.11; Surah 14–35: Hamed Choi (korean_hamid)']};
 const qkey=()=>{const q=langInfo()[4];return q?[q[0],q[2]+', v'+q[1]]:QKEY[lang];};
 const QPACK={};
 async function loadQuranSura(s){
@@ -187,7 +187,7 @@ async function daily(){
   if(!localShown)box.children[0].innerHTML=`<h3>${t().dailyAyah}</h3><p class="daily-load">${t().loading}</p>`;
   try{
     const r=await fetch(`https://quranenc.com/api/v1/translation/aya/${qkey()[0]}/${s}/${a}`);
-    const j=await r.json(),res=j.result;
+    const j=await r.json(),res=j.result;if(!res||!res.translation||!res.translation.trim())throw new Error('empty translation');
     try{localStorage.setItem('swz-ayah-'+lang,JSON.stringify({s,a,res}));}catch(e){}
     showAyah(res);
   }catch(e){/* offline cached/local ayat pehle se dikh rahi hai */}
@@ -1082,7 +1082,7 @@ const PARA_START=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,
 const QTXT={
  ur:{surah:'سورۃ کے حساب سے',para:'پارے کے حساب سے',ayat:'آیات',paraWord:'پارہ',search:'سورۃ تلاش کریں…',src:'ماخذ: QuranEnc.com — اردو ترجمہ محمد جوناگڑھی v1.1.3، حواشی سمیت۔ آسان ترجمہ (مفتی تقی عثمانی) کی اشاعت کی اجازت ملنے پر شامل کیا جائے گا۔',last:'آخری پڑھی ہوئی جگہ',ramadanCal:'🌙 رمضان کیلنڈر — سحری و افطار',sehriEnd:'سحری ختم (فجر)',iftar:'افطار (مغرب)',day:'رمضان',note:'اوقات آپ کی location کے حساب سے ہیں۔ سحری فجر سے پہلے ختم کریں، افطار مغرب پر ہے۔ چاند کی رویت سے تاریخ ایک دن آگے پیچھے ہو سکتی ہے، ترتیبات میں ہجری درستگی موجود ہے۔'},
  en:{surah:'By Surah',para:'By Para (Juz)',ayat:'ayat',paraWord:'Para',search:'Search surah…',src:'Source: QuranEnc.com — English Rowwad v1.0.22, with footnotes. Aasan Tarjuma (Mufti Taqi Usmani) will be added when publication permission is received.',last:'Last read',ramadanCal:'🌙 Ramadan Calendar — Sehri & Iftar',sehriEnd:'Sehri ends (Fajr)',iftar:'Iftar (Maghrib)',day:'Ramadan',note:'Times are for your location. Finish sehri before Fajr; iftar is at Maghrib. Moon sighting may shift dates by a day; Hijri adjustment is in Settings.'},
- ko:{surah:'수라별',para:'파라(주즈)별',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11, 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
+ ko:{surah:'수라별',para:'파라(주즈)별',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11 (수라 14–35는 Hamed Choi 번역), 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
 function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
 function quranListView(mode){
   view='home';current='quranfull';mode=mode||'surah';
@@ -1317,7 +1317,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=50';
+    const sc=document.createElement('script');sc.src=f+'?v=51';
     sc.onload=()=>{if(i<=3)refresh();next();};
     sc.onerror=next;document.body.appendChild(sc);
   };
