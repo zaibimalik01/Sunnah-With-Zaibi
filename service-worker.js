@@ -1,52 +1,47 @@
-const C='sunnah-with-zaibi-v59';
-const FILES=['./','./index.html','./fonts.css?v=59','./style.css?v=59','./script.js?v=59','./prayer.js?v=59','./data.js?v=59','./translations.js?v=59','./extra-data.js?v=59','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
-/* Heavy Quran/hadees files precache nahi: lazy-load par runtime cache hongi,
-   taake slow internet par pehli load blank na ho. Offline phir bhi chalengi. */
-const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
-const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];
-const API_FILES=[];
-QKEYS.forEach(k=>AYAT.forEach(([s,a])=>API_FILES.push(`https://quranenc.com/api/v1/translation/aya/${k}/${s}/${a}`)));
-API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=ur&id=4560');
-API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=en&id=4560');
+const C='sunnah-with-zaibi-v60';
+const FILES=['./','./index.html','./fonts.css?v=60','./style.css?v=60','./script.js?v=60','./prayer.js?v=60','./data.js?v=60','./translations.js?v=60','./extra-data.js?v=60','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* Malik 2026-12-26 blank fix:
+   - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
+   - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
+   - Naya version tab hi activate ho jab core files precache ho jayein,
+     warna purana version chalta rahe. Purani cache foran delete nahi:
+     update race mein home blank ho jata tha. */
+const CORE=['./index.html','./style.css?v=60','./script.js?v=60','./data.js?v=60'];
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>
-    fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r);}).catch(()=>{})
-  ))).then(()=>self.skipWaiting()));
+  e.waitUntil((async()=>{
+    const c=await caches.open(C);
+    const results=await Promise.allSettled(FILES.map(u=>
+      fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r);throw new Error(u);})
+    ));
+    const coreOk=CORE.every(u=>results[FILES.indexOf(u)].status==='fulfilled');
+    if(coreOk)await self.skipWaiting();
+    /* core fail: purana SW hi serve kare, blank kabhi na ho */
+  })());
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sunnah-with-zaibi-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil((async()=>{
+    /* Sirf bohat purani caches saaf karo, pichli wali fallback rakho */
+    const ks=(await caches.keys()).filter(k=>k.startsWith('sunnah-with-zaibi-')&&k!==C);
+    ks.sort();
+    const keep=ks.slice(-1);
+    await Promise.all(ks.filter(k=>!keep.includes(k)).map(k=>caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  const isTilawat=e.request.url.includes('cdn.islamic.network');
-  if(isTilawat){e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(cc=>cc.put(e.request,cp)).catch(()=>{});}return r;})));return;}
-  const isApi=e.request.url.includes('quranenc.com/api/')||e.request.url.includes('hadeethenc.com/api/');
-  if(isApi){
-    e.respondWith(caches.match(e.request).then(cached=>{
-      const net=fetch(e.request).then(res=>{
-        if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
-        return res;
-      }).catch(()=>cached||Response.error());
-      return cached||net;
-    }));
-    return;
-  }
-  /* Same-origin files hamesha network se fresh (HTTP cache bypass),
-     taake phone puranay buttons/code par atka na rahe. Offline par cache. */
+  const url=new URL(e.request.url);
+  const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
     const cached=await caches.match(e.request,{ignoreSearch:true});
-    const net=Promise.race([fetch(e.request,{cache:'no-cache'}),new Promise(r=>setTimeout(()=>r(null),3500))]).then(res=>{
+    const net=fetch(e.request,{cache:sameOrigin?'no-cache':'default'}).then(res=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(()=>null);
-    /* HTML/JS hamesha network-first: purana count/code cache se na aaye.
-       Slow net par 3.5s baad cache, offline par cache. */
-    const core=e.request.mode==='navigate'||/\.(html|js)$/.test(new URL(e.request.url).pathname);
-    if(cached&&!core){net.catch(()=>{});return cached;}
+    if(cached){net.catch(()=>{});return cached;}
     const res=await net;
-    if(!res&&cached)return cached;
     if(res)return res;
-    if(e.request.mode==='navigate')return (await caches.match('./index.html'))||(await caches.match('./'))||Response.error();
+    if(e.request.mode==='navigate')return (await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}))||Response.error();
     return Response.error();
   })());
 });
