@@ -5,7 +5,7 @@ if('serviceWorker' in navigator){
   var swzReloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(swzReloaded)return;swzReloaded=true;
-    try{if(sessionStorage.getItem('swz-reloaded')==='43')return;sessionStorage.setItem('swz-reloaded','43');}catch(e){}
+    try{if(sessionStorage.getItem('swz-reloaded')==='44')return;sessionStorage.setItem('swz-reloaded','44');}catch(e){}
     location.reload();
   });
   navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(function(r){

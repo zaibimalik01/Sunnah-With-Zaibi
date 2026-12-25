@@ -337,3 +337,7 @@ footer .copy{color:#d7ded9;text-align:left;margin-top:8px}
 footer .partner{color:#f6d365;text-align:left}
 footer .partner a{color:#f6d365}
 @media(max-width:560px){footer{padding:34px 24px 44px}footer .flogo{font-size:2.05rem}.flinks{gap:20px 24px}.flink{font-size:.98rem}footer .soc{width:54px;height:54px;flex-basis:54px}}
+
+/* Partnership line bilkul saaf (Malik 2026-12-26) */
+footer .partner{font-size:1.02rem;line-height:1.9;color:#fff;border-top:1px solid rgba(201,162,39,.45);padding-top:16px;margin-top:18px}
+footer .partner a{color:#f6d365;font-weight:800;text-decoration:underline;text-underline-offset:3px}
