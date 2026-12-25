@@ -341,3 +341,18 @@ footer .partner a{color:#f6d365}
 /* Partnership line bilkul saaf (Malik 2026-12-26) */
 footer .partner{font-size:1.02rem;line-height:1.9;color:#fff;border-top:1px solid rgba(201,162,39,.45);padding-top:16px;margin-top:18px}
 footer .partner a{color:#f6d365;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* Mailing list (Malik 2026-12-26) */
+.mailing{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:22px;margin:0 0 34px}
+.mailing h3{font-family:'Fraunces','Manrope',serif;font-size:1.55rem;color:#fff;margin:0 0 8px}
+.mailing p{color:#d7ded9;line-height:1.6;margin:0 0 16px}
+.mailing form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.mailing label{color:#fff;font-weight:700;font-size:.92rem}
+.mailing input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#123;font:inherit}
+.mailing button{padding:13px 24px;border:0;border-radius:999px;background:#1f7ae0;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.mailing button:disabled{opacity:.65;cursor:wait}
+.mailing small{grid-column:1/-1;color:#c8d2cb}
+.mailing .mail-msg{grid-column:1/-1;margin:0;min-height:1.4em;font-weight:700}
+.mailing .mail-msg.ok{color:#8ee6a8}.mailing .mail-msg.err{color:#ffb3a7}
+.mail-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+@media(max-width:640px){.mailing form{grid-template-columns:1fr}.mailing button{width:100%}}

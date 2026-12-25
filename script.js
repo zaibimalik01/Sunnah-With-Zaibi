@@ -1251,13 +1251,13 @@ function policyView(kind){
   view='home';current=null;
   const P={
    privacy:{h:{ur:'پرائیویسی پالیسی',en:'Privacy Policy',ko:'개인정보 처리방침'},
-    ur:['اس ایپ میں کوئی اکاؤنٹ بنانے کی ضرورت نہیں اور ہم آپ کا نام، نمبر یا ذاتی معلومات جمع نہیں کرتے۔','نماز کے اوقات اور قبلہ کے لیے location صرف آپ کی اجازت سے اور صرف آپ کے موبائل پر استعمال ہوتی ہے، تاکہ آپ کے شہر کے اوقات دکھائے جا سکیں۔','پسندیدہ دعائیں، زبان، فونٹ اور ترتیبات آپ کے موبائل میں ہی محفوظ ہوتی ہیں۔ زبان کا پیک آف لائن استعمال کے لیے موبائل میں cache ہوتا ہے۔','ہم آپ کا ڈیٹا فروخت نہیں کرتے۔ ایپ میں دیے گئے بیرونی لنکس (IslamHouse.com، QuranEnc.com، HadeethEnc.com اور سوشل میڈیا) ان ویب سائٹس کی اپنی پالیسی کے تحت چلتے ہیں۔','کوئی سوال ہو تو ای میل کریں: mz696132@gmail.com'],
-    en:['This app needs no account, and we do not collect your name, phone number or personal information.','Location is used only with your permission and only on your device, to show prayer times and Qibla for your city.','Favorites, language, font size and settings are stored only on your device. Language packs are cached on your device for offline use.','We do not sell your data. External links in the app (IslamHouse.com, QuranEnc.com, HadeethEnc.com and social media) follow those websites’ own policies.','Questions? Email: mz696132@gmail.com'],
-    ko:['이 앱은 계정이 필요 없으며 이름, 전화번호 등 개인정보를 수집하지 않습니다.','위치는 허락한 경우에만 기기 안에서 예배 시간과 키블라를 보여 주는 데 사용됩니다.','즐겨찾기, 언어, 글자 크기와 설정은 기기에만 저장됩니다. 언어 팩은 오프라인 사용을 위해 기기에 캐시됩니다.','데이터를 판매하지 않습니다. 외부 링크는 해당 웹사이트의 정책을 따릅니다.','문의: mz696132@gmail.com']},
+    ur:['اس ایپ میں کوئی اکاؤنٹ بنانے کی ضرورت نہیں اور اگر آپ mailing list subscribe کریں تو صرف آپ کا نام اور email محفوظ ہوتا ہے، اور وہ کسی دوسرے subscriber کو show نہیں ہوتا۔','نماز کے اوقات اور قبلہ کے لیے location صرف آپ کی اجازت سے اور صرف آپ کے موبائل پر استعمال ہوتی ہے، تاکہ آپ کے شہر کے اوقات دکھائے جا سکیں۔','پسندیدہ دعائیں، زبان، فونٹ اور ترتیبات آپ کے موبائل میں ہی محفوظ ہوتی ہیں۔ زبان کا پیک آف لائن استعمال کے لیے موبائل میں cache ہوتا ہے۔','ہم آپ کا ڈیٹا فروخت نہیں کرتے۔ ایپ میں دیے گئے بیرونی لنکس (IslamHouse.com، QuranEnc.com، HadeethEnc.com اور سوشل میڈیا) ان ویب سائٹس کی اپنی پالیسی کے تحت چلتے ہیں۔','کوئی سوال ہو تو ای میل کریں: sunnahwithzaibi@gmail.com'],
+    en:['This app needs no account, and if you join the mailing list, only your name and email are stored, and they are never shown to other subscribers.','Location is used only with your permission and only on your device, to show prayer times and Qibla for your city.','Favorites, language, font size and settings are stored only on your device. Language packs are cached on your device for offline use.','We do not sell your data. External links in the app (IslamHouse.com, QuranEnc.com, HadeethEnc.com and social media) follow those websites’ own policies.','Questions? Email: sunnahwithzaibi@gmail.com'],
+    ko:['이 앱은 계정이 필요 없으며 이름, 전화번호 등 개인정보를 수집하지 않습니다.','위치는 허락한 경우에만 기기 안에서 예배 시간과 키블라를 보여 주는 데 사용됩니다.','즐겨찾기, 언어, 글자 크기와 설정은 기기에만 저장됩니다. 언어 팩은 오프라인 사용을 위해 기기에 캐시됩니다.','데이터를 판매하지 않습니다. 외부 링크는 해당 웹사이트의 정책을 따릅니다.','문의: sunnahwithzaibi@gmail.com']},
    copyright:{h:{ur:'کاپی رائٹ پالیسی',en:'Copyright Policy',ko:'저작권 정책'},
-    ur:['Sunnah With Zaibi ایپ کا نام، ڈیزائن، ترتیب اور اس میں لکھا گیا مواد ملک زادہ کا ہے۔ براہ کرم ایپ یا اس کے مواد کو کاپی کر کے اپنے نام سے شائع نہ کریں۔','قرآن مجید، حدیث اور دعاؤں کا مستند مواد IslamHouse.com، QuranEnc.com اور HadeethEnc.com کی شراکت سے شامل ہے۔ جہاں بھی یہ مواد استعمال کریں، ماخذ کا نام واضح لکھنا لازمی ہے۔','ایک دعا یا حدیث کی تصویر source کے ساتھ شیئر کرنا جائز اور صدقہ جاریہ ہے، لیکن پوری ایپ، اس کا ڈیزائن یا بڑا حصہ بغیر اجازت نقل کرنا منع ہے۔','اگر کہیں غلطی نظر آئے یا اجازت چاہیے ہو تو ای میل کریں: mz696132@gmail.com'],
-    en:['The name, design, arrangement and written content of the Sunnah With Zaibi app belong to Malik Zada. Please do not copy the app or its content and publish it under another name.','Authentic Quran, Hadith and dua content is included in partnership with IslamHouse.com, QuranEnc.com and HadeethEnc.com. Wherever you use this content, clearly naming the source is required.','Sharing a single dua or hadith picture with its source is welcome and a continuing charity, but copying the whole app, its design or large parts of it without permission is not allowed.','Found an error, or need permission? Email: mz696132@gmail.com'],
-    ko:['Sunnah With Zaibi 앱의 이름, 디자인, 구성과 작성 콘텐츠는 말릭 자다의 것입니다. 앱이나 콘텐츠를 복사해 다른 이름으로 게시하지 마세요.','꾸란, 하디스, 두아의 정통 콘텐츠는 IslamHouse.com, QuranEnc.com, HadeethEnc.com과의 파트너십으로 포함되어 있습니다. 사용할 때는 출처를 분명히 밝혀야 합니다.','출처와 함께 두아나 하디스 그림 하나를 공유하는 것은 환영하지만, 허락 없이 앱 전체나 디자인을 복사하는 것은 허용되지 않습니다.','오류 발견 또는 허락 요청: mz696132@gmail.com']}};
+    ur:['Sunnah With Zaibi ایپ کا نام، ڈیزائن، ترتیب اور اس میں لکھا گیا مواد ملک زادہ کا ہے۔ براہ کرم ایپ یا اس کے مواد کو کاپی کر کے اپنے نام سے شائع نہ کریں۔','قرآن مجید، حدیث اور دعاؤں کا مستند مواد IslamHouse.com، QuranEnc.com اور HadeethEnc.com کی شراکت سے شامل ہے۔ جہاں بھی یہ مواد استعمال کریں، ماخذ کا نام واضح لکھنا لازمی ہے۔','ایک دعا یا حدیث کی تصویر source کے ساتھ شیئر کرنا جائز اور صدقہ جاریہ ہے، لیکن پوری ایپ، اس کا ڈیزائن یا بڑا حصہ بغیر اجازت نقل کرنا منع ہے۔','اگر کہیں غلطی نظر آئے یا اجازت چاہیے ہو تو ای میل کریں: sunnahwithzaibi@gmail.com'],
+    en:['The name, design, arrangement and written content of the Sunnah With Zaibi app belong to Malik Zada. Please do not copy the app or its content and publish it under another name.','Authentic Quran, Hadith and dua content is included in partnership with IslamHouse.com, QuranEnc.com and HadeethEnc.com. Wherever you use this content, clearly naming the source is required.','Sharing a single dua or hadith picture with its source is welcome and a continuing charity, but copying the whole app, its design or large parts of it without permission is not allowed.','Found an error, or need permission? Email: sunnahwithzaibi@gmail.com'],
+    ko:['Sunnah With Zaibi 앱의 이름, 디자인, 구성과 작성 콘텐츠는 말릭 자다의 것입니다. 앱이나 콘텐츠를 복사해 다른 이름으로 게시하지 마세요.','꾸란, 하디스, 두아의 정통 콘텐츠는 IslamHouse.com, QuranEnc.com, HadeethEnc.com과의 파트너십으로 포함되어 있습니다. 사용할 때는 출처를 분명히 밝혀야 합니다.','출처와 함께 두아나 하디스 그림 하나를 공유하는 것은 환영하지만, 허락 없이 앱 전체나 디자인을 복사하는 것은 허용되지 않습니다.','오류 발견 또는 허락 요청: sunnahwithzaibi@gmail.com']}};
   const p=P[kind],a=p[lang]||p.en;
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>${kind==='privacy'?'🔒':'©'} ${p.h[lang]||p.h.en}</h2><p>Sunnah With Zaibi</p></div>
@@ -1269,3 +1269,27 @@ function policyView(kind){
 }
 document.querySelectorAll('[data-foot="privacy"]').forEach(b=>b.onclick=()=>policyView('privacy'));
 document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>policyView('copyright'));
+
+/* Mailing list subscribe — insert-only, subscribers kabhi public show nahi hote */
+(function(){
+ const form=document.getElementById('mailingForm'); if(!form)return;
+ const msg=document.getElementById('mailMsg'), btn=document.getElementById('mailSubmit');
+ const URL='https://rxxhxnlnjpavssvoffmu.supabase.co/rest/v1/mailing_subscribers';
+ const KEY='sb_publishable_MIbB73lMqvXBJCOy7sByJw_HrLgherd';
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('mailName').value.trim();
+  const email=document.getElementById('mailEmail').value.trim().toLowerCase();
+  if(document.getElementById('mailWebsite').value)return;
+  msg.className='mail-msg';
+  if(name.length<2){msg.textContent='Baraye meharbani apna naam likhein.';msg.classList.add('err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent='Baraye meharbani sahi email likhein.';msg.classList.add('err');return;}
+  btn.disabled=true;btn.textContent='Subscribing…';msg.textContent='';
+  try{
+   const r=await fetch(URL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:name,email:email,language:(typeof lang!=='undefined'?lang:'en'),source:'sunnah-with-zaibi-app'})});
+   if(r.ok||r.status===409){msg.textContent='Jazakumullah khairan! Aap mailing list mein subscribe ho gaye hain. Rozana ki ayat aur hadees email par milegi, In shaa Allah.';msg.classList.add('ok');form.reset();}
+   else{msg.textContent='Abhi subscribe nahi ho saka. Thodi der baad dobara koshish karein.';msg.classList.add('err');}
+  }catch(_){msg.textContent='Internet connection check kar ke dobara koshish karein.';msg.classList.add('err');}
+  btn.disabled=false;btn.textContent='Subscribe';
+ });
+})();
