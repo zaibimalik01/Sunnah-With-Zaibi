@@ -360,3 +360,13 @@ footer .partner a{color:#f6d365;font-weight:800;text-decoration:underline;text-u
 .mailing[lang="ko"],.mailing[lang="ko"] h3,.mailing[lang="ko"] input,.mailing[lang="ko"] button{font-family:'Noto Sans KR','Manrope',sans-serif}
 .mailing[dir="rtl"]{text-align:right}
 .mailing[dir="rtl"] input{text-align:right}
+
+/* Malik 2026-12-26: pure app fonts har jagah */
+body:not(.ltr),body:not(.ltr) button,body:not(.ltr) input,body:not(.ltr) select,body:not(.ltr) textarea{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif!important}
+body:not(.ltr) h1,body:not(.ltr) .drawer-head b,body:not(.ltr) .flogo{font-family:'Fraunces','Manrope',serif!important}
+.arabic,.quran-arabic,.tag,.tasbeeh-word,.full-surah .full-line,[lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
+body.ltr,body.ltr button,body.ltr input,body.ltr select,body.ltr textarea{font-family:'Manrope','Noto Sans KR',system-ui,sans-serif}
+body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo,body.ltr .mailing h3{font-family:'Fraunces','Manrope','Noto Sans KR',serif}
+body.ltr .arabic,body.ltr [lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
+footer,footer .flink,footer p,footer small{font-family:'Manrope',system-ui,sans-serif}
+footer .flogo{font-family:'Fraunces','Manrope',serif}
