@@ -356,3 +356,7 @@ footer .partner a{color:#f6d365;font-weight:800;text-decoration:underline;text-u
 .mailing .mail-msg.ok{color:#8ee6a8}.mailing .mail-msg.err{color:#ffb3a7}
 .mail-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 @media(max-width:640px){.mailing form{grid-template-columns:1fr}.mailing button{width:100%}}
+.mailing[lang="ur"],.mailing[lang="ur"] h3,.mailing[lang="ur"] input,.mailing[lang="ur"] button{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2}
+.mailing[lang="ko"],.mailing[lang="ko"] h3,.mailing[lang="ko"] input,.mailing[lang="ko"] button{font-family:'Noto Sans KR','Manrope',sans-serif}
+.mailing[dir="rtl"]{text-align:right}
+.mailing[dir="rtl"] input{text-align:right}

@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sunnah With Zaibi</title><meta name="description" content="Subah shaam ke azkaar, munajaat aur masnoon duayein — Arabic, Urdu tarjuma aur fazeelat ke saath.">
-<meta name="theme-color" content="#0b3d2e"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sunnah With Zaibi"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="fonts.css?v=44"><link rel="stylesheet" href="style.css?v=44"><script>/* Force update: naya version aate hi app khud refresh, purani cache par na atke */
+<meta name="theme-color" content="#0b3d2e"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sunnah With Zaibi"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="fonts.css?v=45"><link rel="stylesheet" href="style.css?v=45"><script>/* Force update: naya version aate hi app khud refresh, purani cache par na atke */
 if('serviceWorker' in navigator){
   var swzReloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(swzReloaded)return;swzReloaded=true;
-    try{if(sessionStorage.getItem('swz-reloaded')==='47')return;sessionStorage.setItem('swz-reloaded','47');}catch(e){}
+    try{if(sessionStorage.getItem('swz-reloaded')==='48')return;sessionStorage.setItem('swz-reloaded','48');}catch(e){}
     location.reload();
   });
   navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(function(r){
@@ -27,16 +27,16 @@ if('serviceWorker' in navigator){
 <footer dir="ltr"><div class="footer-inner">
 <div class="flogo">Sunnah With Zaibi</div>
 <p class="fcopy">© <span id="yr"></span> Sunnah With Zaibi Website</p>
-<section class="mailing" aria-labelledby="mailingTitle">
+<section class="mailing" id="mailingSection" aria-labelledby="mailingTitle">
 <h3 id="mailingTitle">Join our mailing list</h3>
-<p>Rozana ki ayat, hadees aur nayi video ki khabar email par payein. Aap ka naam aur email kisi dusre subscriber ko show nahi hoga.</p>
+<p id="mailingDesc">Rozana ki ayat, hadees aur nayi video ki khabar email par payein. Aap ka naam aur email kisi dusre subscriber ko show nahi hoga.</p>
 <form id="mailingForm" novalidate>
-<label>Your name<input id="mailName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required></label>
-<label>Email address<input id="mailEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
+<label><span id="mailNameLabel">Your name</span><input id="mailName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required></label>
+<label><span id="mailEmailLabel">Email address</span><input id="mailEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
 <input id="mailWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="mail-hp">
 <button type="submit" id="mailSubmit">Subscribe</button>
 <p id="mailMsg" class="mail-msg" role="status" aria-live="polite"></p>
-<small>Daily email Sunnah With Zaibi ki taraf se aayegi. Aap kabhi bhi unsubscribe kar sakte hain.</small>
+<small id="mailNote">Daily email Sunnah With Zaibi ki taraf se aayegi. Aap kabhi bhi unsubscribe kar sakte hain.</small>
 </form></section>
 <div class="flinks">
 <div class="fcol"><h3>Important links</h3>
@@ -66,7 +66,7 @@ if('serviceWorker' in navigator){
 <a class="soc" href="https://www.youtube.com/@SunnahWithZaibi" target="_blank" rel="noopener" aria-label="YouTube — Sunnah With Zaibi" title="YouTube — Sunnah With Zaibi" style="background:#ff0000"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5z" fill="#fff"/></svg></a>
 <a class="soc" href="https://www.instagram.com/whoz._.zaibi" target="_blank" aria-label="Instagram" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg></a>
 <a class="soc" href="https://tiktok.com/@call_me_malik_zada" target="_blank" aria-label="TikTok" style="background:#111"><svg viewBox="0 0 24 24"><path d="M16 4c.4 2 1.8 3.4 4 3.7v3c-1.6 0-3-.5-4-1.3v6.1A5.5 5.5 0 1 1 10.5 10c.3 0 .7 0 1 .1v3.2a2.4 2.4 0 1 0 1.5 2.2V4z" fill="#fff"/></svg></a>
-<a class="soc" href="mailto:sunnahwithzaibi@gmail.com" aria-label="Gmail" style="background:#ea4335"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></a>
+<a class="soc" href="mailto:sunnahwithzaibi@gmail.com" aria-label="Email — sunnahwithzaibi@gmail.com" title="sunnahwithzaibi@gmail.com" style="background:#ea4335"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></a>
 <a class="soc" href="https://wa.me/923041878087" target="_blank" aria-label="WhatsApp" style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 8.5c.5 2.5 4 6 6.5 6.5l1-1.5-2.5-1-1 .8c-.8-.5-1.7-1.4-2.2-2.2l.8-1-1-2.5z" fill="#fff"/></svg></a>
 <a class="soc" href="https://github.com/zaibimalik01" target="_blank" aria-label="GitHub" style="background:#24292e"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="#fff"/></svg></a>
 </div>
@@ -74,4 +74,4 @@ if('serviceWorker' in navigator){
 <p class="partner">🤝 In partnership with <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a> · <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a> · <a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a></p>
 </div></footer>
 <nav id="bottomNav" class="bottom-nav" aria-label="Main"></nav>
-<script src="data.js?v=44"></script><script src="translations.js?v=44"></script><script src="extra-data.js?v=44"></script><script src="quran-full-1.js?v=44"></script><script src="quran-full-2.js?v=44"></script><script src="quran-full-3.js?v=44"></script><script src="quran-full-4.js?v=44"></script><script src="quran-full-5.js?v=44"></script><script src="quran-full-6.js?v=44"></script><script src="quran-full-7.js?v=44"></script><script src="add-hadith.js?v=44"></script><script src="add-general.js?v=44"></script><script src="prayer.js?v=44"></script><script src="languages.js?v=44"></script><script src="islam-expand.js?v=44"></script><script src="script.js?v=44"></script></body></html>
+<script src="data.js?v=45"></script><script src="translations.js?v=45"></script><script src="extra-data.js?v=45"></script><script src="quran-full-1.js?v=45"></script><script src="quran-full-2.js?v=45"></script><script src="quran-full-3.js?v=45"></script><script src="quran-full-4.js?v=45"></script><script src="quran-full-5.js?v=45"></script><script src="quran-full-6.js?v=45"></script><script src="quran-full-7.js?v=45"></script><script src="add-hadith.js?v=45"></script><script src="add-general.js?v=45"></script><script src="prayer.js?v=45"></script><script src="languages.js?v=45"></script><script src="islam-expand.js?v=45"></script><script src="script.js?v=45"></script></body></html>
