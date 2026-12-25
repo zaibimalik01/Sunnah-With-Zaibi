@@ -3,7 +3,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const keys=Object.keys(DATA);
 let lang=localStorage.getItem('swz-lang')||'ur';
 if(!['ur','en','ko'].includes(lang))lang='ur';
-let current=null,cat='all';
+let current=null,cat='all',returnFolder=null,returnScrollY=null;
 const UI={
 ur:{dir:'rtl',folders:'📁 اذکار کے فولڈر',hint:'کسی فولڈر پر کلک کریں، اس کی دعائیں کھل جائیں گی',duas:'دعائیں',back:'← واپس فولڈر',times:'مرتبہ',tarjuma:'ترجمہ:',fazeelat:'فضیلت / اہمیت:',reset:'دوبارہ',readMore:'مزید پڑھیں ▼',readLess:'کم دکھائیں ▲',tag:'“خبردار! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔” (الرعد: 28)',by:'از',dailyAyah:'📖 آج کی آیت',dailyHadith:'📜 آج کی حدیث',loading:'لوڈ ہو رہا ہے…',offline:'انٹرنیٹ نہیں ہے — آف لائن دعائیں نیچے موجود ہیں۔',fallback:'نوٹ: اس دعا کا ترجمہ فی الحال اردو میں ہے۔',cats:{all:'سب',azkaar:'اذکار و دعائیں',books:'کتبِ حدیث',history:'تاریخ و سیرت'}},
 en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation:',fazeelat:'Virtue / Importance:',reset:'Reset',readMore:'Read More ▼',readLess:'Show Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
@@ -120,8 +120,11 @@ async function daily(){
     if(!done)box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="daily-load">${t().offline}</p>`;
   }
 }
-function home(){
+function home(restoreFolder){
   current=null;
+  /* Folder se wapis aane par usi folder ke samne aao, top par nahi.
+     Agar folder maujooda category filter mein nazar na aaye to 'all' kar do. */
+  if(restoreFolder && cat!=='all' && !GROUPS.some(g=>g.id===cat && g.folders.includes(restoreFolder))) cat='all';
   const groups = cat==='all' ? GROUPS : GROUPS.filter(g=>g.id===cat);
   main.innerHTML = aajKaDinHTML() + `
   <section id="daily" class="daily"></section>
@@ -141,21 +144,36 @@ function home(){
         <span class="fdesc">${esc(fDesc(k))}</span>
       </button>`}).join('')}</div>
   </section>`).join('');
-  main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>render(f.dataset.k));
+  main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>{returnFolder=f.dataset.k;returnScrollY=window.scrollY;render(f.dataset.k);});
   main.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;home();});
   bindGoButtons(main);
   bindSearch();
   dailyReminder();
   daily();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(restoreFolder){
+    const el=main.querySelector(`.folder[data-k="${restoreFolder}"]`);
+    if(el){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        el.scrollIntoView({block:'center',behavior:'auto'});
+        el.classList.add('folder-return');
+        setTimeout(()=>el.classList.remove('folder-return'),1800);
+      }));
+    }else if(returnScrollY!=null){
+      window.scrollTo({top:returnScrollY,behavior:'auto'});
+    }
+    returnFolder=null;returnScrollY=null;
+  }else{
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 }
 function render(k){
   current=k;
+  if(returnFolder!==k){returnFolder=k;returnScrollY=null;}
   localStorage.setItem('swz-last-folder',k);
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
-  document.getElementById('back').onclick=home;
+  document.getElementById('back').onclick=()=>home(k);
   bindCards(main);
   window.scrollTo({top:0,behavior:'smooth'});
 }
