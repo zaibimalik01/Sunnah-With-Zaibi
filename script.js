@@ -1210,3 +1210,20 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
   /* Language badle to labels bhi badal jayein */
   document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{if(shown){hide();setTimeout(show,50);}}));
 })();
+
+/* Footer Important links (Malik 2026-12-26) */
+document.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.foot;
+  if(v==='islamkya'){view='home';render('islamkya');}
+  else if(v==='quran'){view='home';render('quranfull');}
+  else if(v==='hadith'){view='home';cat='booksG';home();}
+  else if(v==='duas'){view='home';cat='mauqa';home();}
+  else if(v==='history'){view='home';cat='historyG';home();}
+  else if(v==='kids'){view='home';render('kids');}
+  else if(v==='sawal'){view='home';render('sawal');}
+  else if(v==='prayer')prayerView();
+  else if(v==='qibla')qiblaView();
+  else if(v==='calendar')calendarView();
+  else if(v==='settings')settingsView();
+  window.scrollTo(0,0);
+});
