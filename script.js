@@ -859,10 +859,18 @@ function islamicDayIndex(){
 }
 function hijriParts(date){
   const off=+localStorage.getItem('swz-hijri-offset')||0;
-  let extra=off;
   const now=new Date();
-  if(date.getFullYear()===now.getFullYear()&&date.getMonth()===now.getMonth()&&date.getDate()===now.getDate()&&maghribPassed(now))extra+=1;
-  const d=new Date(date.getTime()+extra*864e5);
+  /* Malik rule: Hijri date rozana usi jagah ke Maghrib par badle jahan
+     user hai (Pakistan/America/Korea apna apna Maghrib). Aaj ki date
+     place ke timezone se lo, device date se nahi; Maghrib guzar jaye
+     to agla Islami din. UTC noon rakho taake timezone shift na ho. */
+  let y,m,dd,extra=off;
+  const isToday=Math.abs(date.getTime()-now.getTime())<36e5*12;
+  if(isToday){
+    const pn=placeNowParts(now);y=pn.year;m=pn.month;dd=pn.day;
+    if(maghribPassed(now))extra+=1;
+  }else{y=date.getFullYear();m=date.getMonth()+1;dd=date.getDate();}
+  const d=new Date(Date.UTC(y,m-1,dd,12)+extra*864e5);
   try{
     const parts=new Intl.DateTimeFormat('en-u-ca-islamic-civil',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
     const get=t=>+parts.find(p=>p.type===t).value;
@@ -1322,4 +1330,21 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
     sc.onerror=next;document.body.appendChild(sc);
   };
   next();
+})();
+
+/* Hijri date Maghrib par khud badle: app khula ho to Maghrib ke waqt
+   homepage/drawer refresh, bina app band kiye nayi Islami date aa jaye */
+(function(){
+  function schedule(){
+    try{
+      const now=new Date(),pn=placeNowParts(now),p=pn.place;
+      const method=localStorage.getItem('swz-method')||'Karachi',asr=+localStorage.getItem('swz-asr')||2;
+      const times=SWZ.prayerTimes(new Date(pn.year,pn.month-1,pn.day,12),p.lat,p.lng,tzOffset(p.tz,now),{method,asr});
+      let diffH=times.maghrib-pn.hour;
+      if(diffH<=0)diffH+=24; /* aaj ka Maghrib guzar gaya, kal wala */
+      const ms=Math.min(diffH*36e5+1500,6*36e5);
+      setTimeout(()=>{try{buildDrawer();if(view==='home'&&!current)home();}catch(e){}schedule();},ms);
+    }catch(e){setTimeout(schedule,36e5);}
+  }
+  schedule();
 })();
