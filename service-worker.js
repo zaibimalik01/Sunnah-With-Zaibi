@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v55';
-const FILES=['./','./index.html','./fonts.css?v=51','./style.css?v=51','./script.js?v=51','./prayer.js?v=51','./data.js?v=51','./translations.js?v=51','./extra-data.js?v=51','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v56';
+const FILES=['./','./index.html','./fonts.css?v=52','./style.css?v=52','./script.js?v=52','./prayer.js?v=52','./data.js?v=52','./translations.js?v=52','./extra-data.js?v=52','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Heavy Quran/hadees files precache nahi: lazy-load par runtime cache hongi,
    taake slow internet par pehli load blank na ho. Offline phir bhi chalengi. */
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];

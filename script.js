@@ -1317,7 +1317,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=51';
+    const sc=document.createElement('script');sc.src=f+'?v=52';
     sc.onload=()=>{if(i<=3)refresh();next();};
     sc.onerror=next;document.body.appendChild(sc);
   };
