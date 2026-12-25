@@ -370,3 +370,15 @@ body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo,body.ltr 
 body.ltr .arabic,body.ltr [lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
 footer,footer .flink,footer p,footer small{font-family:'Manrope',system-ui,sans-serif}
 footer .flogo{font-family:'Fraunces','Manrope',serif}
+
+/* Malik 2026-12-26 fix: fonts foran, blank kabhi nahi, language neeche khule */
+header,.folder,.card,.daily-card,.reminder-card{animation:none!important;opacity:1!important;transform:none!important}
+.lang-sheet{align-items:flex-start!important;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px 12px;box-sizing:border-box}
+.lang-panel{width:min(560px,96vw);max-height:calc(100dvh - 24px);height:auto;border-radius:22px!important;display:flex;flex-direction:column}
+.lang-panel-head,.lang-panel #langSearch{flex:0 0 auto}
+.lang-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-content:start;padding-bottom:6px}
+.lang-item{min-height:52px}
+body:not(.ltr){font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
+.arabic,.quran-arabic,.tag,.tasbeeh-word,[lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
+body.ltr{font-family:'Manrope',system-ui,sans-serif}
+body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo{font-family:'Fraunces','Manrope',serif}

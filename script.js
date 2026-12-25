@@ -161,7 +161,7 @@ function openLangSheet(){
     list.querySelectorAll('.lang-item').forEach(b=>b.onclick=()=>setLanguage(b.dataset.code));
   };
   inp.value='';inp.placeholder=(uiPack().searchLanguage||'Search language')+'…';render('');inp.oninput=()=>render(inp.value.trim().toLowerCase());
-  setTimeout(()=>inp.focus(),50);
+  list.scrollTop=0; /* keyboard khud na khule, upar wali languages chhup jati theen */
 }
 function closeLangSheet(){const sh=document.getElementById('langSheet');if(sh)sh.hidden=true;}
 document.addEventListener('click',e=>{
@@ -1317,7 +1317,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=52';
+    const sc=document.createElement('script');sc.src=f+'?v=57';
     sc.onload=()=>{if(i<=3)refresh();next();};
     sc.onerror=next;document.body.appendChild(sc);
   };
