@@ -153,7 +153,7 @@ function setLanguage(code){
   downloadQuranPack();
 }
 function openLangSheet(){
-  let sh=document.getElementById('langSheet');if(!sh)return;sh.hidden=false;
+  let sh=document.getElementById('langSheet');if(!sh)return;if(sh.parentNode!==document.body)document.body.appendChild(sh);sh.hidden=false;
   const list=document.getElementById('langList'),inp=document.getElementById('langSearch');
   const render=q=>{
     const items=(window.SWZ_LANGS||[]).filter(x=>!q||x[1].toLowerCase().includes(q)||x[2].toLowerCase().includes(q)||x[0].includes(q));
@@ -161,7 +161,7 @@ function openLangSheet(){
     list.querySelectorAll('.lang-item').forEach(b=>b.onclick=()=>setLanguage(b.dataset.code));
   };
   inp.value='';inp.placeholder=(uiPack().searchLanguage||'Search language')+'…';render('');inp.oninput=()=>render(inp.value.trim().toLowerCase());
-  list.scrollTop=0; /* keyboard khud na khule, upar wali languages chhup jati theen */
+  list.scrollTop=0;requestAnimationFrame(()=>{list.scrollTop=0;});setTimeout(()=>{list.scrollTop=0;},60); /* pehli Urdu/English hamesha saaf dikhein, keyboard khud na khule */
 }
 function closeLangSheet(){const sh=document.getElementById('langSheet');if(sh)sh.hidden=true;}
 document.addEventListener('click',e=>{
