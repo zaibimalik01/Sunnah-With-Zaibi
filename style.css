@@ -382,3 +382,22 @@ body:not(.ltr){font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
 .arabic,.quran-arabic,.tag,.tasbeeh-word,[lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
 body.ltr{font-family:'Manrope',system-ui,sans-serif}
 body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo{font-family:'Fraunces','Manrope',serif}
+
+/* Malik 2026-12-26: language naam khane ke darmiyan, menu seedha khoobsurat */
+.lang-panel{box-sizing:border-box;overflow:hidden}
+.lang-panel-head{justify-content:center;position:relative;text-align:center}
+.lang-panel-head b{flex:1;text-align:center}
+.lang-panel-head button{position:absolute;inset-inline-end:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#langSearch{text-align:center}
+.lang-list{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;box-sizing:border-box;overflow-x:hidden;padding:2px}
+.lang-item{box-sizing:border-box;min-width:0;width:100%;align-items:center;justify-content:center;text-align:center!important;padding:12px 8px;overflow:hidden}
+.lang-item b,.lang-item small{display:block;width:100%;max-width:100%;text-align:center!important;overflow-wrap:anywhere;word-break:break-word;line-height:1.55}
+.lang-item b{font-size:1rem}
+.lang-item small{font-size:.78rem}
+.drawer-head{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.drawer-head .logo{border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.drawer-head b{white-space:nowrap;text-align:center}
+.drawer-item{align-items:center;box-sizing:border-box}
+.drawer-item .dicon{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.drawer-item>span:nth-child(2){flex:1;min-width:0;text-align:start;overflow-wrap:anywhere}
+@media(max-width:380px){.lang-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lang-item{padding:10px 4px}.lang-item b{font-size:.92rem}}
