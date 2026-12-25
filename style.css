@@ -298,3 +298,11 @@ body:not(.ltr) .urdu,body:not(.ltr) .imp,body:not(.ltr) .sharah,body:not(.ltr) .
 .aaj-card .hijri-big{line-height:1.9;font-size:1.7rem}
 .aaj-card .greg,.aaj-card .next-line{line-height:2;display:block}
 .aaj-card bdi{display:inline-block;unicode-bidi:isolate}
+
+/* Fonts har cheez: Urdu Nastaleeq, Arabic Traditional, English khoobsurat asaan */
+body:not(.ltr),body:not(.ltr) button,body:not(.ltr) input,body:not(.ltr) select,body:not(.ltr) p,body:not(.ltr) h2,body:not(.ltr) h3,body:not(.ltr) span,body:not(.ltr) b,body:not(.ltr) small,body:not(.ltr) label{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
+body:not(.ltr) .drawer-head b,body:not(.ltr) h1,body:not(.ltr) .flogo,body:not(.ltr) .copy{font-family:'Fraunces','Manrope',serif}
+.arabic,.quran-arabic,[lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important;line-height:2.35}
+body.ltr,body.ltr button,body.ltr input,body.ltr select{font-family:'Manrope',system-ui,sans-serif;line-height:1.65}
+body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .drawer-head b{font-family:'Fraunces','Manrope',serif;line-height:1.35;letter-spacing:.01em}
+body.ltr p,body.ltr .fdesc,body.ltr .daily-tr,body.ltr .urdu{font-family:'Manrope',system-ui,sans-serif;line-height:1.75}
