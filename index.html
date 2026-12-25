@@ -5,7 +5,7 @@ if('serviceWorker' in navigator){
   var swzReloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(swzReloaded)return;swzReloaded=true;
-    try{if(sessionStorage.getItem('swz-reloaded')==='44')return;sessionStorage.setItem('swz-reloaded','44');}catch(e){}
+    try{if(sessionStorage.getItem('swz-reloaded')==='45')return;sessionStorage.setItem('swz-reloaded','45');}catch(e){}
     location.reload();
   });
   navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(function(r){
@@ -45,6 +45,7 @@ if('serviceWorker' in navigator){
 <button class="flink" data-foot="qibla">Qibla Direction</button>
 <button class="flink" data-foot="calendar">Hijri Calendar</button>
 <button class="flink" data-foot="settings">Settings</button>
+<button class="flink" data-foot="about">About Us</button>
 </div>
 </div>
 <div class="socials">

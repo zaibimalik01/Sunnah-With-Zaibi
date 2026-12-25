@@ -1227,3 +1227,21 @@ document.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{
   else if(v==='settings')settingsView();
   window.scrollTo(0,0);
 });
+
+/* About Us page (Malik 2026-12-26) */
+function aboutView(){
+  view='home';current=null;
+  const A={
+   ur:{h:'ہمارے بارے میں',p:['Sunnah With Zaibi ایک مفت اسلامی ایپ ہے جو ملک زادہ نے بنائی ہے، تاکہ ہر مسلمان اور اسلام سیکھنے والا قرآن، صحیح حدیث اور مسنون دعائیں آسانی سے پڑھ سکے۔','اس ایپ میں پورا قرآن مجید زبر زیر پیش اور ترجمے کے ساتھ، حدیث کی کتابیں حوالے کے ساتھ، صبح شام کے اذکار، سیرت، انبیاء کی کہانیاں، بچوں کے لیے مواد اور اسلام کا سادہ تعارف شامل ہے۔ ایپ کئی زبانوں میں ہے اور آف لائن بھی چلتی ہے۔','ہمارا مقصد صرف اللہ کی رضا اور لوگوں تک صحیح دینی علم پہنچانا ہے۔ ہر حدیث اور دعا کے ساتھ اس کا حوالہ دیا گیا ہے تاکہ پڑھنے والا خود بھی تحقیق کر سکے۔','یہ ایپ IslamHouse.com، QuranEnc.com اور HadeethEnc.com کی شراکت سے ان کے مستند مواد سے فائدہ اٹھاتی ہے۔ اللہ اس کوشش کو قبول فرمائے اور پڑھنے والوں کے لیے نفع کا ذریعہ بنائے۔ آمین۔']},
+   en:{h:'About Us',p:['Sunnah With Zaibi is a free Islamic app made by Malik Zada, so every Muslim and every seeker can easily read the Quran, authentic Hadith and Prophetic duas.','The app contains the complete Quran with diacritics and translation, Hadith books with references, morning and evening azkaar, Seerah, stories of the Prophets, content for children and a simple introduction to Islam. It works in many languages and offline.','Our only aim is the pleasure of Allah and spreading authentic knowledge. Every hadith and dua carries its reference so readers can verify it themselves.','This app benefits from the authentic content of IslamHouse.com, QuranEnc.com and HadeethEnc.com, in partnership with them. May Allah accept this effort and make it beneficial for every reader. Ameen.']},
+   ko:{h:'소개',p:['Sunnah With Zaibi는 말릭 자다가 만든 무료 이슬람 앱으로, 모든 무슬림과 배우고자 하는 사람이 꾸란, 정통 하디스, 예언자의 두아를 쉽게 읽을 수 있도록 했습니다.','앱에는 발음 기호와 번역이 있는 꾸란 전체, 출처가 있는 하디스 책, 아침저녁 아즈카르, 시라, 예언자들의 이야기, 어린이 콘텐츠와 이슬람 소개가 들어 있습니다. 여러 언어로 오프라인에서도 사용할 수 있습니다.','우리의 목적은 오직 알라의 기쁨과 정통 지식을 전하는 것입니다. 모든 하디스와 두아에는 출처가 있어 직접 확인할 수 있습니다.','이 앱은 IslamHouse.com, QuranEnc.com, HadeethEnc.com과의 파트너십으로 그 정통 콘텐츠를 활용합니다. 알라께서 이 노력을 받아 주시고 모든 독자에게 유익하게 하시기를 바랍니다. 아민.']}};
+  const a=A[lang]||A.en;
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>🕌 ${a.h}</h2><p>Sunnah With Zaibi</p></div>
+  <article class="card">${a.p.map(x=>`<p class="${lang==='ur'?'urdu':'daily-tr'}" style="margin-bottom:14px">${esc(x)}</p>`).join('')}
+  <p class="partner">🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com</p>
+  <p class="copy" dir="ltr">Made with ❤️ by <b>Malik Zada</b></p></article>`;
+  document.getElementById('back').onclick=()=>home();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-foot="about"]').forEach(b=>b.onclick=aboutView);

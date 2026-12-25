@@ -1,4 +1,4 @@
-const C='sunnah-with-zaibi-v44';
+const C='sunnah-with-zaibi-v45';
 const FILES=['./','./index.html','./fonts.css?v=43','./style.css?v=43','./script.js?v=43','./prayer.js?v=43','./data.js?v=43','./translations.js?v=43','./extra-data.js?v=43','./quran-full-1.js?v=43','./quran-full-2.js?v=43','./quran-full-3.js?v=43','./quran-full-4.js?v=43','./quran-full-5.js?v=43','./quran-full-6.js?v=43','./quran-full-7.js?v=43','./add-hadith.js?v=43','./add-general.js?v=43','./languages.js?v=43','./islam-expand.js?v=43','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap','https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2'];
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
