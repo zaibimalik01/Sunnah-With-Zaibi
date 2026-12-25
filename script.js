@@ -1313,7 +1313,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   let i=0;
   const next=()=>{
     if(i>=files.length){try{buildDrawer();if(view==='home'&&!current)home();}catch(e){}return;}
-    const sc=document.createElement('script');sc.src=files[i++]+'?v=46';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
+    const sc=document.createElement('script');sc.src=files[i++]+'?v=47';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
   };
-  setTimeout(next,300);
+  if(document.readyState==='complete')setTimeout(next,2500);else window.addEventListener('load',()=>setTimeout(next,2500));
 })();

@@ -1,6 +1,7 @@
-const C='sunnah-with-zaibi-v50';
-const FILES=['./','./index.html','./fonts.css?v=46','./style.css?v=46','./script.js?v=46','./prayer.js?v=46','./data.js?v=46','./translations.js?v=46','./extra-data.js?v=46','./quran-full-1.js?v=46','./quran-full-2.js?v=46','./quran-full-3.js?v=46','./quran-full-4.js?v=46','./quran-full-5.js?v=46','./quran-full-6.js?v=46','./quran-full-7.js?v=46','./add-hadith.js?v=46','./add-general.js?v=46','./languages.js?v=46','./islam-expand.js?v=46','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
-'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap','https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2'];
+const C='sunnah-with-zaibi-v51';
+const FILES=['./','./index.html','./fonts.css?v=47','./style.css?v=47','./script.js?v=47','./prayer.js?v=47','./data.js?v=47','./translations.js?v=47','./extra-data.js?v=47','./languages.js?v=47','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* Heavy Quran/hadees files precache nahi: lazy-load par runtime cache hongi,
+   taake slow internet par pehli load blank na ho. Offline phir bhi chalengi. */
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];
 const API_FILES=[];
@@ -8,7 +9,7 @@ QKEYS.forEach(k=>AYAT.forEach(([s,a])=>API_FILES.push(`https://quranenc.com/api/
 API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=ur&id=4560');
 API_FILES.push('https://hadeethenc.com/api/v1/hadeeths/one?language=en&id=4560');
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.concat(API_FILES).map(u=>
+  e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>
     fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r);}).catch(()=>{})
   ))).then(()=>self.skipWaiting()));
 });
