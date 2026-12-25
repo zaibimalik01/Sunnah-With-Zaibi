@@ -226,11 +226,66 @@ function bindCards(root){
     const sib=card.querySelector('.shareimg-btn');if(sib)sib.onclick=()=>shareImage(card.dataset.id);
   });
 }
+const APP_URL='https://zaibimalik01.github.io/Sunnah-With-Zaibi/';
+function shareTextOf(id,it){return locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(locText(id,it)||'')+'\n\n— Sunnah With Zaibi\n'+APP_URL;}
+/* Share sheet: native share (all installed apps incl. Instagram/TikTok) + platform buttons */
+function openShareSheet(title,text,file,imgUrl){
+  closeShareSheet();
+  const note=lang==='ur'?'Instagram اور TikTok کے لیے پہلا بڑا بٹن دبائیں، موبائل کی شیئر لسٹ میں تمام ایپس آئیں گی۔ تصویر وہاں سے بھیجیں، یا تصویر محفوظ کر کے پوسٹ کریں۔':lang==='ko'?'Instagram과 TikTok은 첫 번째 큰 버튼을 누르세요. 휴대폰 공유 목록에 모든 앱이 나타납니다.':'For Instagram & TikTok tap the first big button — your phone share list shows all installed apps. Send the picture there, or save it and post.';
+  const head=lang==='ur'?'کہاں شیئر کریں؟':lang==='ko'?'어디에 공유할까요?':'Share to';
+  const allApps=lang==='ur'?'📲 تمام ایپس (Instagram, TikTok سمیت)':lang==='ko'?'📲 모든 앱 (Instagram, TikTok 포함)':'📲 All Apps (incl. Instagram & TikTok)';
+  const dl=lang==='ur'?'⬇ تصویر محفوظ کریں':lang==='ko'?'⬇ 이미지 저장':'⬇ Save Picture';
+  const cp=lang==='ur'?'🔗 لنک کاپی کریں':lang==='ko'?'🔗 링크 복사':'🔗 Copy Link';
+  const close=lang==='ur'?'بند کریں':lang==='ko'?'닫기':'Close';
+  const enc=encodeURIComponent(text),encUrl=encodeURIComponent(APP_URL),encTitle=encodeURIComponent(title);
+  const ov=document.createElement('div');ov.className='share-overlay';ov.id='shareOverlay';
+  ov.innerHTML=`<div class="share-sheet" role="dialog" aria-label="${head}">
+    <h3>↗ ${head}</h3>
+    ${imgUrl?`<img class="share-preview" src="${imgUrl}" alt="Sunnah With Zaibi">`:''}
+    <p class="share-note">${note}</p>
+    <div class="share-grid">
+      <button class="native" id="shNative">${allApps}</button>
+      <a target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">🟢 WhatsApp</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${enc}">🔵 Facebook</a>
+      <a href="fb-messenger://share/?link=${encUrl}">💬 Messenger</a>
+      <button id="shInsta">📸 Instagram</button>
+      <button id="shTiktok">🎵 TikTok</button>
+      <a target="_blank" rel="noopener" href="https://t.me/share/url?url=${encUrl}&text=${enc}">✈️ Telegram</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${enc}">𝕏 X (Twitter)</a>
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}">💼 LinkedIn</a>
+      <a target="_blank" rel="noopener" href="mailto:?subject=${encTitle}&body=${enc}">✉️ Email</a>
+      <button id="shCopy">${cp}</button>
+      ${file?`<button id="shDl">${dl}</button>`:''}
+    </div>
+    <button class="share-close" id="shClose">${close} ✕</button>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.onclick=e=>{if(e.target===ov)closeShareSheet();};
+  ov.querySelector('#shClose').onclick=closeShareSheet;
+  const nativeShare=async()=>{
+    try{
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text});return;}
+      if(navigator.share){await navigator.share({title,text,url:APP_URL});return;}
+    }catch(e){if(e.name==='AbortError')return;}
+    if(file){downloadFile(file);}else{window.open('https://wa.me/?text='+enc,'_blank');}
+  };
+  ov.querySelector('#shNative').onclick=nativeShare;
+  ov.querySelector('#shInsta').onclick=nativeShare;
+  ov.querySelector('#shTiktok').onclick=nativeShare;
+  ov.querySelector('#shCopy').onclick=async e=>{
+    try{await navigator.clipboard.writeText(text);}catch(err){}
+    e.target.textContent=L().copied;
+  };
+  const dlb=ov.querySelector('#shDl');if(dlb)dlb.onclick=()=>downloadFile(file);
+}
+function closeShareSheet(){const o=document.getElementById('shareOverlay');if(o)o.remove();}
+function downloadFile(file){
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
 async function shareItem(id){
   const it=itemOf(id);if(!it)return;
-  const text=locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(locText(id,it)||'')+'\n\n— Sunnah With Zaibi\nhttps://zaibimalik01.github.io/Sunnah-With-Zaibi/';
-  if(navigator.share){try{await navigator.share({title:locTitle(id,it),text});return;}catch(e){if(e.name==='AbortError')return;}}
-  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  openShareSheet(locTitle(id,it),shareTextOf(id,it),null,null);
 }
 /* ---- search ---- */
 function bindSearch(){
@@ -696,32 +751,68 @@ function calendarView(){
   document.getElementById('back').onclick=()=>{view='home';home();};
   window.scrollTo({top:0,behavior:'smooth'});
 }
-/* ---- share as image card (canvas, offline) ---- */
+/* ---- share as image card (canvas, offline) ----
+   HAR pic mein lazmi: Urdu = Jameel Noori Nastaleeq, Arabic = Traditional Arabic,
+   aur neeche partnership line. Fonts pehle load kar ke phir canvas par likhte hain. */
+async function ensureCardFonts(title,arabic,translation){
+  try{
+    await Promise.all([
+      document.fonts.load('54px "Jameel Noori Nastaleeq"',title||'اردو'),
+      document.fonts.load('46px "Jameel Noori Nastaleeq"',translation||'اردو'),
+      document.fonts.load('64px "Traditional Arabic"',arabic||'العربية'),
+      document.fonts.load('700 54px Georgia','SUNNAH WITH ZAIBI')
+    ]);
+    await document.fonts.ready;
+  }catch(e){}
+}
+async function makeCardImage(id){
+  const it=itemOf(id);if(!it)return null;
+  const title=locTitle(id,it),arabic=(it.a||'').slice(0,260),translation=(locText(id,it)||'').slice(0,340);
+  await ensureCardFonts(title,arabic,translation);
+  const c=document.createElement('canvas');c.width=1080;c.height=1500;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1500);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#06231a');
+  x.fillStyle=g;x.fillRect(0,0,1080,1500);
+  x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,1008,1428);
+  x.strokeStyle='rgba(201,162,39,.45)';x.lineWidth=2;x.strokeRect(54,54,972,1392);
+  x.textAlign='center';x.direction='ltr';
+  x.fillStyle='#c9a227';x.font='bold 54px Georgia,serif';
+  x.fillText('☪ SUNNAH WITH ZAIBI',540,145);
+  /* Title: Urdu ho to Jameel Noori Nastaleeq */
+  x.fillStyle='#fdf8ec';
+  x.font=lang==='ur'?'54px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif':'bold 46px Georgia,serif';
+  x.direction=lang==='ur'?'rtl':'ltr';
+  wrapText(x,title,540,255,920,lang==='ur'?92:58,2);
+  /* Arabic: Traditional Arabic */
+  x.font='64px "Traditional Arabic","Amiri",serif';x.fillStyle='#f6d365';x.direction='rtl';
+  wrapText(x,arabic,540,500,900,104,5);
+  /* Tarjuma: Urdu ho to Jameel Noori Nastaleeq */
+  x.fillStyle='#fdf8ec';
+  x.font=lang==='ur'?'46px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif':'38px Georgia,serif';
+  x.direction=lang==='ur'?'rtl':'ltr';
+  wrapText(x,translation,540,1050,900,lang==='ur'?78:52,3);
+  /* Neeche band: link, naam aur partnership line — har pic par lazmi */
+  x.direction='ltr';
+  x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,1306,972,140);
+  x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,1306,972,140);
+  x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
+  x.fillText('zaibimalik01.github.io/Sunnah-With-Zaibi',540,1352);
+  x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
+  x.fillText('by Malik Zada',540,1396);
+  x.fillStyle='#f6d365';
+  const partnerLine='🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com';
+  let pSize=27;x.font='bold '+pSize+'px Georgia,serif';
+  while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='bold '+pSize+'px Georgia,serif';}
+  x.fillText(partnerLine,540,1436);
+  return new Promise(res=>c.toBlob(blob=>{
+    if(!blob){res(null);return;}
+    res({file:new File([blob],'Sunnah-With-Zaibi.png',{type:'image/png'}),url:URL.createObjectURL(blob)});
+  },'image/png'));
+}
 async function shareImage(id){
   const it=itemOf(id);if(!it)return;
-  const c=document.createElement('canvas');c.width=1080;c.height=1350;
-  const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#06231a');
-  x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,1008,1278);
-  x.fillStyle='#c9a227';x.textAlign='center';
-  x.font='bold 54px Georgia,serif';x.fillText('☪ SUNNAH WITH ZAIBI',540,140);
-  x.fillStyle='#fdf8ec';x.font='bold 46px Georgia,serif';
-  wrapText(x,locTitle(id,it),540,240,920,58,2);
-  x.font='52px Amiri,serif';x.fillStyle='#f6d365';
-  wrapText(x,(it.a||'').slice(0,220),540,430,900,78,5);
-  x.font='38px Georgia,serif';x.fillStyle='#fdf8ec';
-  wrapText(x,(locText(id,it)||'').slice(0,300),540,880,900,52,5);
-  x.font='34px Georgia,serif';x.fillStyle='#c9a227';
-  x.fillText('zaibimalik01.github.io/Sunnah-With-Zaibi',540,1240);
-  x.font='30px Georgia,serif';x.fillText('by Malik Zada',540,1290);
-  c.toBlob(async blob=>{
-    const file=new File([blob],'Sunnah-With-Zaibi.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:'Sunnah With Zaibi'});return;}catch(e){if(e.name==='AbortError')return;}
-    }
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Sunnah-With-Zaibi.png';a.click();
-  },'image/png');
+  const made=await makeCardImage(id);if(!made)return;
+  openShareSheet(locTitle(id,it),shareTextOf(id,it),made.file,made.url);
 }
 function wrapText(x,text,cx,y,maxW,lh,maxLines){
   const words=String(text).split(/\s+/);let line='',lines=0;

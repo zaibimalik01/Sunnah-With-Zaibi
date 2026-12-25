@@ -217,3 +217,21 @@ body.dark .grade-line{color:#7fd6ae}
 body.dark .drawer{background:linear-gradient(175deg,#0a2e22,#06231a)}
 body.dark .drawer-item{background:rgba(255,255,255,.07)}
 body.dark .drawer-foot{color:#fdf3d3}
+
+/* ===== Fonts everywhere + share sheet (2026-12-25) ===== */
+body:not(.ltr),body:not(.ltr) button,body:not(.ltr) input,body:not(.ltr) select{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',system-ui,sans-serif}
+body:not(.ltr) .drawer-item,body:not(.ltr) .cat,body:not(.ltr) .act,body:not(.ltr) .back,body:not(.ltr) .group-head h3,body:not(.ltr) .group-head p,body:not(.ltr) .daily-tr,body:not(.ltr) .sharah,body:not(.ltr) .grade-line,body:not(.ltr) .empty-note,body:not(.ltr) .search-folder,body:not(.ltr) .prayer-row,body:not(.ltr) .set-row,body:not(.ltr) .place-label,body:not(.ltr) .aaj-card,body:not(.ltr) .reminder-card h3,body:not(.ltr) .bnav-item small,body:not(.ltr) .drawer-sec,body:not(.ltr) .drawer-foot{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',system-ui,sans-serif;line-height:2}
+.arabic,.tag,.tasbeeh-word,.full-surah .full-line{font-family:'Traditional Arabic','Amiri',serif}
+body.ltr .urdu,body.ltr .imp,body.ltr .sharah{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.share-overlay{position:fixed;inset:0;background:rgba(6,40,29,.55);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.share-sheet{background:linear-gradient(170deg,#fffdf5,#fdf3d3);width:min(520px,100vw);max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px;border-top:3px solid #c9a227;box-shadow:0 -10px 40px rgba(0,0,0,.35);text-align:center}
+.share-sheet h3{color:#0b3d2e;margin-bottom:6px}
+.share-sheet .share-note{color:#3d6b58;font-size:.9rem;line-height:1.9;margin:8px 0}
+.share-preview{width:min(280px,70vw);border-radius:14px;border:2px solid #c9a227;margin:10px auto;display:block}
+.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.share-grid button,.share-grid a{border:1px solid rgba(11,107,74,.35);background:#fff;color:#0b3d2e;border-radius:16px;padding:13px 6px;font-weight:800;cursor:pointer;text-decoration:none;font-size:.92rem;display:block}
+.share-grid .native{background:linear-gradient(160deg,#0b6b4a,#064e36);color:#fff;grid-column:1/-1;font-size:1.05rem;padding:16px}
+.share-close{margin-top:14px;border:none;background:none;color:#b8860b;font-weight:800;cursor:pointer;font-size:1rem}
+body.dark .share-sheet{background:linear-gradient(170deg,#0a2e22,#06231a);color:#fdf3d3}
+body.dark .share-sheet h3{color:#f6d365}
+body.dark .share-grid button,body.dark .share-grid a{background:rgba(255,255,255,.08);color:#fdf3d3}
