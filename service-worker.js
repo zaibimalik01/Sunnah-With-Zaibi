@@ -1,12 +1,12 @@
-const C='sunnah-with-zaibi-v62';
-const FILES=['./','./index.html','./fonts.css?v=62','./style.css?v=62','./script.js?v=62','./prayer.js?v=62','./data.js?v=62','./translations.js?v=62','./extra-data.js?v=62','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v63';
+const FILES=['./','./index.html','./fonts.css?v=63','./style.css?v=63','./script.js?v=63','./prayer.js?v=63','./data.js?v=63','./translations.js?v=63','./extra-data.js?v=63','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=62','./script.js?v=62','./data.js?v=62'];
+const CORE=['./index.html','./style.css?v=63','./script.js?v=63','./data.js?v=63'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);
@@ -38,6 +38,13 @@ self.addEventListener('fetch',e=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(()=>null);
+    /* Navigation: online ho to fresh index pehle (2.5s timeout), warna cache.
+       Cache-first index ki wajah se phone purane kharab version par atka rehta tha. */
+    if(e.request.mode==='navigate'&&cached){
+      const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),2500))]);
+      if(fresh&&fresh.ok)return fresh;
+      return cached;
+    }
     if(cached){net.catch(()=>{});return cached;}
     const res=await net;
     if(res)return res;
