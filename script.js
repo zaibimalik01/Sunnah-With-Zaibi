@@ -120,8 +120,44 @@ async function daily(){
     if(!done)box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="daily-load">${t().offline}</p>`;
   }
 }
+/* ---- Folder se wapis: usi folder ke samne rukna (2026-12-25 fix) ----
+   Purana fix sirf ek dafa scrollIntoView karta tha. Roz ki ayat/hadees
+   aur fonts baad mein load ho kar oopar ki jagah barha dete thay, folder
+   neeche chala jata tha aur screen top par reh jati thi. Ab folder ko
+   baar baar center karte hain jab tak layout set na ho jaye; user khud
+   scroll kare to foran ruk jate hain. Mobile back button ke liye
+   history bhi hai: folder khulne par pushState, back par popstate. */
+let restoreTimers=[],restoreKey=null;
+function cancelRestore(){
+  restoreTimers.forEach(clearTimeout);restoreTimers=[];restoreKey=null;
+  window.removeEventListener('touchmove',cancelRestore);
+  window.removeEventListener('wheel',cancelRestore);
+}
+function centerFolder(k){
+  const el=main.querySelector(`.folder[data-k="${k}"]`);
+  if(!el)return false;
+  const r=el.getBoundingClientRect();
+  const top=Math.max(0,r.top+window.scrollY-(window.innerHeight-r.height)/2);
+  try{window.scrollTo({top,behavior:'instant'});}catch(e){window.scrollTo(0,top);}
+  return true;
+}
+function scheduleRestore(k,savedY){
+  cancelRestore();restoreKey=k;
+  const el=main.querySelector(`.folder[data-k="${k}"]`);
+  if(el){el.classList.add('folder-return');setTimeout(()=>el.classList.remove('folder-return'),2600);}
+  const again=()=>{if(restoreKey===k&&!current)centerFolder(k);};
+  if(savedY!=null){try{window.scrollTo({top:savedY,behavior:'instant'});}catch(e){window.scrollTo(0,savedY);}}
+  again();
+  requestAnimationFrame(()=>requestAnimationFrame(again));
+  [120,350,700,1200,2000,3200].forEach(ms=>restoreTimers.push(setTimeout(again,ms)));
+  restoreTimers.push(setTimeout(cancelRestore,3600));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again).catch(()=>{});
+  window.addEventListener('touchmove',cancelRestore,{passive:true});
+  window.addEventListener('wheel',cancelRestore,{passive:true});
+}
 function home(restoreFolder){
   current=null;
+  if(!restoreFolder)cancelRestore();
   /* Folder se wapis aane par usi folder ke samne aao, top par nahi.
      Agar folder maujooda category filter mein nazar na aaye to 'all' kar do. */
   if(restoreFolder && cat!=='all' && !GROUPS.some(g=>g.id===cat && g.folders.includes(restoreFolder))) cat='all';
@@ -149,34 +185,47 @@ function home(restoreFolder){
   bindGoButtons(main);
   bindSearch();
   dailyReminder();
-  daily();
+  const dailyDone=daily();
   if(restoreFolder){
-    const el=main.querySelector(`.folder[data-k="${restoreFolder}"]`);
-    if(el){
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        el.scrollIntoView({block:'center',behavior:'auto'});
-        el.classList.add('folder-return');
-        setTimeout(()=>el.classList.remove('folder-return'),1800);
-      }));
-    }else if(returnScrollY!=null){
-      window.scrollTo({top:returnScrollY,behavior:'auto'});
-    }
+    const savedY=returnScrollY;
     returnFolder=null;returnScrollY=null;
+    scheduleRestore(restoreFolder,savedY);
+    /* Ayat/hadees load hone ke baad layout badalta hai, phir center karo */
+    if(dailyDone&&dailyDone.then)dailyDone.then(()=>{if(restoreKey===restoreFolder)centerFolder(restoreFolder);}).catch(()=>{});
   }else{
     window.scrollTo({top:0,behavior:'smooth'});
   }
 }
-function render(k){
+function render(k,opts){
+  cancelRestore();
+  view='home';
   current=k;
   if(returnFolder!==k){returnFolder=k;returnScrollY=null;}
   localStorage.setItem('swz-last-folder',k);
+  /* Mobile/browser back button: folder history mein rakho taake back
+     dabane se app band/top par na jaye, usi folder ke samne wapis aaye */
+  if(!(opts&&opts.fromHistory)){
+    try{
+      if(!history.state||history.state.folder!==k)
+        history.pushState({swz:'folder',folder:k},'','#'+k);
+    }catch(e){}
+  }
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
-  document.getElementById('back').onclick=()=>home(k);
+  document.getElementById('back').onclick=()=>{
+    if(history.state&&history.state.folder===k)history.back();
+    else home(k);
+  };
   bindCards(main);
-  window.scrollTo({top:0,behavior:'smooth'});
+  try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
 }
+window.addEventListener('popstate',e=>{
+  const st=e.state;
+  if(st&&st.folder&&DATA[st.folder]){render(st.folder,{fromHistory:true});}
+  else if(current){const k=current;view='home';home(k);}
+  else{view='home';home();}
+});
 /* ================= Features (2026-12-24): menu, search, favorites,
    tasbeeh, prayer times, qibla, dark mode, font size, share, audio.
    All work offline after install; settings in localStorage. ============ */
@@ -865,5 +914,14 @@ applyPrefs();
 buildDrawer();
 buildBottomNav();
 applyLang();
-home();
+try{
+  const startFolder=location.hash.slice(1);
+  if(startFolder&&DATA[startFolder]){
+    history.replaceState({swz:'folder',folder:startFolder},'','#'+startFolder);
+    render(startFolder,{fromHistory:true});
+  }else{
+    history.replaceState({swz:'home'},'',location.pathname+location.search);
+    home();
+  }
+}catch(e){home();}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});

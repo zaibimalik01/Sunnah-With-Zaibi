@@ -243,3 +243,7 @@ body.dark .share-grid button,body.dark .share-grid a{background:rgba(255,255,255
 /* Do alag pic buttons: Save Pic + Share Pic (2026-12-25) */
 .act.saveimg-btn{background:linear-gradient(160deg,#fff8e1,#fdf3d3);border-color:#c9a227;color:#7a5c00}
 .act.shareimg-btn{background:linear-gradient(160deg,#0b6b4a,#064e36);border-color:#0b6b4a;color:#fff}
+
+/* Roz ki ayat/hadees load hote waqt jagah reserved, folder neeche na sarke (2026-12-25) */
+.daily-card{min-height:150px}
+html{scroll-behavior:auto}
