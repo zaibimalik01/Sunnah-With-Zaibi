@@ -247,3 +247,7 @@ body.dark .share-grid button,body.dark .share-grid a{background:rgba(255,255,255
 /* Roz ki ayat/hadees load hote waqt jagah reserved, folder neeche na sarke (2026-12-25) */
 .daily-card{min-height:150px}
 html{scroll-behavior:auto}
+
+/* Card buttons saaf: Tasweer Mehfooz + Tasweer Share, barabar bare (2026-12-25) */
+.actions .saveimg-btn,.actions .shareimg-btn{flex:1 1 150px;padding:12px 10px;font-size:1rem;text-align:center}
+.actions .fav-btn{flex:0 0 auto}
