@@ -218,7 +218,7 @@ function cardHTML(k,it,i){
     ${k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[i]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${L2().surahIntro}</b> ${collapsible(SURAH_INTRO[i][lang],260)}</div>`:''}
     <div class="actions">
       <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
-      <button class="act share-btn">↗ ${L().share}</button>
+      <button class="act saveimg-btn">${L2().saveImg}</button>
       <button class="act shareimg-btn">${L2().shareImg}</button>
     </div>
     <div class="counter">
@@ -240,7 +240,7 @@ function bindCards(root){
     card.querySelector('.reset').onclick=()=>{n=0;btn.textContent=0;btn.classList.remove('done');bar.style.width=0};
     const fav=card.querySelector('.fav-btn');
     fav.onclick=()=>{const on=toggleFav(card.dataset.id);fav.textContent=on?'❤️':'🤍';fav.classList.toggle('on',on);if(view==='fav'&&!on)favView();};
-    card.querySelector('.share-btn').onclick=()=>shareItem(card.dataset.id);
+    const svb=card.querySelector('.saveimg-btn');if(svb)svb.onclick=()=>saveImage(card.dataset.id,svb);
     const sib=card.querySelector('.shareimg-btn');if(sib)sib.onclick=()=>shareImage(card.dataset.id);
   });
 }
@@ -249,10 +249,9 @@ function shareTextOf(id,it){return locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(loc
 /* Share sheet: native share (all installed apps incl. Instagram/TikTok) + platform buttons */
 function openShareSheet(title,text,file,imgUrl){
   closeShareSheet();
-  const note=lang==='ur'?'Instagram اور TikTok کے لیے پہلا بڑا بٹن دبائیں، موبائل کی شیئر لسٹ میں تمام ایپس آئیں گی۔ تصویر وہاں سے بھیجیں، یا تصویر محفوظ کر کے پوسٹ کریں۔':lang==='ko'?'Instagram과 TikTok은 첫 번째 큰 버튼을 누르세요. 휴대폰 공유 목록에 모든 앱이 나타납니다.':'For Instagram & TikTok tap the first big button — your phone share list shows all installed apps. Send the picture there, or save it and post.';
+  const note=lang==='ur'?'Instagram اور TikTok کے لیے پہلا بڑا بٹن دبائیں، موبائل کی شیئر لسٹ میں تمام ایپس آئیں گی۔ تصویر وہاں سے بھیجیں۔':lang==='ko'?'Instagram과 TikTok은 첫 번째 큰 버튼을 누르세요. 휴대폰 공유 목록에 모든 앱이 나타납니다.':'For Instagram & TikTok tap the first big button — your phone share list shows all installed apps. Send the picture there.';
   const head=lang==='ur'?'کہاں شیئر کریں؟':lang==='ko'?'어디에 공유할까요?':'Share to';
   const allApps=lang==='ur'?'📲 تمام ایپس (Instagram, TikTok سمیت)':lang==='ko'?'📲 모든 앱 (Instagram, TikTok 포함)':'📲 All Apps (incl. Instagram & TikTok)';
-  const dl=lang==='ur'?'⬇ تصویر محفوظ کریں':lang==='ko'?'⬇ 이미지 저장':'⬇ Save Picture';
   const cp=lang==='ur'?'🔗 لنک کاپی کریں':lang==='ko'?'🔗 링크 복사':'🔗 Copy Link';
   const close=lang==='ur'?'بند کریں':lang==='ko'?'닫기':'Close';
   const enc=encodeURIComponent(text),encUrl=encodeURIComponent(APP_URL),encTitle=encodeURIComponent(title);
@@ -273,7 +272,6 @@ function openShareSheet(title,text,file,imgUrl){
       <a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}">💼 LinkedIn</a>
       <a target="_blank" rel="noopener" href="mailto:?subject=${encTitle}&body=${enc}">✉️ Email</a>
       <button id="shCopy">${cp}</button>
-      ${file?`<button id="shDl">${dl}</button>`:''}
     </div>
     <button class="share-close" id="shClose">${close} ✕</button>
   </div>`;
@@ -285,7 +283,7 @@ function openShareSheet(title,text,file,imgUrl){
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text});return;}
       if(navigator.share){await navigator.share({title,text,url:APP_URL});return;}
     }catch(e){if(e.name==='AbortError')return;}
-    if(file){downloadFile(file);}else{window.open('https://wa.me/?text='+enc,'_blank');}
+    window.open('https://wa.me/?text='+enc,'_blank');
   };
   ov.querySelector('#shNative').onclick=nativeShare;
   ov.querySelector('#shInsta').onclick=nativeShare;
@@ -294,16 +292,11 @@ function openShareSheet(title,text,file,imgUrl){
     try{await navigator.clipboard.writeText(text);}catch(err){}
     e.target.textContent=L().copied;
   };
-  const dlb=ov.querySelector('#shDl');if(dlb)dlb.onclick=()=>downloadFile(file);
 }
 function closeShareSheet(){const o=document.getElementById('shareOverlay');if(o)o.remove();}
 function downloadFile(file){
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-}
-async function shareItem(id){
-  const it=itemOf(id);if(!it)return;
-  openShareSheet(locTitle(id,it),shareTextOf(id,it),null,null);
 }
 /* ---- search ---- */
 function bindSearch(){
@@ -668,9 +661,9 @@ const SHARAH={ur:'شرح: یہ دعا نبی ﷺ کی سکھائی ہوئی ہے
  en:'Explanation: This dua was taught by the Prophet ﷺ. Its words gather Allah’s greatness, trust in Him and concern for the Hereafter. Reading the translation with attention brings the heart present.',
  ko:'설명: 이 두아는 예언자 ﷺ께서 가르쳐 주신 것입니다. 그 문구에는 알라의 위대함, 그분에 대한 신뢰, 내세에 대한 염려가 담겨 있습니다.'};
 const LX2={
- ur:{salaam:'السلام علیکم ورحمۃ اللہ',today:'آج کا دن',next:'اگلی نماز',left:'باقی',readMorning:'🌅 صبح کے اذکار پڑھیں',readEvening:'🌇 شام کے اذکار پڑھیں',readNight:'🌙 سونے سے پہلے کی دعائیں',continueReading:'▶ جہاں چھوڑا تھا وہاں سے پڑھیں',grade:'درجہ:',amal:'آج کا عمل:',shareImg:'🖼 تصویر شیئر',calendar:'📅 ہجری کیلنڈر',ramadanMode:'🌙 رمضان موڈ',sehri:'سحری (فجر)',iftar:'افطار (مغرب)',hijriOffset:'ہجری تاریخ کی درستگی (دن)',important:'اہم اسلامی تاریخیں',daysLeft:'دن باقی',surahIntro:'سورۃ کا تعارف:',progress:'پڑھنے کی پیش رفت',doneItems:'مکمل دعائیں',navHome:'ہوم',navQuran:'قرآن',navDuas:'دعائیں',navPrayer:'نماز',navMenu:'مینو',names:'🌟 اللہ کے 99 نام',kids:'🧒 بچوں کے لیے',islamkya:'☪️ اسلام کیا ہے',sawal:'❓ روز کے سوال'},
- en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',shareImg:'🖼 Share Image',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
- ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',shareImg:'🖼 이미지 공유',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
+ ur:{salaam:'السلام علیکم ورحمۃ اللہ',today:'آج کا دن',next:'اگلی نماز',left:'باقی',readMorning:'🌅 صبح کے اذکار پڑھیں',readEvening:'🌇 شام کے اذکار پڑھیں',readNight:'🌙 سونے سے پہلے کی دعائیں',continueReading:'▶ جہاں چھوڑا تھا وہاں سے پڑھیں',grade:'درجہ:',amal:'آج کا عمل:',saveImg:'⬇ تصویر محفوظ کریں',savedImg:'✓ تصویر محفوظ ہو گئی',shareImg:'↗ تصویر شیئر کریں',calendar:'📅 ہجری کیلنڈر',ramadanMode:'🌙 رمضان موڈ',sehri:'سحری (فجر)',iftar:'افطار (مغرب)',hijriOffset:'ہجری تاریخ کی درستگی (دن)',important:'اہم اسلامی تاریخیں',daysLeft:'دن باقی',surahIntro:'سورۃ کا تعارف:',progress:'پڑھنے کی پیش رفت',doneItems:'مکمل دعائیں',navHome:'ہوم',navQuran:'قرآن',navDuas:'دعائیں',navPrayer:'نماز',navMenu:'مینو',names:'🌟 اللہ کے 99 نام',kids:'🧒 بچوں کے لیے',islamkya:'☪️ اسلام کیا ہے',sawal:'❓ روز کے سوال'},
+ en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',saveImg:'⬇ Save Pic',savedImg:'✓ Pic Saved',shareImg:'↗ Share Pic',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
+ ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',saveImg:'⬇ 이미지 저장',savedImg:'✓ 저장됨',shareImg:'↗ 이미지 공유',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
 };
 const L2=()=>LX2[lang];
 const HIJRI_MONTHS={
@@ -827,6 +820,14 @@ async function makeCardImage(id){
     res({file:new File([blob],'Sunnah-With-Zaibi.png',{type:'image/png'}),url:URL.createObjectURL(blob)});
   },'image/png'));
 }
+/* Save Pic button: sirf pic download/save hoti hai, share sheet nahi khulti */
+async function saveImage(id,btn){
+  const it=itemOf(id);if(!it)return;
+  const made=await makeCardImage(id);if(!made)return;
+  downloadFile(made.file);
+  if(btn){const old=btn.textContent;btn.textContent=L2().savedImg;setTimeout(()=>{btn.textContent=old;},2200);}
+}
+/* Share Pic button: pic alag alag platforms par share hoti hai */
 async function shareImage(id){
   const it=itemOf(id);if(!it)return;
   const made=await makeCardImage(id);if(!made)return;
