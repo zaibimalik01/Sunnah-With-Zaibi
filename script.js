@@ -93,11 +93,8 @@ function applyLang(){
   const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>'+esc(ownerName())+'</b>';
   const db=document.getElementById('drawerBy');if(db)db.textContent=esc(t().by)+' '+ownerName();
   const cp=document.getElementById('copyLine');
-  if(cp)cp.innerHTML=lang==='ur'
-    ? '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi۔ تمام حقوق محفوظ ہیں۔<br>محبت کے ساتھ از <b>'+esc(ownerName())+'</b>'
-    : lang==='ko'
-    ? '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi. 모든 권리 보유.<br>❤️ 제작 <b>'+esc(ownerName())+'</b>'
-    : '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi. All rights reserved.<br>Made with ❤️ by <b>'+esc(ownerName())+'</b>';
+  /* Footer lines hamesha English, har language mein (Malik ka hukm, change na karo) */
+  if(cp){cp.setAttribute('dir','ltr');cp.innerHTML='© '+new Date().getFullYear()+' Sunnah With Zaibi. All rights reserved.<br>Made with ❤️ by <b>Malik Zada</b>';}
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();buildBottomNav();refreshView();});
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
