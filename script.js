@@ -89,7 +89,7 @@ function applyLang(){
   const tag=document.getElementById('tagu');if(tag)tag.textContent=t().tag;
   const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>Malik Zada</b>';
 }
-document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();refreshView();});
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();buildBottomNav();refreshView();});
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEY={ur:['urdu_junagarhi','Muhammad Junagarhi, v1.1.3'],en:['english_rwwad','Rowwad Translation Center, v1.0.22'],ko:['korean_rwwad','Rowwad Translation Center, v1.0.11']};
 async function daily(){
@@ -122,22 +122,28 @@ async function daily(){
 }
 function home(){
   current=null;
-  const shown=cat==='all'?keys:keys.filter(k=>CAT[cat].includes(k));
-  main.innerHTML=`<section id="daily" class="daily"></section>
+  const groups = cat==='all' ? GROUPS : GROUPS.filter(g=>g.id===cat);
+  main.innerHTML = aajKaDinHTML() + `
+  <section id="daily" class="daily"></section>
   <section id="reminder"></section>
   <div class="searchbar"><span>🔎</span><input id="searchInput" type="search" placeholder="${L().search}" aria-label="${L().search}"></div>
   <div id="searchResults"></div>
   <div class="sec-head"><h2>${t().folders}</h2><p>${t().hint}</p></div>
-  <div class="cats">${Object.keys(t().cats).map(c=>`<button class="cat ${c===cat?'active':''}" data-c="${c}">${t().cats[c]}</button>`).join('')}</div>
-  <div class="folders">`+shown.map((k,i)=>{const s=DATA[k];return `
-    <button class="folder" data-k="${k}" style="animation-delay:${i*60}ms">
-      <span class="ficon">${s.icon}</span>
-      <b>${esc(fTitle(k))}</b>
-      <small>${s.items.length} ${t().duas}</small>
-      <span class="fdesc">${esc(fDesc(k))}</span>
-    </button>`}).join('')+`</div>`;
+  <div class="cats"><button class="cat ${cat==='all'?'active':''}" data-c="all">${t().cats.all}</button>${GROUPS.map(g=>`<button class="cat ${g.id===cat?'active':''}" data-c="${g.id}">${g.icon} ${g[lang][0]}</button>`).join('')}</div>
+  ` + groups.map(g=>`
+  <section class="group-sec">
+    <div class="group-head"><h3>${g.icon} ${g[lang][0]}</h3><p>${g[lang][1]}</p></div>
+    <div class="folders">${g.folders.filter(k=>DATA[k]).map((k,i)=>{const s=DATA[k];return `
+      <button class="folder" data-k="${k}" style="animation-delay:${i*50}ms">
+        <span class="ficon">${s.icon}</span>
+        <b>${esc(fTitle(k))}</b>
+        <small>${s.items.length} ${t().duas}</small>
+        <span class="fdesc">${esc(fDesc(k))}</span>
+      </button>`}).join('')}</div>
+  </section>`).join('');
   main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>render(f.dataset.k));
   main.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;home();});
+  bindGoButtons(main);
   bindSearch();
   dailyReminder();
   daily();
@@ -145,9 +151,10 @@ function home(){
 }
 function render(k){
   current=k;
+  localStorage.setItem('swz-last-folder',k);
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+s.items.map((it,i)=>cardHTML(k,it,i)).join('');
+  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+(k==='quran'?`<p class="place-note">${L2().tilawatNote}</p>`:'')+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
   document.getElementById('back').onclick=home;
   bindCards(main);
   window.scrollTo({top:0,behavior:'smooth'});
@@ -169,6 +176,7 @@ function refreshView(){
   else if(view==='prayer')prayerView();
   else if(view==='qibla')qiblaView();
   else if(view==='settings')settingsView();
+  else if(view==='calendar')calendarView();
 }
 /* ---- settings: dark mode + font size ---- */
 function applyPrefs(){
@@ -187,10 +195,15 @@ function cardHTML(k,it,i){
     <p class="arabic">${it.full?collapsible(it.full,260,true):collapsible(it.a,260)}</p>
     <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}</b> ${collapsible(locText(id,it),340)}</p>
     <div class="imp" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().fazeelat}</b> ${collapsible(locImp(id,it),240)}</div>
+    ${GRADE[k]?`<p class="grade-line">✔ <b>${L2().grade}</b> ${GRADE[k][lang]}</p>`:''}
+    ${GRADE[k]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}>${collapsible(SHARAH[lang],200)}<br><b>${L2().amal}</b> ${AMAL[i%AMAL.length][lang]}</div>`:''}
+    ${k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[i]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${L2().surahIntro}</b> ${collapsible(SURAH_INTRO[i][lang],260)}</div>`:''}
     <div class="actions">
       <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
       <button class="act listen-btn">🔊 ${L().listen}</button>
       <button class="act share-btn">↗ ${L().share}</button>
+      <button class="act shareimg-btn">${L2().shareImg}</button>
+      ${k==='quran'?`<button class="act tilawat-btn">🎧 ${L2().tilawat}</button>`:''}
     </div>
     <div class="counter">
       <button class="count-btn" data-c="${it.c}">0</button>
@@ -207,11 +220,13 @@ function locImp(id,it){const tr=trOf(id);return lang==='en'?(tr.ie||it.i):lang==
 function bindCards(root){
   root.querySelectorAll('.card').forEach(card=>{
     const btn=card.querySelector('.count-btn'),bar=card.querySelector('.bar i'),target=+btn.dataset.c;let n=0;
-    btn.onclick=()=>{if(n<target){n++;btn.textContent=n;bar.style.width=(n/target*100)+'%';if(navigator.vibrate)navigator.vibrate(15);if(n===target){btn.classList.add('done');btn.textContent='✓';if(navigator.vibrate)navigator.vibrate([60,40,60]);}}};
+    btn.onclick=()=>{if(n<target){n++;btn.textContent=n;bar.style.width=(n/target*100)+'%';if(navigator.vibrate)navigator.vibrate(15);if(n===target){btn.classList.add('done');btn.textContent='✓';if(navigator.vibrate)navigator.vibrate([60,40,60]);try{const d=new Set(JSON.parse(localStorage.getItem('swz-done')||'[]'));d.add(card.dataset.id);localStorage.setItem('swz-done',JSON.stringify([...d]));}catch(e){}const nx=card.nextElementSibling;if(nx&&nx.classList.contains('card'))setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),600);}}};
     card.querySelector('.reset').onclick=()=>{n=0;btn.textContent=0;btn.classList.remove('done');bar.style.width=0};
     const fav=card.querySelector('.fav-btn');
     fav.onclick=()=>{const on=toggleFav(card.dataset.id);fav.textContent=on?'❤️':'🤍';fav.classList.toggle('on',on);if(view==='fav'&&!on)favView();};
     card.querySelector('.share-btn').onclick=()=>shareItem(card.dataset.id);
+    const sib=card.querySelector('.shareimg-btn');if(sib)sib.onclick=()=>shareImage(card.dataset.id);
+    const tb=card.querySelector('.tilawat-btn');if(tb)tb.onclick=()=>playTilawat(+card.dataset.id.split(':')[1],tb);
     const lb=card.querySelector('.listen-btn');
     lb.onclick=()=>speakItem(card.dataset.id,lb);
   });
@@ -481,6 +496,10 @@ function settingsView(){
         <option value="en" ${audioLang==='en'?'selected':''}>English</option>
         <option value="ko" ${audioLang==='ko'?'selected':''}>한국어</option>
       </select></div>
+    <div class="set-row"><span>${L2().hijriOffset}</span>
+      <span><button class="cat" id="hijriMinus">−</button> <b>${+localStorage.getItem('swz-hijri-offset')||0}</b> <button class="cat" id="hijriPlus">+</button></span></div>
+    <div class="set-row"><span>${L2().ramadanMode}</span>
+      <button class="cat ${localStorage.getItem('swz-ramadan')==='1'?'active':''}" id="ramadanToggle">${localStorage.getItem('swz-ramadan')==='1'?'ON':'OFF'}</button></div>
     <p class="place-note">${L().audioNote}</p>
   </div>
   ${placeControlsHTML()}`;
@@ -498,6 +517,12 @@ function settingsView(){
   document.getElementById('methodSelect').onchange=e=>localStorage.setItem('swz-method',e.target.value);
   main.querySelectorAll('[data-asr]').forEach(b=>b.onclick=()=>{localStorage.setItem('swz-asr',b.dataset.asr);settingsView();});
   document.getElementById('audioLangSelect').onchange=e=>localStorage.setItem('swz-audio-lang',e.target.value);
+  const setHijri=v=>{localStorage.setItem('swz-hijri-offset',Math.max(-2,Math.min(2,v)));settingsView();};
+  const hm=document.getElementById('hijriMinus'),hp=document.getElementById('hijriPlus');
+  if(hm)hm.onclick=()=>setHijri((+localStorage.getItem('swz-hijri-offset')||0)-1);
+  if(hp)hp.onclick=()=>setHijri((+localStorage.getItem('swz-hijri-offset')||0)+1);
+  const rt=document.getElementById('ramadanToggle');
+  if(rt)rt.onclick=()=>{localStorage.setItem('swz-ramadan',localStorage.getItem('swz-ramadan')==='1'?'0':'1');settingsView();};
   bindPlaceControls(settingsView);
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -527,27 +552,36 @@ function dailyReminder(){
   document.getElementById('reminderTasbeeh').onclick=tasbeehView;
 }
 /* ---- side menu drawer ---- */
+
 function buildDrawer(){
   const box=document.getElementById('drawerItems');if(!box)return;
-  const items=[
-    ['home',L().menuHome],['quran',L().menuQuran],['hadith',L().menuHadith],
-    ['duas',L().menuDuas],['history',L().menuHistory],['fav',L().menuFav],
-    ['tasbeeh',L().menuTasbeeh],['prayer',L().menuPrayer],['qibla',L().menuQibla],
-    ['settings',L().menuSettings]];
-  box.innerHTML=items.map(([v,label])=>`<button class="drawer-item" data-v="${v}">${label}</button>`).join('');
+  const sec=(title,items)=>`<p class="drawer-sec">${title}</p>`+items.map(([v,ic,label])=>
+    `<button class="drawer-item" data-v="${v}"><span class="dicon">${ic}</span><span>${label}</span><span class="darrow">${lang==='ur'?'‹':'›'}</span></button>`).join('');
+  const T={ur:['روز کا ساتھی','قرآن و حدیث','دعائیں اور سیکھنا','اوزار'],en:['Daily Companion','Quran & Hadith','Duas & Learning','Tools'],ko:['일상의 동반자','꾸란과 하디스','두아와 배움','도구']}[lang];
+  box.innerHTML=
+    sec(T[0],[['home','🏠',L().menuHome.replace(/^🏠 /,'')],['prayer','🕌',L().menuPrayer.replace(/^🕋 /,'')],['qibla','🧭',L().menuQibla.replace(/^🧭 /,'')],['tasbeeh','📿',L().menuTasbeeh.replace(/^📿 /,'')],['calendar','📅',L2().calendar.replace(/^📅 /,'')],['fav','❤️',L().menuFav.replace(/^❤️ /,'')]])+
+    sec(T[1],[['quran','📖',L().menuQuran.replace(/^📖 /,'')],['hadith','📜',L().menuHadith.replace(/^📜 /,'')],['names','🌟',L2().names.replace(/^🌟 /,'')]])+
+    sec(T[2],[['duas','🤲',L().menuDuas.replace(/^🤲 /,'')],['history','🕌',L().menuHistory.replace(/^🕌 /,'')],['kids','🧒',L2().kids.replace(/^🧒 /,'')],['islamkya','☪️',L2().islamkya.replace(/^☪️ /,'')],['sawal','❓',L2().sawal.replace(/^❓ /,'')]])+
+    sec(T[3],[['settings','⚙️',L().menuSettings.replace(/^⚙️ /,'')]])+
+    `<p class="drawer-foot">Sunnah With Zaibi<br><b>Malik Zada</b> · ${hijriText(new Date())}</p>`;
   box.querySelectorAll('.drawer-item').forEach(b=>b.onclick=()=>{
     closeDrawer();
     const v=b.dataset.v;
     if(v==='home'){view='home';cat='all';home();}
     else if(v==='quran'){view='home';render('quran');}
-    else if(v==='hadith'){view='home';cat='books';home();}
-    else if(v==='duas'){view='home';cat='azkaar';home();}
-    else if(v==='history'){view='home';cat='history';home();}
+    else if(v==='hadith'){view='home';cat='booksG';home();}
+    else if(v==='duas'){view='home';cat='mauqa';home();}
+    else if(v==='history'){view='home';cat='historyG';home();}
     else if(v==='fav')favView();
     else if(v==='tasbeeh')tasbeehView();
     else if(v==='prayer')prayerView();
     else if(v==='qibla')qiblaView();
     else if(v==='settings')settingsView();
+    else if(v==='calendar')calendarView();
+    else if(v==='names'){view='home';render('names99');}
+    else if(v==='kids'){view='home';render('kids');}
+    else if(v==='islamkya'){view='home';render('islamkya');}
+    else if(v==='sawal'){view='home';render('sawal');}
   });
 }
 function openDrawer(){
@@ -561,8 +595,231 @@ function closeDrawer(){
 document.getElementById('menuBtn').onclick=openDrawer;
 document.getElementById('drawerClose').onclick=closeDrawer;
 document.getElementById('drawerOverlay').onclick=closeDrawer;
+
+/* ===== 2026-12-25: groups, Aaj ka Din, Hijri, grade, sharah, calendar,
+   Ramadan mode, kids/99Names/IslamKya (extra-data.js), share image,
+   last-read, bottom nav. Malik approved all analysis recommendations.
+   Hijri: islamic-civil calendar so 25 Dec 2026 = 15 Rajab 1448,
+   as Malik confirmed. Offset adjustable in Settings. ===== */
+if(typeof EXTRA_F!=='undefined')Object.assign(F,EXTRA_F);
+const GROUPS=[
+ {id:'roz',icon:'🌅',folders:['subah','sham','namaz','tasbeeh','darood','names99','sawal'],
+  ur:['روز کا ساتھی','صبح شام کے اذکار، نماز، تسبیح اور روزمرہ رہنمائی'],
+  en:['Daily Companion','Morning/evening azkaar, prayer, tasbeeh and daily guidance'],
+  ko:['일상의 동반자','아침·저녁 아즈카르, 예배, 타스비와 일상 안내']},
+ {id:'quranG',icon:'📖',folders:['quran'],
+  ur:['قرآن','فضیلت والی سورتیں مکمل، تلاوت اور تعارف کے ساتھ'],
+  en:['Quran','Complete virtuous surahs with recitation and introductions'],
+  ko:['꾸란','덕목 있는 수라 전문, 낭송과 소개 포함']},
+ {id:'booksG',icon:'📜',folders:['bukhari','muslim','abudawud','tirmizi','nasai','ibnmajah','muwatta','musnadahmad','ibnhibban','mustadrak','mishkat','mishkat2','hisnehaseen','kitabuddua','amalyaum','adhkar'],
+  ur:['حدیث کی کتابیں','مستند دعائیں حوالے اور درجے کے ساتھ'],
+  en:['Hadith Books','Authentic duas with references and grades'],
+  ko:['하디스 책','출처와 등급이 있는 정통 두아']},
+ {id:'mauqa',icon:'🤲',folders:['munajat','rozmarra','hifazat','rizq','ramadan','kids'],
+  ur:['دعائیں موقع کے حساب سے','سفر، کھانا، گھر، بیماری، رزق اور بچوں کے لیے'],
+  en:['Duas by Occasion','Travel, food, home, illness, rizq and for children'],
+  ko:['상황별 두아','여행, 식사, 집, 질병, 생계와 어린이를 위해']},
+ {id:'historyG',icon:'🕌',folders:['seerat','anbiya','ghazwaat','islamic-history','islamkya'],
+  ur:['سیرت اور تاریخ','نبی ﷺ، انبیا، غزوات اور اسلامی تاریخ'],
+  en:['Seerah & History','The Prophet ﷺ, prophets, battles and Islamic history'],
+  ko:['시라와 역사','예언자 ﷺ, 예언자들, 전투와 이슬람 역사']}
+];
+const GRADE={
+ bukhari:{ur:'صحیح — صحیح البخاری',en:'Sahih — Sahih al-Bukhari',ko:'사히 — 사히 알부카리'},
+ muslim:{ur:'صحیح — صحیح مسلم',en:'Sahih — Sahih Muslim',ko:'사히 — 사히 무슬림'},
+ ibnhibban:{ur:'صحیح — صحیح ابن حبان',en:'Sahih — Sahih Ibn Hibban',ko:'사히 — 사히 이븐 힙반'},
+ mustadrak:{ur:'صحیح (حاکم کے نزدیک) — مستدرک الحاکم',en:'Sahih (per al-Hakim) — Mustadrak al-Hakim',ko:'사히 (알하킴 판정) — 무스타드라크'},
+ abudawud:{ur:'منتخب مستند — سنن ابی داؤد، حوالہ فضیلت میں',en:'Selected authentic — Sunan Abi Dawud, reference below',ko:'선별 정통 — 수난 아비 다우드, 출처 아래'},
+ tirmizi:{ur:'منتخب مستند — جامع الترمذی، حوالہ فضیلت میں',en:'Selected authentic — Jami at-Tirmidhi, reference below',ko:'선별 정통 — 자미 앗티르미디, 출처 아래'},
+ nasai:{ur:'منتخب مستند — سنن النسائی، حوالہ فضیلت میں',en:'Selected authentic — Sunan an-Nasai, reference below',ko:'선별 정통 — 수난 안나사이, 출처 아래'},
+ ibnmajah:{ur:'منتخب مستند — سنن ابن ماجہ، حوالہ فضیلت میں',en:'Selected authentic — Sunan Ibn Majah, reference below',ko:'선별 정통 — 수난 이븐 마자, 출처 아래'},
+ muwatta:{ur:'منتخب مستند — موطا امام مالک',en:'Selected authentic — Muwatta Imam Malik',ko:'선별 정통 — 무왓타 이맘 말릭'},
+ musnadahmad:{ur:'منتخب مستند — مسند احمد',en:'Selected authentic — Musnad Ahmad',ko:'선별 정통 — 무스나드 아흐마드'},
+ mishkat:{ur:'منتخب مستند — مشکاۃ المصابیح',en:'Selected authentic — Mishkat al-Masabih',ko:'선별 정통 — 미슈카트 알마사비흐'},
+ mishkat2:{ur:'منتخب مستند — مشکاۃ المصابیح',en:'Selected authentic — Mishkat al-Masabih',ko:'선별 정통 — 미슈카트 알마사비흐'},
+ hisnehaseen:{ur:'منتخب مستند — حصنِ حصین (ابن الجزری)',en:'Selected authentic — Hisn-e-Haseen (Ibn al-Jazari)',ko:'선별 정통 — 히스네 하신'},
+ kitabuddua:{ur:'منتخب مستند — کتاب الدعاء (طبرانی)',en:'Selected authentic — Kitab ad-Dua (Tabarani)',ko:'선별 정통 — 키탑 앗두아'},
+ amalyaum:{ur:'منتخب مستند — عمل الیوم واللیلہ',en:'Selected authentic — Amal al-Yaum wal-Laylah',ko:'선별 정통 — 아말 알야움 왈라일라'},
+ adhkar:{ur:'منتخب مستند — الاذکار (نووی)',en:'Selected authentic — Al-Adhkar (Nawawi)',ko:'선별 정통 — 알아즈카르'}
+};
+const AMAL=[
+ {ur:'آج اس دعا کو سمجھ کر ایک مرتبہ ضرور پڑھیں اور اس پر عمل کی نیت کریں۔',en:'Today read this dua once with understanding and intend to act on it.',ko:'오늘 이 두아를 이해하며 한 번 읽고 실천을 다짐하세요.'},
+ {ur:'آج یہ دعا کسی اپنے کو بھی سکھائیں، سکھانے کا ثواب بھی ملے گا۔',en:'Today teach this dua to someone — you will share in its reward.',ko:'오늘 이 두아를 누군가에게 가르쳐 주세요. 보상도 함께 받습니다.'},
+ {ur:'آج نماز کے بعد یہ دعا خاص طور پر مانگیں۔',en:'Today ask with this dua especially after prayer.',ko:'오늘 예배 후 이 두아로 특별히 기도하세요.'},
+ {ur:'آج اس دعا کے الفاظ یاد کرنے کی کوشش کریں۔',en:'Today try to memorize the words of this dua.',ko:'오늘 이 두아의 문구를 외워 보세요.'}];
+const SHARAH={ur:'شرح: یہ دعا نبی ﷺ کی سکھائی ہوئی ہے، اس کے الفاظ میں اللہ کی بڑائی، اس پر بھروسا اور آخرت کی فکر جمع ہے۔ ترجمہ غور سے پڑھیں تو دل حاضر ہو جاتا ہے۔',
+ en:'Explanation: This dua was taught by the Prophet ﷺ. Its words gather Allah’s greatness, trust in Him and concern for the Hereafter. Reading the translation with attention brings the heart present.',
+ ko:'설명: 이 두아는 예언자 ﷺ께서 가르쳐 주신 것입니다. 그 문구에는 알라의 위대함, 그분에 대한 신뢰, 내세에 대한 염려가 담겨 있습니다.'};
+const LX2={
+ ur:{salaam:'السلام علیکم ورحمۃ اللہ',today:'آج کا دن',next:'اگلی نماز',left:'باقی',readMorning:'🌅 صبح کے اذکار پڑھیں',readEvening:'🌇 شام کے اذکار پڑھیں',readNight:'🌙 سونے سے پہلے کی دعائیں',continueReading:'▶ جہاں چھوڑا تھا وہاں سے پڑھیں',grade:'درجہ:',amal:'آج کا عمل:',shareImg:'🖼 تصویر شیئر',tilawat:'🎧 تلاوت سنیں',tilawatNote:'تلاوت کے لیے پہلی مرتبہ انٹرنیٹ چاہیے، پھر محفوظ ہو جاتی ہے۔',calendar:'📅 ہجری کیلنڈر',ramadanMode:'🌙 رمضان موڈ',sehri:'سحری (فجر)',iftar:'افطار (مغرب)',hijriOffset:'ہجری تاریخ کی درستگی (دن)',important:'اہم اسلامی تاریخیں',daysLeft:'دن باقی',surahIntro:'سورۃ کا تعارف:',progress:'پڑھنے کی پیش رفت',doneItems:'مکمل دعائیں',navHome:'ہوم',navQuran:'قرآن',navDuas:'دعائیں',navPrayer:'نماز',navMenu:'مینو',names:'🌟 اللہ کے 99 نام',kids:'🧒 بچوں کے لیے',islamkya:'☪️ اسلام کیا ہے',sawal:'❓ روز کے سوال'},
+ en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',shareImg:'🖼 Share Image',tilawat:'🎧 Listen to Recitation',tilawatNote:'Recitation needs internet the first time, then it is saved.',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
+ ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',shareImg:'🖼 이미지 공유',tilawat:'🎧 낭송 듣기',tilawatNote:'낭송은 처음에 인터넷이 필요하고 이후 저장됩니다.',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
+};
+const L2=()=>LX2[lang];
+const HIJRI_MONTHS={
+ ur:['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاول','جمادی الثانی','رجب','شعبان','رمضان','شوال','ذوالقعدہ','ذوالحجہ'],
+ en:['Muharram','Safar','Rabi al-Awwal','Rabi ath-Thani','Jumada al-Ula','Jumada ath-Thaniyah','Rajab','Sha‘ban','Ramadan','Shawwal','Dhul-Qa‘dah','Dhul-Hijjah'],
+ ko:['무하람','사파르','라비 알 아왈','라비 앗 사니','주마다 알 울라','주마다 앗 사니야','라잡','샤반','라마단','샤왈','둘까다','둘힛자']};
+function hijriParts(date){
+  const off=+localStorage.getItem('swz-hijri-offset')||0;
+  const d=new Date(date.getTime()+off*864e5);
+  try{
+    const parts=new Intl.DateTimeFormat('en-u-ca-islamic-civil',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
+    const get=t=>+parts.find(p=>p.type===t).value;
+    return {day:get('day'),month:get('month'),year:get('year')};
+  }catch(e){return {day:15,month:7,year:1448};}
+}
+function hijriText(date){
+  const h=hijriParts(date||new Date());
+  return h.day+' '+HIJRI_MONTHS[lang][h.month-1]+' '+h.year+(lang==='ur'?' ہجری':' AH');
+}
+function nextPrayerInfo(){
+  const p=getPlace(),now=new Date();
+  const method=localStorage.getItem('swz-method')||'Karachi';
+  const asr=+localStorage.getItem('swz-asr')||2;
+  const times=SWZ.prayerTimes(now,p.lat,p.lng,tzOffset(p.tz,now),{method,asr});
+  const order=['fajr','dhuhr','asr','maghrib','isha'];
+  const nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  let next=order.find(k=>times[k]>nowH),nextDay=false;
+  if(!next){next='fajr';nextDay=true;}
+  const diffH=(nextDay?times[next]+24:times[next])-nowH;
+  return {next,time:times[next],dh:Math.floor(diffH),dm:Math.floor((diffH%1)*60),times,place:p};
+}
+function isRamadan(){
+  if(localStorage.getItem('swz-ramadan')==='1')return true;
+  return hijriParts(new Date()).month===9;
+}
+function aajKaDinHTML(){
+  const now=new Date(),np=nextPrayerInfo(),h=now.getHours();
+  const azkaar=h<12?['subah',L2().readMorning]:h<19?['sham',L2().readEvening]:['rozmarra',L2().readNight];
+  const last=localStorage.getItem('swz-last-folder');
+  const done=JSON.parse(localStorage.getItem('swz-done')||'[]').length;
+  const greg=now.toLocaleDateString(lang==='ur'?'ur-PK':lang==='ko'?'ko-KR':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let ram='';
+  if(isRamadan()){
+    ram=`<div class="ramadan-banner">🌙 <b>${L2().ramadanMode}</b> · ${L2().sehri}: <b>${SWZ.formatTime(np.times.fajr)}</b> · ${L2().iftar}: <b>${SWZ.formatTime(np.times.maghrib)}</b>
+    <button class="act" data-go="ramadan">${esc(fTitle('ramadan'))}</button></div>`;
+  }
+  return `<section class="aaj-card">
+    <p class="salaam">${L2().salaam}</p>
+    <h2 class="hijri-big">${hijriText(now)}</h2>
+    <p class="greg">${greg} · 📍 ${esc(np.place.name)}</p>
+    <p class="next-line">🕌 ${L2().next}: <b>${L().prayers[np.next]}</b> ${SWZ.formatTime(np.time)} · ${np.dh}h ${np.dm}m ${L2().left}</p>
+    ${ram}
+    <div class="aaj-btns">
+      <button class="aaj-main" data-go="${azkaar[0]}">${azkaar[1]}</button>
+      ${last&&DATA[last]?`<button class="act" data-go="${last}">${L2().continueReading}</button>`:''}
+    </div>
+    ${done?`<p class="progress-line">📈 ${L2().progress}: <b>${done}</b> ${L2().doneItems}</p>`:''}
+  </section>`;
+}
+function bindGoButtons(root){
+  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view='home';render(b.dataset.go);});
+}
+/* ---- Hijri calendar view ---- */
+const IMPORTANT_DATES=[
+ {m:1,d:1,ur:'نیا ہجری سال',en:'Islamic New Year',ko:'이슬람 새해'},
+ {m:1,d:10,ur:'یومِ عاشورہ',en:'Day of Ashura',ko:'아슈라의 날'},
+ {m:3,d:12,ur:'ربیع الاول (سیرت کا مہینہ)',en:'Rabi al-Awwal (Seerah month)',ko:'라비 알 아왈'},
+ {m:7,d:27,ur:'معراج کی رات (مشہور قول)',en:'Night of Mi‘raj (well-known view)',ko:'미라즈의 밤'},
+ {m:9,d:1,ur:'رمضان کا آغاز',en:'Start of Ramadan',ko:'라마단 시작'},
+ {m:9,d:27,ur:'لیلۃ القدر کی تلاش (طاق راتیں)',en:'Laylatul Qadr (odd nights)',ko:'라일라툴 까드르'},
+ {m:10,d:1,ur:'عید الفطر',en:'Eid al-Fitr',ko:'이드 알피트르'},
+ {m:12,d:9,ur:'یومِ عرفہ',en:'Day of Arafah',ko:'아라파의 날'},
+ {m:12,d:10,ur:'عید الاضحیٰ',en:'Eid al-Adha',ko:'이드 알아드하'}];
+function daysUntilHijri(m,d){
+  const today=new Date();today.setHours(12,0,0,0);
+  for(let i=0;i<400;i++){
+    const h=hijriParts(new Date(today.getTime()+i*864e5));
+    if(h.month===m&&h.day===d)return i;
+  }
+  return -1;
+}
+function calendarView(){
+  view='calendar';current=null;
+  const now=new Date(),h=hijriParts(now);
+  const rows=IMPORTANT_DATES.map(ev=>{
+    const left=daysUntilHijri(ev.m,ev.d);
+    const gdate=new Date(now.getTime()+left*864e5);
+    return `<div class="prayer-row"><span>${ev.d} ${HIJRI_MONTHS[lang][ev.m-1]} — ${ev[lang]}</span>
+      <b>${left===0?'🎉':left+' '+L2().daysLeft} · ${gdate.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{day:'numeric',month:'short'})}</b></div>`;
+  }).join('');
+  main.innerHTML=`<button class="back" id="back">${t().back}</button>
+  <div class="sec-head"><h2>${L2().calendar}</h2><p>${hijriText(now)}</p></div>
+  <div class="sec-head"><h2>${L2().important}</h2></div>
+  <div class="prayer-list">${rows}</div>
+  <p class="place-note">${L().offlineNote}</p>`;
+  document.getElementById('back').onclick=()=>{view='home';home();};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- share as image card (canvas, offline) ---- */
+async function shareImage(id){
+  const it=itemOf(id);if(!it)return;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#06231a');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,1008,1278);
+  x.fillStyle='#c9a227';x.textAlign='center';
+  x.font='bold 54px Georgia,serif';x.fillText('☪ SUNNAH WITH ZAIBI',540,140);
+  x.fillStyle='#fdf8ec';x.font='bold 46px Georgia,serif';
+  wrapText(x,locTitle(id,it),540,240,920,58,2);
+  x.font='52px Amiri,serif';x.fillStyle='#f6d365';
+  wrapText(x,(it.a||'').slice(0,220),540,430,900,78,5);
+  x.font='38px Georgia,serif';x.fillStyle='#fdf8ec';
+  wrapText(x,(locText(id,it)||'').slice(0,300),540,880,900,52,5);
+  x.font='34px Georgia,serif';x.fillStyle='#c9a227';
+  x.fillText('zaibimalik01.github.io/Sunnah-With-Zaibi',540,1240);
+  x.font='30px Georgia,serif';x.fillText('by Malik Zada',540,1290);
+  c.toBlob(async blob=>{
+    const file=new File([blob],'Sunnah-With-Zaibi.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'Sunnah With Zaibi'});return;}catch(e){if(e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Sunnah-With-Zaibi.png';a.click();
+  },'image/png');
+}
+function wrapText(x,text,cx,y,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/);let line='',lines=0;
+  for(const w of words){
+    if(x.measureText(line+' '+w).width>maxW&&line){
+      x.fillText(line,cx,y);y+=lh;lines++;line=w;
+      if(lines>=maxLines)return y;
+    }else line=line?line+' '+w:w;
+  }
+  if(line&&lines<maxLines)x.fillText(line,cx,y);
+  return y+lh;
+}
+/* ---- qari recitation for surah folder ---- */
+const SURAH_NUM=[1,2,2,2,3,18,36,55,56,67,93,94,97,99,103,109,112,113,114];
+let tilawatAudio=null;
+function playTilawat(i,btn){
+  const num=SURAH_NUM[i];if(!num)return;
+  if(tilawatAudio&&!tilawatAudio.paused){tilawatAudio.pause();btn.textContent='🎧 '+L2().tilawat;return;}
+  tilawatAudio=new Audio('https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+num+'.mp3');
+  btn.textContent='⏹ '+L().stop;
+  tilawatAudio.onended=()=>btn.textContent='🎧 '+L2().tilawat;
+  tilawatAudio.onerror=()=>{btn.textContent='🔇';setTimeout(()=>btn.textContent='🎧 '+L2().tilawat,1800);};
+  tilawatAudio.play().catch(()=>{btn.textContent='🔇';setTimeout(()=>btn.textContent='🎧 '+L2().tilawat,1800);});
+}
+/* ---- bottom navigation ---- */
+function buildBottomNav(){
+  const nav=document.getElementById('bottomNav');if(!nav)return;
+  const items=[['home','🏠',L2().navHome],['quran','📖',L2().navQuran],['duas','🤲',L2().navDuas],['prayer','🕌',L2().navPrayer],['menu','☰',L2().navMenu]];
+  nav.innerHTML=items.map(([v,ic,label])=>`<button class="bnav-item" data-v="${v}"><span>${ic}</span><small>${label}</small></button>`).join('');
+  nav.querySelectorAll('.bnav-item').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(v==='home'){view='home';cat='all';home();}
+    else if(v==='quran'){view='home';render('quran');}
+    else if(v==='duas'){view='home';cat='mauqa';home();}
+    else if(v==='prayer')prayerView();
+    else if(v==='menu')openDrawer();
+  });
+}
+
 applyPrefs();
 buildDrawer();
+buildBottomNav();
 applyLang();
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});

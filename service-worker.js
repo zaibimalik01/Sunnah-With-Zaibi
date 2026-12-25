@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v24';
-const FILES=['./','./index.html','./style.css','./script.js','./prayer.js','./data.js','./translations.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
+const C='sunnah-with-zaibi-v25';
+const FILES=['./','./index.html','./style.css','./script.js','./prayer.js','./data.js','./translations.js','./extra-data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap'];
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];
@@ -17,6 +17,8 @@ self.addEventListener('activate',e=>{
 });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
+  const isTilawat=e.request.url.includes('cdn.islamic.network');
+  if(isTilawat){e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(cc=>cc.put(e.request,cp)).catch(()=>{});}return r;})));return;}
   const isApi=e.request.url.includes('quranenc.com/api/')||e.request.url.includes('hadeethenc.com/api/');
   if(isApi){
     e.respondWith(caches.match(e.request).then(cached=>{
