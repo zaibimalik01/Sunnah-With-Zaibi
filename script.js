@@ -154,7 +154,7 @@ function render(k){
   localStorage.setItem('swz-last-folder',k);
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+(k==='quran'?`<p class="place-note">${L2().tilawatNote}</p>`:'')+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
+  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
   document.getElementById('back').onclick=home;
   bindCards(main);
   window.scrollTo({top:0,behavior:'smooth'});
@@ -163,9 +163,9 @@ function render(k){
    tasbeeh, prayer times, qibla, dark mode, font size, share, audio.
    All work offline after install; settings in localStorage. ============ */
 const LX={
-ur:{menuHome:'🏠 ہوم',menuQuran:'📖 قرآن',menuHadith:'📜 کتبِ حدیث',menuDuas:'🤲 اذکار و دعائیں',menuHistory:'🕌 تاریخ و سیرت',menuFav:'❤️ پسندیدہ',menuTasbeeh:'📿 تسبیح',menuPrayer:'🕋 نماز کے اوقات',menuQibla:'🧭 قبلہ کی سمت',menuSettings:'⚙️ ترتیبات',search:'دعا یا حدیث تلاش کریں…',noResults:'کوئی نتیجہ نہیں ملا',results:'نتائج',favEmpty:'ابھی کوئی پسندیدہ نہیں۔ کسی دعا پر ❤️ دبائیں، وہ یہاں آ جائے گی۔',share:'شیئر',listen:'سنیں',stop:'روکیں',fav:'پسندیدہ',tasbeehTitle:'📿 تسبیح کاؤنٹر',target:'ہدف',free:'آزاد',total:'کل',prayerTitle:'🕋 نماز کے اوقات',qiblaTitle:'🧭 قبلہ کی سمت',settingsTitle:'⚙️ ترتیبات',detect:'📍 میری جگہ معلوم کریں',chooseCity:'یا شہر چنیں',locating:'جگہ معلوم ہو رہی ہے…',locDenied:'جگہ کی اجازت نہیں ملی — نیچے سے شہر چن لیں۔',yourPlace:'آپ کی جگہ',nextPrayer:'اگلی نماز',inTime:'میں',qiblaFrom:'قبلہ اس سمت میں ہے',degrees:'درجے',fromNorth:'شمال سے',distance:'مکہ مکرمہ سے فاصلہ',km:'کلومیٹر',compassHint:'موبائل گھمائیں، تیر قبلے کی طرف رہے گا۔ اگر کمپاس نہ چلے تو درجے دیکھ کر سمت معلوم کریں۔',enableCompass:'کمپاس چلائیں',darkMode:'🌙 ڈارک موڈ',fontSize:'🔠 حرف کا سائز',language:'🌐 زبان',method:'حساب کا طریقہ',asrMethod:'عصر کا وقت',hanafi:'حنفی',shafi:'شافعی / مالکی / حنبلی',audioLang:'🔊 آواز کی زبان',audioNote:'آواز موبائل کی اپنی آواز سے چلتی ہے، انٹرنیٹ کے بغیر بھی۔ جس زبان کی آواز موبائل میں نہ ہو، وہ نہیں چلے گی۔',offlineNote:'یہ سب انسٹال کے بعد انٹرنیٹ کے بغیر بھی چلتا ہے۔',prayers:{fajr:'فجر',sunrise:'طلوعِ آفتاب',dhuhr:'ظہر',asr:'عصر',maghrib:'مغرب',isha:'عشاء'},dirs:['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'],copied:'کاپی ہو گیا ✓'},
-en:{menuHome:'🏠 Home',menuQuran:'📖 Quran',menuHadith:'📜 Hadith Books',menuDuas:'🤲 Azkaar & Duas',menuHistory:'🕌 History & Seerah',menuFav:'❤️ Favorites',menuTasbeeh:'📿 Tasbeeh',menuPrayer:'🕋 Prayer Times',menuQibla:'🧭 Qibla Direction',menuSettings:'⚙️ Settings',search:'Search a dua or hadith…',noResults:'No results found',results:'results',favEmpty:'No favorites yet. Tap ❤️ on any dua and it will appear here.',share:'Share',listen:'Listen',stop:'Stop',fav:'Favorite',tasbeehTitle:'📿 Tasbeeh Counter',target:'Target',free:'Free',total:'Total',prayerTitle:'🕋 Prayer Times',qiblaTitle:'🧭 Qibla Direction',settingsTitle:'⚙️ Settings',detect:'📍 Detect my location',chooseCity:'or choose a city',locating:'Finding your location…',locDenied:'Location permission denied — choose a city below.',yourPlace:'Your place',nextPrayer:'Next prayer',inTime:'in',qiblaFrom:'The Qibla is in this direction',degrees:'degrees',fromNorth:'from North',distance:'Distance to Makkah',km:'km',compassHint:'Turn your phone; the arrow keeps pointing to the Qibla. If the compass does not move, use the degrees.',enableCompass:'Enable compass',darkMode:'🌙 Dark mode',fontSize:'🔠 Font size',language:'🌐 Language',method:'Calculation method',asrMethod:'Asr time',hanafi:'Hanafi',shafi:'Shafi / Maliki / Hanbali',audioLang:'🔊 Audio language',audioNote:'Audio uses your phone’s own voice, even without internet. A language whose voice is not on the phone will not play.',offlineNote:'All of this works offline after install, without internet.',prayers:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},dirs:['North','North-East','East','South-East','South','South-West','West','North-West'],copied:'Copied ✓'},
-ko:{menuHome:'🏠 홈',menuQuran:'📖 꾸란',menuHadith:'📜 하디스 책',menuDuas:'🤲 아즈카르와 두아',menuHistory:'🕌 역사와 시라',menuFav:'❤️ 즐겨찾기',menuTasbeeh:'📿 타스비',menuPrayer:'🕋 예배 시간',menuQibla:'🧭 키블라 방향',menuSettings:'⚙️ 설정',search:'두아나 하디스 검색…',noResults:'결과가 없습니다',results:'개 결과',favEmpty:'즐겨찾기가 없습니다. 두아의 ❤️를 누르면 여기에 나타납니다.',share:'공유',listen:'듣기',stop:'중지',fav:'즐겨찾기',tasbeehTitle:'📿 타스비 카운터',target:'목표',free:'자유',total:'합계',prayerTitle:'🕋 예배 시간',qiblaTitle:'🧭 키블라 방향',settingsTitle:'⚙️ 설정',detect:'📍 내 위치 찾기',chooseCity:'또는 도시 선택',locating:'위치를 찾는 중…',locDenied:'위치 권한이 없습니다 — 아래에서 도시를 선택하세요.',yourPlace:'내 위치',nextPrayer:'다음 예배',inTime:'후',qiblaFrom:'키블라는 이 방향입니다',degrees:'도',fromNorth:'북쪽 기준',distance:'메카까지 거리',km:'km',compassHint:'휴대폰을 돌리면 화살표가 키블라를 가리킵니다. 나침반이 움직이지 않으면 도수를 보세요.',enableCompass:'나침반 켜기',darkMode:'🌙 다크 모드',fontSize:'🔠 글자 크기',language:'🌐 언어',method:'계산 방법',asrMethod:'아스르 시간',hanafi:'하나피',shafi:'샤피 / 말리키 / 한발리',audioLang:'🔊 음성 언어',audioNote:'음성은 휴대폰 자체 음성으로 재생되며 인터넷이 없어도 됩니다. 휴대폰에 없는 언어 음성은 재생되지 않습니다.',offlineNote:'설치 후 인터넷 없이도 모두 작동합니다.',prayers:{fajr:'파즈르',sunrise:'일출',dhuhr:'주흐르',asr:'아스르',maghrib:'마그립',isha:'이샤'},dirs:['북','북동','동','남동','남','남서','서','북서'],copied:'복사됨 ✓'}
+ur:{menuHome:'🏠 ہوم',menuQuran:'📖 قرآن',menuHadith:'📜 کتبِ حدیث',menuDuas:'🤲 اذکار و دعائیں',menuHistory:'🕌 تاریخ و سیرت',menuFav:'❤️ پسندیدہ',menuTasbeeh:'📿 تسبیح',menuPrayer:'🕋 نماز کے اوقات',menuQibla:'🧭 قبلہ کی سمت',menuSettings:'⚙️ ترتیبات',search:'دعا یا حدیث تلاش کریں…',noResults:'کوئی نتیجہ نہیں ملا',results:'نتائج',favEmpty:'ابھی کوئی پسندیدہ نہیں۔ کسی دعا پر ❤️ دبائیں، وہ یہاں آ جائے گی۔',share:'شیئر',stop:'روکیں',fav:'پسندیدہ',tasbeehTitle:'📿 تسبیح کاؤنٹر',target:'ہدف',free:'آزاد',total:'کل',prayerTitle:'🕋 نماز کے اوقات',qiblaTitle:'🧭 قبلہ کی سمت',settingsTitle:'⚙️ ترتیبات',detect:'📍 میری جگہ معلوم کریں',chooseCity:'یا شہر چنیں',locating:'جگہ معلوم ہو رہی ہے…',locDenied:'جگہ کی اجازت نہیں ملی — نیچے سے شہر چن لیں۔',yourPlace:'آپ کی جگہ',nextPrayer:'اگلی نماز',inTime:'میں',qiblaFrom:'قبلہ اس سمت میں ہے',degrees:'درجے',fromNorth:'شمال سے',distance:'مکہ مکرمہ سے فاصلہ',km:'کلومیٹر',compassHint:'موبائل گھمائیں، تیر قبلے کی طرف رہے گا۔ اگر کمپاس نہ چلے تو درجے دیکھ کر سمت معلوم کریں۔',enableCompass:'کمپاس چلائیں',darkMode:'🌙 ڈارک موڈ',fontSize:'🔠 حرف کا سائز',language:'🌐 زبان',method:'حساب کا طریقہ',asrMethod:'عصر کا وقت',hanafi:'حنفی',shafi:'شافعی / مالکی / حنبلی',offlineNote:'یہ سب انسٹال کے بعد انٹرنیٹ کے بغیر بھی چلتا ہے۔',prayers:{fajr:'فجر',sunrise:'طلوعِ آفتاب',dhuhr:'ظہر',asr:'عصر',maghrib:'مغرب',isha:'عشاء'},dirs:['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'],copied:'کاپی ہو گیا ✓'},
+en:{menuHome:'🏠 Home',menuQuran:'📖 Quran',menuHadith:'📜 Hadith Books',menuDuas:'🤲 Azkaar & Duas',menuHistory:'🕌 History & Seerah',menuFav:'❤️ Favorites',menuTasbeeh:'📿 Tasbeeh',menuPrayer:'🕋 Prayer Times',menuQibla:'🧭 Qibla Direction',menuSettings:'⚙️ Settings',search:'Search a dua or hadith…',noResults:'No results found',results:'results',favEmpty:'No favorites yet. Tap ❤️ on any dua and it will appear here.',share:'Share',stop:'Stop',fav:'Favorite',tasbeehTitle:'📿 Tasbeeh Counter',target:'Target',free:'Free',total:'Total',prayerTitle:'🕋 Prayer Times',qiblaTitle:'🧭 Qibla Direction',settingsTitle:'⚙️ Settings',detect:'📍 Detect my location',chooseCity:'or choose a city',locating:'Finding your location…',locDenied:'Location permission denied — choose a city below.',yourPlace:'Your place',nextPrayer:'Next prayer',inTime:'in',qiblaFrom:'The Qibla is in this direction',degrees:'degrees',fromNorth:'from North',distance:'Distance to Makkah',km:'km',compassHint:'Turn your phone; the arrow keeps pointing to the Qibla. If the compass does not move, use the degrees.',enableCompass:'Enable compass',darkMode:'🌙 Dark mode',fontSize:'🔠 Font size',language:'🌐 Language',method:'Calculation method',asrMethod:'Asr time',hanafi:'Hanafi',shafi:'Shafi / Maliki / Hanbali',offlineNote:'All of this works offline after install, without internet.',prayers:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},dirs:['North','North-East','East','South-East','South','South-West','West','North-West'],copied:'Copied ✓'},
+ko:{menuHome:'🏠 홈',menuQuran:'📖 꾸란',menuHadith:'📜 하디스 책',menuDuas:'🤲 아즈카르와 두아',menuHistory:'🕌 역사와 시라',menuFav:'❤️ 즐겨찾기',menuTasbeeh:'📿 타스비',menuPrayer:'🕋 예배 시간',menuQibla:'🧭 키블라 방향',menuSettings:'⚙️ 설정',search:'두아나 하디스 검색…',noResults:'결과가 없습니다',results:'개 결과',favEmpty:'즐겨찾기가 없습니다. 두아의 ❤️를 누르면 여기에 나타납니다.',share:'공유',stop:'중지',fav:'즐겨찾기',tasbeehTitle:'📿 타스비 카운터',target:'목표',free:'자유',total:'합계',prayerTitle:'🕋 예배 시간',qiblaTitle:'🧭 키블라 방향',settingsTitle:'⚙️ 설정',detect:'📍 내 위치 찾기',chooseCity:'또는 도시 선택',locating:'위치를 찾는 중…',locDenied:'위치 권한이 없습니다 — 아래에서 도시를 선택하세요.',yourPlace:'내 위치',nextPrayer:'다음 예배',inTime:'후',qiblaFrom:'키블라는 이 방향입니다',degrees:'도',fromNorth:'북쪽 기준',distance:'메카까지 거리',km:'km',compassHint:'휴대폰을 돌리면 화살표가 키블라를 가리킵니다. 나침반이 움직이지 않으면 도수를 보세요.',enableCompass:'나침반 켜기',darkMode:'🌙 다크 모드',fontSize:'🔠 글자 크기',language:'🌐 언어',method:'계산 방법',asrMethod:'아스르 시간',hanafi:'하나피',shafi:'샤피 / 말리키 / 한발리',offlineNote:'설치 후 인터넷 없이도 모두 작동합니다.',prayers:{fajr:'파즈르',sunrise:'일출',dhuhr:'주흐르',asr:'아스르',maghrib:'마그립',isha:'이샤'},dirs:['북','북동','동','남동','남','남서','서','북서'],copied:'복사됨 ✓'}
 };
 const L=()=>LX[lang];
 let view='home';
@@ -200,10 +200,8 @@ function cardHTML(k,it,i){
     ${k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[i]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${L2().surahIntro}</b> ${collapsible(SURAH_INTRO[i][lang],260)}</div>`:''}
     <div class="actions">
       <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
-      <button class="act listen-btn">🔊 ${L().listen}</button>
       <button class="act share-btn">↗ ${L().share}</button>
       <button class="act shareimg-btn">${L2().shareImg}</button>
-      ${k==='quran'?`<button class="act tilawat-btn">🎧 ${L2().tilawat}</button>`:''}
     </div>
     <div class="counter">
       <button class="count-btn" data-c="${it.c}">0</button>
@@ -226,9 +224,6 @@ function bindCards(root){
     fav.onclick=()=>{const on=toggleFav(card.dataset.id);fav.textContent=on?'❤️':'🤍';fav.classList.toggle('on',on);if(view==='fav'&&!on)favView();};
     card.querySelector('.share-btn').onclick=()=>shareItem(card.dataset.id);
     const sib=card.querySelector('.shareimg-btn');if(sib)sib.onclick=()=>shareImage(card.dataset.id);
-    const tb=card.querySelector('.tilawat-btn');if(tb)tb.onclick=()=>playTilawat(+card.dataset.id.split(':')[1],tb);
-    const lb=card.querySelector('.listen-btn');
-    lb.onclick=()=>speakItem(card.dataset.id,lb);
   });
 }
 async function shareItem(id){
@@ -237,48 +232,6 @@ async function shareItem(id){
   if(navigator.share){try{await navigator.share({title:locTitle(id,it),text});return;}catch(e){if(e.name==='AbortError')return;}}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
-/* ---- audio (device TTS, offline-capable) ---- */
-let speakingBtn=null,speakQueue=[],resumeTimer=null;
-function stopSpeak(){try{speechSynthesis.cancel();}catch(e){} if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null;} if(speakingBtn)speakingBtn.textContent='🔊 '+L().listen; speakingBtn=null; speakQueue=[];}
-function speakItem(id,btn){
-  const it=itemOf(id);if(!it)return;
-  if(!('speechSynthesis' in window)){btn.textContent='🔇';setTimeout(()=>btn.textContent='🔊 '+L().listen,1500);return;}
-  if(speakingBtn){const was=speakingBtn;stopSpeak();if(was===btn)return;}
-  const audioLang=localStorage.getItem('swz-audio-lang')||lang;
-  const tr=trOf(id);
-  const transText=audioLang==='en'?(tr.ue||it.u):audioLang==='ko'?(tr.uk||it.u):it.u;
-  const chunks=[];
-  const split=(txt,code)=>{
-    const clean=String(txt||'').replace(/[﴿﴾۝۞]/g,' ').replace(/\s+/g,' ').trim();
-    if(!clean)return;
-    const sentences=clean.split(/(?<=[.!?؟۔])\s+/);
-    sentences.forEach(sent=>{
-      let rest=sent.trim();
-      while(rest.length>150){let cut=rest.lastIndexOf(' ',150);if(cut<60)cut=150;chunks.push([rest.slice(0,cut).trim(),code]);rest=rest.slice(cut).trim();}
-      if(rest)chunks.push([rest,code]);
-    });
-  };
-  split(it.a,'ar');
-  split(transText,audioLang);
-  if(!chunks.length)return;
-  speakingBtn=btn;btn.textContent='⏹ '+L().stop;
-  try{speechSynthesis.cancel();}catch(e){}
-  const voices=speechSynthesis.getVoices()||[];
-  const pick=code=>voices.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(code));
-  speakQueue=chunks.map(([txt,code],idx)=>{
-    const u=new SpeechSynthesisUtterance(txt);
-    u.lang=code==='ar'?'ar-SA':code==='ur'?'ur-PK':code==='ko'?'ko-KR':'en-US';
-    const v=pick(code);if(v)u.voice=v;
-    u.rate=code==='ar'?0.85:0.95;u.pitch=1;u.volume=1;
-    if(idx===chunks.length-1){u.onend=()=>stopSpeak();u.onerror=()=>stopSpeak();}
-    return u;
-  });
-  // Chrome Android bug: long speech pauses; resume periodically.
-  resumeTimer=setInterval(()=>{try{if(speechSynthesis.speaking&&speechSynthesis.paused)speechSynthesis.resume();}catch(e){}},4000);
-  speakQueue.forEach(u=>speechSynthesis.speak(u));
-  try{speechSynthesis.resume();}catch(e){}
-}
-if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
 /* ---- search ---- */
 function bindSearch(){
   const inp=document.getElementById('searchInput'),box=document.getElementById('searchResults');
@@ -475,7 +428,6 @@ function settingsView(){
   const fs=parseFloat(localStorage.getItem('swz-font')||'1');
   const method=localStorage.getItem('swz-method')||'Karachi';
   const asr=+localStorage.getItem('swz-asr')||2;
-  const audioLang=localStorage.getItem('swz-audio-lang')||lang;
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>${L().settingsTitle}</h2><p>${L().offlineNote}</p></div>
   <div class="settings-box">
@@ -490,17 +442,10 @@ function settingsView(){
     <div class="set-row"><span>${L().asrMethod}</span>
       <span><button class="cat ${asr===2?'active':''}" data-asr="2">${L().hanafi}</button>
       <button class="cat ${asr===1?'active':''}" data-asr="1">${L().shafi}</button></span></div>
-    <div class="set-row"><span>${L().audioLang}</span>
-      <select id="audioLangSelect">
-        <option value="ur" ${audioLang==='ur'?'selected':''}>اردو</option>
-        <option value="en" ${audioLang==='en'?'selected':''}>English</option>
-        <option value="ko" ${audioLang==='ko'?'selected':''}>한국어</option>
-      </select></div>
     <div class="set-row"><span>${L2().hijriOffset}</span>
       <span><button class="cat" id="hijriMinus">−</button> <b>${+localStorage.getItem('swz-hijri-offset')||0}</b> <button class="cat" id="hijriPlus">+</button></span></div>
     <div class="set-row"><span>${L2().ramadanMode}</span>
       <button class="cat ${localStorage.getItem('swz-ramadan')==='1'?'active':''}" id="ramadanToggle">${localStorage.getItem('swz-ramadan')==='1'?'ON':'OFF'}</button></div>
-    <p class="place-note">${L().audioNote}</p>
   </div>
   ${placeControlsHTML()}`;
   document.getElementById('back').onclick=()=>{view='home';home();};
@@ -516,7 +461,6 @@ function settingsView(){
   document.getElementById('fontPlus').onclick=()=>setFont(fs+0.1);
   document.getElementById('methodSelect').onchange=e=>localStorage.setItem('swz-method',e.target.value);
   main.querySelectorAll('[data-asr]').forEach(b=>b.onclick=()=>{localStorage.setItem('swz-asr',b.dataset.asr);settingsView();});
-  document.getElementById('audioLangSelect').onchange=e=>localStorage.setItem('swz-audio-lang',e.target.value);
   const setHijri=v=>{localStorage.setItem('swz-hijri-offset',Math.max(-2,Math.min(2,v)));settingsView();};
   const hm=document.getElementById('hijriMinus'),hp=document.getElementById('hijriPlus');
   if(hm)hm.onclick=()=>setHijri((+localStorage.getItem('swz-hijri-offset')||0)-1);
@@ -651,9 +595,9 @@ const SHARAH={ur:'شرح: یہ دعا نبی ﷺ کی سکھائی ہوئی ہے
  en:'Explanation: This dua was taught by the Prophet ﷺ. Its words gather Allah’s greatness, trust in Him and concern for the Hereafter. Reading the translation with attention brings the heart present.',
  ko:'설명: 이 두아는 예언자 ﷺ께서 가르쳐 주신 것입니다. 그 문구에는 알라의 위대함, 그분에 대한 신뢰, 내세에 대한 염려가 담겨 있습니다.'};
 const LX2={
- ur:{salaam:'السلام علیکم ورحمۃ اللہ',today:'آج کا دن',next:'اگلی نماز',left:'باقی',readMorning:'🌅 صبح کے اذکار پڑھیں',readEvening:'🌇 شام کے اذکار پڑھیں',readNight:'🌙 سونے سے پہلے کی دعائیں',continueReading:'▶ جہاں چھوڑا تھا وہاں سے پڑھیں',grade:'درجہ:',amal:'آج کا عمل:',shareImg:'🖼 تصویر شیئر',tilawat:'🎧 تلاوت سنیں',tilawatNote:'تلاوت کے لیے پہلی مرتبہ انٹرنیٹ چاہیے، پھر محفوظ ہو جاتی ہے۔',calendar:'📅 ہجری کیلنڈر',ramadanMode:'🌙 رمضان موڈ',sehri:'سحری (فجر)',iftar:'افطار (مغرب)',hijriOffset:'ہجری تاریخ کی درستگی (دن)',important:'اہم اسلامی تاریخیں',daysLeft:'دن باقی',surahIntro:'سورۃ کا تعارف:',progress:'پڑھنے کی پیش رفت',doneItems:'مکمل دعائیں',navHome:'ہوم',navQuran:'قرآن',navDuas:'دعائیں',navPrayer:'نماز',navMenu:'مینو',names:'🌟 اللہ کے 99 نام',kids:'🧒 بچوں کے لیے',islamkya:'☪️ اسلام کیا ہے',sawal:'❓ روز کے سوال'},
- en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',shareImg:'🖼 Share Image',tilawat:'🎧 Listen to Recitation',tilawatNote:'Recitation needs internet the first time, then it is saved.',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
- ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',shareImg:'🖼 이미지 공유',tilawat:'🎧 낭송 듣기',tilawatNote:'낭송은 처음에 인터넷이 필요하고 이후 저장됩니다.',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
+ ur:{salaam:'السلام علیکم ورحمۃ اللہ',today:'آج کا دن',next:'اگلی نماز',left:'باقی',readMorning:'🌅 صبح کے اذکار پڑھیں',readEvening:'🌇 شام کے اذکار پڑھیں',readNight:'🌙 سونے سے پہلے کی دعائیں',continueReading:'▶ جہاں چھوڑا تھا وہاں سے پڑھیں',grade:'درجہ:',amal:'آج کا عمل:',shareImg:'🖼 تصویر شیئر',calendar:'📅 ہجری کیلنڈر',ramadanMode:'🌙 رمضان موڈ',sehri:'سحری (فجر)',iftar:'افطار (مغرب)',hijriOffset:'ہجری تاریخ کی درستگی (دن)',important:'اہم اسلامی تاریخیں',daysLeft:'دن باقی',surahIntro:'سورۃ کا تعارف:',progress:'پڑھنے کی پیش رفت',doneItems:'مکمل دعائیں',navHome:'ہوم',navQuran:'قرآن',navDuas:'دعائیں',navPrayer:'نماز',navMenu:'مینو',names:'🌟 اللہ کے 99 نام',kids:'🧒 بچوں کے لیے',islamkya:'☪️ اسلام کیا ہے',sawal:'❓ روز کے سوال'},
+ en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',shareImg:'🖼 Share Image',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
+ ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',shareImg:'🖼 이미지 공유',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
 };
 const L2=()=>LX2[lang];
 const HIJRI_MONTHS={
@@ -792,16 +736,6 @@ function wrapText(x,text,cx,y,maxW,lh,maxLines){
 }
 /* ---- qari recitation for surah folder ---- */
 const SURAH_NUM=[1,2,2,2,3,18,36,55,56,67,93,94,97,99,103,109,112,113,114];
-let tilawatAudio=null;
-function playTilawat(i,btn){
-  const num=SURAH_NUM[i];if(!num)return;
-  if(tilawatAudio&&!tilawatAudio.paused){tilawatAudio.pause();btn.textContent='🎧 '+L2().tilawat;return;}
-  tilawatAudio=new Audio('https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+num+'.mp3');
-  btn.textContent='⏹ '+L().stop;
-  tilawatAudio.onended=()=>btn.textContent='🎧 '+L2().tilawat;
-  tilawatAudio.onerror=()=>{btn.textContent='🔇';setTimeout(()=>btn.textContent='🎧 '+L2().tilawat,1800);};
-  tilawatAudio.play().catch(()=>{btn.textContent='🔇';setTimeout(()=>btn.textContent='🎧 '+L2().tilawat,1800);});
-}
 /* ---- bottom navigation ---- */
 function buildBottomNav(){
   const nav=document.getElementById('bottomNav');if(!nav)return;
