@@ -4,6 +4,9 @@ const keys=Object.keys(DATA);
 let lang=localStorage.getItem('swz-lang')||'ur';
 if(!['ur','en','ko'].includes(lang))lang='ur';
 let current=null,cat='all',returnFolder=null,returnScrollY=null;
+/* Malik ka naam har language mein: Urdu ملک زادہ, English Malik Zada, Korean 말릭 자다 */
+const OWNER_NAME={ur:'ملک زادہ',en:'Malik Zada',ko:'말릭 자다'};
+const ownerName=()=>OWNER_NAME[lang]||OWNER_NAME.en;
 const UI={
 ur:{dir:'rtl',folders:'📁 اذکار کے فولڈر',hint:'کسی فولڈر پر کلک کریں، اس کی دعائیں کھل جائیں گی',duas:'دعائیں',back:'← واپس فولڈر',times:'مرتبہ',tarjuma:'ترجمہ:',fazeelat:'فضیلت / اہمیت:',reset:'دوبارہ',readMore:'مزید پڑھیں ▼',readLess:'کم دکھائیں ▲',tag:'“خبردار! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔” (الرعد: 28)',by:'از',dailyAyah:'📖 آج کی آیت',dailyHadith:'📜 آج کی حدیث',loading:'لوڈ ہو رہا ہے…',offline:'انٹرنیٹ نہیں ہے — آف لائن دعائیں نیچے موجود ہیں۔',fallback:'نوٹ: اس دعا کا ترجمہ فی الحال اردو میں ہے۔',cats:{all:'سب',azkaar:'اذکار و دعائیں',books:'کتبِ حدیث',history:'تاریخ و سیرت'}},
 en:{dir:'ltr',folders:'📁 Dua Folders',hint:'Tap a folder to open its duas',duas:'duas',back:'← Back to Folders',times:'times',tarjuma:'Translation:',fazeelat:'Virtue / Importance:',reset:'Reset',readMore:'Read More ▼',readLess:'Show Less ▲',tag:'“Verily, in the remembrance of Allah do hearts find rest.” (Ar-Ra‘d: 28)',by:'by',dailyAyah:'📖 Ayah of the Day',dailyHadith:'📜 Hadith of the Day',loading:'Loading…',offline:'No internet — the offline duas below still work.',fallback:'Note: this dua’s translation is currently in Urdu.',cats:{all:'All',azkaar:'Azkaar & Duas',books:'Hadith Books',history:'History & Seerah'}},
@@ -87,7 +90,14 @@ function applyLang(){
   document.body.classList.toggle('ltr',lang!=='ur');
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   const tag=document.getElementById('tagu');if(tag)tag.textContent=t().tag;
-  const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>Malik Zada</b>';
+  const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>'+esc(ownerName())+'</b>';
+  const db=document.getElementById('drawerBy');if(db)db.textContent=esc(t().by)+' '+ownerName();
+  const cp=document.getElementById('copyLine');
+  if(cp)cp.innerHTML=lang==='ur'
+    ? '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi۔ تمام حقوق محفوظ ہیں۔<br>محبت کے ساتھ از <b>'+esc(ownerName())+'</b>'
+    : lang==='ko'
+    ? '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi. 모든 권리 보유.<br>❤️ 제작 <b>'+esc(ownerName())+'</b>'
+    : '© <bdi dir="ltr">'+new Date().getFullYear()+'</bdi> Sunnah With Zaibi. All rights reserved.<br>Made with ❤️ by <b>'+esc(ownerName())+'</b>';
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();buildBottomNav();refreshView();});
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
@@ -622,7 +632,7 @@ function buildDrawer(){
     sec(T[1],[['quran','📖',L().menuQuran.replace(/^📖 /,'')],['hadith','📜',L().menuHadith.replace(/^📜 /,'')],['names','🌟',L2().names.replace(/^🌟 /,'')]])+
     sec(T[2],[['duas','🤲',L().menuDuas.replace(/^🤲 /,'')],['history','🕌',L().menuHistory.replace(/^🕌 /,'')],['kids','🧒',L2().kids.replace(/^🧒 /,'')],['islamkya','☪️',L2().islamkya.replace(/^☪️ /,'')],['sawal','❓',L2().sawal.replace(/^❓ /,'')]])+
     sec(T[3],[['settings','⚙️',L().menuSettings.replace(/^⚙️ /,'')]])+
-    `<p class="drawer-foot">Sunnah With Zaibi<br><b>Malik Zada</b> · ${hijriText(new Date())}</p>`;
+    `<p class="drawer-foot">Sunnah With Zaibi<br><b>${esc(ownerName())}</b> · ${hijriHTML(new Date())}</p>`;
   box.querySelectorAll('.drawer-item').forEach(b=>b.onclick=()=>{
     closeDrawer();
     const v=b.dataset.v;
@@ -730,7 +740,26 @@ function hijriParts(date){
 }
 function hijriText(date){
   const h=hijriParts(date||new Date());
-  return h.day+' '+HIJRI_MONTHS[lang][h.month-1]+' '+h.year+(lang==='ur'?' ہجری':' AH');
+  if(lang==='ur')return h.day+' '+HIJRI_MONTHS.ur[h.month-1]+' '+h.year+' ہجری';
+  if(lang==='ko')return '히즈라 '+h.year+'년 '+HIJRI_MONTHS.ko[h.month-1]+'월 '+h.day+'일';
+  return h.day+' '+HIJRI_MONTHS.en[h.month-1]+' '+h.year+' AH';
+}
+/* Bidi-safe Hijri: har number <bdi> mein band, taake RTL mein 15 right side
+   par saaf pehle aaye aur pura "15 رجب 1448 ہجری" seedha parha jaye, ulta nahi. */
+function hijriHTML(date){
+  const h=hijriParts(date||new Date());
+  if(lang==='ur')return '<span dir="rtl"><bdi dir="ltr">'+h.day+'</bdi> '+HIJRI_MONTHS.ur[h.month-1]+' <bdi dir="ltr">'+h.year+'</bdi> ہجری</span>';
+  if(lang==='ko')return '<span dir="ltr">히즈라 <bdi dir="ltr">'+h.year+'</bdi>년 '+HIJRI_MONTHS.ko[h.month-1]+'월 <bdi dir="ltr">'+h.day+'</bdi>일</span>';
+  return '<span dir="ltr"><bdi dir="ltr">'+h.day+'</bdi> '+HIJRI_MONTHS.en[h.month-1]+' <bdi dir="ltr">'+h.year+'</bdi> AH</span>';
+}
+/* Gregorian line bhi bidi-safe: Urdu mein جمعہ، 25 دسمبر 2026 right se seedha */
+function gregHTML(now){
+  const loc=lang==='ur'?'ur-PK':lang==='ko'?'ko-KR':'en-GB';
+  const parts=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(now);
+  const get=t=>{const x=parts.find(p=>p.type===t);return x?x.value:'';};
+  if(lang==='ur')return '<span dir="rtl">'+esc(get('weekday'))+'، <bdi dir="ltr">'+esc(get('day'))+'</bdi> '+esc(get('month'))+' <bdi dir="ltr">'+esc(get('year'))+'</bdi></span>';
+  if(lang==='ko')return '<span dir="ltr"><bdi dir="ltr">'+esc(get('year'))+'</bdi>년 '+esc(get('month'))+' <bdi dir="ltr">'+esc(get('day'))+'</bdi>일 '+esc(get('weekday'))+'</span>';
+  return '<span dir="ltr">'+esc(get('weekday'))+', <bdi dir="ltr">'+esc(get('day'))+'</bdi> '+esc(get('month'))+' <bdi dir="ltr">'+esc(get('year'))+'</bdi></span>';
 }
 function nextPrayerInfo(){
   const p=getPlace(),now=new Date();
@@ -753,23 +782,23 @@ function aajKaDinHTML(){
   const azkaar=h<12?['subah',L2().readMorning]:h<19?['sham',L2().readEvening]:['rozmarra',L2().readNight];
   const last=localStorage.getItem('swz-last-folder');
   const done=JSON.parse(localStorage.getItem('swz-done')||'[]').length;
-  const greg=now.toLocaleDateString(lang==='ur'?'ur-PK':lang==='ko'?'ko-KR':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const greg=gregHTML(now);
   let ram='';
   if(isRamadan()){
-    ram=`<div class="ramadan-banner">🌙 <b>${L2().ramadanMode}</b> · ${L2().sehri}: <b>${SWZ.formatTime(np.times.fajr)}</b> · ${L2().iftar}: <b>${SWZ.formatTime(np.times.maghrib)}</b>
+    ram=`<div class="ramadan-banner">🌙 <b>${L2().ramadanMode}</b> · ${L2().sehri}: <b><bdi dir="ltr">${SWZ.formatTime(np.times.fajr)}</bdi></b> · ${L2().iftar}: <b><bdi dir="ltr">${SWZ.formatTime(np.times.maghrib)}</bdi></b>
     <button class="act" data-go="ramadan">${esc(fTitle('ramadan'))}</button></div>`;
   }
   return `<section class="aaj-card">
     <p class="salaam">${L2().salaam}</p>
-    <h2 class="hijri-big">${hijriText(now)}</h2>
-    <p class="greg">${greg} · 📍 ${esc(np.place.name)}</p>
-    <p class="next-line">🕌 ${L2().next}: <b>${L().prayers[np.next]}</b> ${SWZ.formatTime(np.time)} · ${np.dh}h ${np.dm}m ${L2().left}</p>
+    <h2 class="hijri-big">${hijriHTML(now)}</h2>
+    <p class="greg">${greg} · 📍 <bdi dir="ltr">${esc(np.place.name)}</bdi></p>
+    <p class="next-line">🕌 ${L2().next}: <b>${L().prayers[np.next]}</b> <bdi dir="ltr">${SWZ.formatTime(np.time)}</bdi> · ${lang==='ur'?L2().left+' ':''}<bdi dir="ltr">${np.dh}h ${np.dm}m</bdi>${lang==='ur'?'':' '+L2().left}</p>
     ${ram}
     <div class="aaj-btns">
       <button class="aaj-main" data-go="${azkaar[0]}">${azkaar[1]}</button>
       ${last&&DATA[last]?`<button class="act" data-go="${last}">${L2().continueReading}</button>`:''}
     </div>
-    ${done?`<p class="progress-line">📈 ${L2().progress}: <b>${done}</b> ${L2().doneItems}</p>`:''}
+    ${done?`<p class="progress-line">📈 ${L2().progress}: <b><bdi dir="ltr">${done}</bdi></b> ${L2().doneItems}</p>`:''}
   </section>`;
 }
 function bindGoButtons(root){
@@ -800,11 +829,14 @@ function calendarView(){
   const rows=IMPORTANT_DATES.map(ev=>{
     const left=daysUntilHijri(ev.m,ev.d);
     const gdate=new Date(now.getTime()+left*864e5);
-    return `<div class="prayer-row"><span>${ev.d} ${HIJRI_MONTHS[lang][ev.m-1]} — ${ev[lang]}</span>
-      <b>${left===0?'🎉':left+' '+L2().daysLeft} · ${gdate.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{day:'numeric',month:'short'})}</b></div>`;
+    const evDate=lang==='ur'
+      ? '<span dir="rtl"><bdi dir="ltr">'+ev.d+'</bdi> '+HIJRI_MONTHS.ur[ev.m-1]+' — '+ev.ur+'</span>'
+      : '<span dir="ltr"><bdi dir="ltr">'+ev.d+'</bdi> '+HIJRI_MONTHS[lang][ev.m-1]+' — '+ev[lang]+'</span>';
+    return `<div class="prayer-row"><span>${evDate}</span>
+      <b>${left===0?'🎉':'<bdi dir="ltr">'+left+'</bdi> '+L2().daysLeft} · <bdi dir="ltr">${gdate.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{day:'numeric',month:'short'})}</bdi></b></div>`;
   }).join('');
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${L2().calendar}</h2><p>${hijriText(now)}</p></div>
+  <div class="sec-head"><h2>${L2().calendar}</h2><p>${hijriHTML(now)}</p></div>
   <div class="sec-head"><h2>${L2().important}</h2></div>
   <div class="prayer-list">${rows}</div>
   <p class="place-note">${L().offlineNote}</p>`;

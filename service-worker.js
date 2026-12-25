@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v31';
-const FILES=['./','./index.html','./fonts.css?v=31','./style.css?v=31','./script.js?v=31','./prayer.js?v=31','./data.js?v=31','./translations.js?v=31','./extra-data.js?v=31','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
+const C='sunnah-with-zaibi-v32';
+const FILES=['./','./index.html','./fonts.css?v=32','./style.css?v=32','./script.js?v=32','./prayer.js?v=32','./data.js?v=32','./translations.js?v=32','./extra-data.js?v=32','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap','https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2'];
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];

@@ -251,3 +251,10 @@ html{scroll-behavior:auto}
 /* Card buttons saaf: Tasweer Mehfooz + Tasweer Share, barabar bare (2026-12-25) */
 .actions .saveimg-btn,.actions .shareimg-btn{flex:1 1 150px;padding:12px 10px;font-size:1rem;text-align:center}
 .actions .fav-btn{flex:0 0 auto}
+
+/* Bidi fix 2026-12-25: numbers/time/place isolated, Hijri seedha parha jaye */
+bdi{unicode-bidi:isolate}
+.hijri-big{direction:rtl;text-align:center}
+body.ltr .hijri-big{direction:ltr}
+.aaj-card .greg,.next-line,.drawer-foot,.by,.copy{text-align:center}
+body:not(.ltr) .by,body:not(.ltr) .copy,body:not(.ltr) .drawer-foot{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',system-ui,sans-serif;line-height:2}
