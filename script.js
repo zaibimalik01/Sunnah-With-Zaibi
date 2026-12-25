@@ -1,8 +1,11 @@
 const main=document.getElementById('main');
 document.getElementById('yr').textContent=new Date().getFullYear();
 const keys=Object.keys(DATA);
-let lang=localStorage.getItem('swz-lang')||'ur';
-if(!['ur','en','ko'].includes(lang))lang='ur';
+let selLang=localStorage.getItem('swz-sel-lang')||localStorage.getItem('swz-lang')||'ur';
+let lang=['ur','en','ko'].includes(selLang)?selLang:'en';
+const langInfo=()=>((window.SWZ_LANGS||[]).find(x=>x[0]===selLang)||['en','English','English','ltr',null]);
+const uiPack=()=>((window.SWZ_UI||{})[selLang]||{});
+const isBaseLang=()=>['ur','en','ko'].includes(selLang);
 let current=null,cat='all',returnFolder=null,returnScrollY=null;
 /* Malik ka naam har language mein: Urdu ملک زادہ, English Malik Zada, Korean 말릭 자다 */
 const OWNER_NAME={ur:'ملک زادہ',en:'Malik Zada',ko:'말릭 자다'};
@@ -47,7 +50,8 @@ seerat:{en:['Seerah of the Prophet ﷺ','From his blessed birth to his passing']
 };
 const CAT={azkaar:['subah','sham','munajat','rozmarra','darood','tasbeeh','namaz','quran','hifazat','rizq','ramadan'],books:['mishkat','bukhari','muslim','abudawud','tirmizi','nasai','ibnmajah','muwatta','musnadahmad','ibnhibban','mustadrak','mishkat2','hisnehaseen','kitabuddua','amalyaum','adhkar'],history:['anbiya','ghazwaat','islamic-history','seerat']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const t=()=>UI[lang];
+let _tCache=null,_tKey='';
+const t=()=>{if(isBaseLang())return UI[lang];if(_tKey===selLang&&_tCache)return _tCache;const u=uiPack();_tCache=Object.assign({},UI.en,{dir:langInfo()[3],folders:'📁 '+(u.folders||'Dua Folders'),hint:u.hint||UI.en.hint,duas:u.duas||'duas',back:'← '+(u.back||'Back'),times:u.times||'times',tarjuma:(u.translation||'Translation')+':',fazeelat:(u.virtue||'Virtue')+':',reset:u.reset||'Reset',readMore:(u.readMore||'Read More')+' ▼',readLess:(u.readLess||'Show Less')+' ▲',dailyAyah:'📖 '+(u.dailyAyah||'Ayah of the Day'),dailyHadith:'📜 '+(u.dailyHadith||'Hadith of the Day'),loading:(u.loading||'Loading')+'…',cats:{all:u.all||'All',azkaar:u.azkaarDuas||'Azkaar & Duas',books:u.hadithBooks||'Hadith Books',history:u.historySeerah||'History & Seerah'}});_tKey=selLang;return _tCache;};
 
 // Inline Read More (Facebook/WhatsApp style): preview stays, the rest
 // continues right after it in the same paragraph. Short text gets no button.
@@ -83,11 +87,13 @@ document.addEventListener('click',e=>{
   btn.setAttribute('aria-expanded',open);
   btn.classList.toggle('open',open);
 });
-function fTitle(k){return lang==='ur'||!F[k]?DATA[k].title:F[k][lang][0]}
-function fDesc(k){return lang==='ur'||!F[k]?DATA[k].desc:F[k][lang][1]}
+function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];return lang==='ur'||!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0]}
+function fDesc(k){return lang==='ur'||!F[k]?DATA[k].desc:(F[k][lang]||F[k].en)[1]}
 function applyLang(){
-  document.documentElement.lang=lang==='ur'?'ur':lang;
-  document.body.classList.toggle('ltr',lang!=='ur');
+  document.documentElement.lang=selLang;
+  document.documentElement.dir=langInfo()[3];
+  document.body.classList.toggle('ltr',langInfo()[3]!=='rtl');
+  document.querySelectorAll('.lang-select-label').forEach(el=>el.textContent=(uiPack().selectLanguage||'Select Language')+': '+langInfo()[1]);
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   const tag=document.getElementById('tagu');if(tag)tag.textContent=t().tag;
   const by=document.getElementById('byline');if(by)by.innerHTML=esc(t().by)+' <b>'+esc(ownerName())+'</b>';
@@ -96,19 +102,69 @@ function applyLang(){
   /* Footer lines hamesha English, har language mein (Malik ka hukm, change na karo) */
   if(cp){cp.setAttribute('dir','ltr');cp.innerHTML='© '+new Date().getFullYear()+' Sunnah With Zaibi. All rights reserved.<br>Made with ❤️ by <b>Malik Zada</b>';}
 }
-document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('swz-lang',lang);applyLang();buildDrawer();buildBottomNav();refreshView();});
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEY={ur:['urdu_junagarhi','Muhammad Junagarhi, v1.1.3'],en:['english_rwwad','Rowwad Translation Center, v1.0.22'],ko:['korean_rwwad','Rowwad Translation Center, v1.0.11']};
+const qkey=()=>{const q=langInfo()[4];return q?[q[0],q[2]+', v'+q[1]]:QKEY[lang];};
+const QPACK={};
+async function loadQuranSura(s){
+  const q=langInfo()[4];if(!q||isBaseLang())return null;
+  if(QPACK[selLang+':'+s])return QPACK[selLang+':'+s];
+  const url=`https://quranenc.com/api/v1/translation/sura/${q[0]}/${s+1}`;
+  try{
+    let res=null;
+    if(window.caches){const c=await caches.open('swz-langpack-'+selLang);res=await c.match(url);
+      if(!res){const r=await fetch(url);if(r.ok){await c.put(url,r.clone());res=r;}}}
+    else res=await fetch(url);
+    if(!res||!res.ok)return null;
+    const j=await res.json();const arr=(j.result||[]).map(x=>x.translation+(x.footnotes?'\n'+x.footnotes:''));
+    QPACK[selLang+':'+s]=arr;return arr;
+  }catch(e){return null;}
+}
+async function downloadQuranPack(){
+  const q=langInfo()[4];if(!q||isBaseLang()||!window.caches)return;
+  if(localStorage.getItem('swz-pack-'+selLang)==='1')return;
+  showLangToast((uiPack().packDownloading||'Downloading language pack for offline use')+'…');
+  let ok=0;
+  for(let s=0;s<114;s+=6){
+    await Promise.all([0,1,2,3,4,5].map(async o=>{const n=s+o;if(n<114&&await loadQuranSura(n))ok++;}));
+  }
+  if(ok>=100){localStorage.setItem('swz-pack-'+selLang,'1');showLangToast('✓ '+(uiPack().packReady||'Language pack ready offline'));}
+}
+function showLangToast(msg){let el=document.getElementById('langToast');if(!el){el=document.createElement('div');el.id='langToast';el.className='lang-toast';document.body.appendChild(el);}el.textContent=msg;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,5000);}
+function setLanguage(code){
+  selLang=code;lang=['ur','en','ko'].includes(code)?code:'en';_tCache=null;_lCache=null;_l2Cache=null;
+  localStorage.setItem('swz-sel-lang',code);localStorage.setItem('swz-lang',lang);
+  closeLangSheet();applyLang();buildDrawer();buildBottomNav();refreshView();
+  const u=uiPack();if(!isBaseLang()&&u.packNote)showLangToast(u.packNote);
+  downloadQuranPack();
+}
+function openLangSheet(){
+  let sh=document.getElementById('langSheet');if(!sh)return;sh.hidden=false;
+  const list=document.getElementById('langList'),inp=document.getElementById('langSearch');
+  const render=q=>{
+    const items=(window.SWZ_LANGS||[]).filter(x=>!q||x[1].toLowerCase().includes(q)||x[2].toLowerCase().includes(q)||x[0].includes(q));
+    list.innerHTML=items.map(x=>`<button class="lang-item ${x[0]===selLang?'active':''}" data-code="${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}${x[4]?' · 📖 Quran':''}</small></button>`).join('');
+    list.querySelectorAll('.lang-item').forEach(b=>b.onclick=()=>setLanguage(b.dataset.code));
+  };
+  inp.value='';inp.placeholder=(uiPack().searchLanguage||'Search language')+'…';render('');inp.oninput=()=>render(inp.value.trim().toLowerCase());
+  setTimeout(()=>inp.focus(),50);
+}
+function closeLangSheet(){const sh=document.getElementById('langSheet');if(sh)sh.hidden=true;}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lang-select-btn')){openLangSheet();}
+  if(e.target.id==='langSheet'||e.target.closest('#langClose'))closeLangSheet();
+});
 async function daily(){
   const box=document.getElementById('daily');if(!box)return;
   const day=islamicDayIndex(),[s,a]=AYAT[day%AYAT.length];
   box.innerHTML=`<div class="daily-card"></div><div class="daily-card"></div>`;
-  const showAyah=res=>{box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${collapsible(res.arabic_text,260)}</p><p class="daily-tr">${collapsible(res.translation,340)}</p><p class="src">Source: QuranEnc.com — ${QKEY[lang][1]}</p>`;};
+  const showAyah=res=>{box.children[0].innerHTML=`<h3>${t().dailyAyah} <small>(${s}:${a})</small></h3><p class="arabic">${collapsible(res.arabic_text,260)}</p><p class="daily-tr">${collapsible(res.translation,340)}</p><p class="src">Source: QuranEnc.com — ${qkey()[1]}</p>`;};
   /* Offline pehle: pura Quran app mein hai, internet message kabhi nahi */
   let localShown=false;
   try{
     if(typeof QURAN_FULL!=='undefined'&&QURAN_FULL[s-1]&&QURAN_FULL[s-1][a-1]){
-      const it=QURAN_FULL[s-1][a-1],tr=lang==='ur'?it[1]:lang==='en'?it[2]:it[3];
+      const it=QURAN_FULL[s-1][a-1],pack=QPACK[selLang+':'+(s-1)],tr=pack&&pack[a-1]?pack[a-1]:(lang==='ur'?it[1]:lang==='en'?it[2]:it[3]);
       showAyah({arabic_text:it[0],translation:tr});localShown=true;
     }
   }catch(e){}
@@ -117,7 +173,7 @@ async function daily(){
   }
   if(!localShown)box.children[0].innerHTML=`<h3>${t().dailyAyah}</h3><p class="daily-load">${t().loading}</p>`;
   try{
-    const r=await fetch(`https://quranenc.com/api/v1/translation/aya/${QKEY[lang][0]}/${s}/${a}`);
+    const r=await fetch(`https://quranenc.com/api/v1/translation/aya/${qkey()[0]}/${s}/${a}`);
     const j=await r.json(),res=j.result;
     try{localStorage.setItem('swz-ayah-'+lang,JSON.stringify({s,a,res}));}catch(e){}
     showAyah(res);
@@ -186,10 +242,10 @@ function home(restoreFolder){
   <div class="searchbar"><span>🔎</span><input id="searchInput" type="search" placeholder="${L().search}" aria-label="${L().search}"></div>
   <div id="searchResults"></div>
   <div class="sec-head"><h2>${t().folders}</h2><p>${t().hint}</p></div>
-  <div class="cats"><button class="cat ${cat==='all'?'active':''}" data-c="all">${t().cats.all}</button>${GROUPS.map(g=>`<button class="cat ${g.id===cat?'active':''}" data-c="${g.id}">${g.icon} ${g[lang][0]}</button>`).join('')}</div>
+  <div class="cats"><button class="cat ${cat==='all'?'active':''}" data-c="all">${t().cats.all}</button>${GROUPS.map(g=>`<button class="cat ${g.id===cat?'active':''}" data-c="${g.id}">${g.icon} ${groupLabel(g)[0]}</button>`).join('')}</div>
   ` + groups.map(g=>`
   <section class="group-sec">
-    <div class="group-head"><h3>${g.icon} ${g[lang][0]}</h3><p>${g[lang][1]}</p></div>
+    <div class="group-head"><h3>${g.icon} ${groupLabel(g)[0]}</h3><p>${g[lang][1]}</p></div>
     <div class="folders">${g.folders.filter(k=>DATA[k]).map((k,i)=>{const s=DATA[k];return `
       <button class="folder" data-k="${k}" style="animation-delay:${i*50}ms">
         <span class="ficon">${s.icon}</span>
@@ -253,7 +309,8 @@ ur:{menuHome:'🏠 ہوم',menuQuran:'📖 قرآن',menuHadith:'📜 کتبِ �
 en:{menuHome:'🏠 Home',menuQuran:'📖 Quran',menuHadith:'📜 Hadith Books',menuDuas:'🤲 Azkaar & Duas',menuHistory:'🕌 History & Seerah',menuFav:'❤️ Favorites',menuTasbeeh:'📿 Tasbeeh',menuPrayer:'🕋 Prayer Times',menuQibla:'🧭 Qibla Direction',menuSettings:'⚙️ Settings',search:'Search a dua or hadith…',noResults:'No results found',results:'results',favEmpty:'No favorites yet. Tap ❤️ on any dua and it will appear here.',share:'Share',stop:'Stop',fav:'Favorite',tasbeehTitle:'📿 Tasbeeh Counter',target:'Target',free:'Free',total:'Total',prayerTitle:'🕋 Prayer Times',qiblaTitle:'🧭 Qibla Direction',settingsTitle:'⚙️ Settings',detect:'📍 Detect my location',chooseCity:'or choose a city',locating:'Finding your location…',locDenied:'Location permission denied — choose a city below.',yourPlace:'Your place',nextPrayer:'Next prayer',inTime:'in',qiblaFrom:'The Qibla is in this direction',degrees:'degrees',fromNorth:'from North',distance:'Distance to Makkah',km:'km',compassHint:'Turn your phone; the arrow keeps pointing to the Qibla. If the compass does not move, use the degrees.',enableCompass:'Enable compass',darkMode:'🌙 Dark mode',fontSize:'🔠 Font size',language:'🌐 Language',method:'Calculation method',asrMethod:'Asr time',hanafi:'Hanafi',shafi:'Shafi / Maliki / Hanbali',offlineNote:'All of this works offline after install, without internet.',prayers:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},dirs:['North','North-East','East','South-East','South','South-West','West','North-West'],copied:'Copied ✓'},
 ko:{menuHome:'🏠 홈',menuQuran:'📖 꾸란',menuHadith:'📜 하디스 책',menuDuas:'🤲 아즈카르와 두아',menuHistory:'🕌 역사와 시라',menuFav:'❤️ 즐겨찾기',menuTasbeeh:'📿 타스비',menuPrayer:'🕋 예배 시간',menuQibla:'🧭 키블라 방향',menuSettings:'⚙️ 설정',search:'두아나 하디스 검색…',noResults:'결과가 없습니다',results:'개 결과',favEmpty:'즐겨찾기가 없습니다. 두아의 ❤️를 누르면 여기에 나타납니다.',share:'공유',stop:'중지',fav:'즐겨찾기',tasbeehTitle:'📿 타스비 카운터',target:'목표',free:'자유',total:'합계',prayerTitle:'🕋 예배 시간',qiblaTitle:'🧭 키블라 방향',settingsTitle:'⚙️ 설정',detect:'📍 내 위치 찾기',chooseCity:'또는 도시 선택',locating:'위치를 찾는 중…',locDenied:'위치 권한이 없습니다 — 아래에서 도시를 선택하세요.',yourPlace:'내 위치',nextPrayer:'다음 예배',inTime:'후',qiblaFrom:'키블라는 이 방향입니다',degrees:'도',fromNorth:'북쪽 기준',distance:'메카까지 거리',km:'km',compassHint:'휴대폰을 돌리면 화살표가 키블라를 가리킵니다. 나침반이 움직이지 않으면 도수를 보세요.',enableCompass:'나침반 켜기',darkMode:'🌙 다크 모드',fontSize:'🔠 글자 크기',language:'🌐 언어',method:'계산 방법',asrMethod:'아스르 시간',hanafi:'하나피',shafi:'샤피 / 말리키 / 한발리',offlineNote:'설치 후 인터넷 없이도 모두 작동합니다.',prayers:{fajr:'파즈르',sunrise:'일출',dhuhr:'주흐르',asr:'아스르',maghrib:'마그립',isha:'이샤'},dirs:['북','북동','동','남동','남','남서','서','북서'],copied:'복사됨 ✓'}
 };
-const L=()=>LX[lang];
+let _lCache=null;
+const L=()=>{if(isBaseLang())return LX[lang];if(_lCache)return _lCache;const u=uiPack();_lCache=Object.assign({},LX.en,{menuHome:'🏠 '+(u.home||'Home'),menuQuran:'📖 '+(u.quran||'Quran'),menuHadith:'📜 '+(u.hadithBooks||'Hadith Books'),menuDuas:'🤲 '+(u.azkaarDuas||'Azkaar & Duas'),menuHistory:'🕌 '+(u.historySeerah||'History & Seerah'),menuFav:'❤️ '+(u.favorites||'Favorites'),menuTasbeeh:'📿 '+(u.tasbeeh||'Tasbeeh'),menuPrayer:'🕋 '+(u.prayerTimes||'Prayer Times'),menuQibla:'🧭 '+(u.qibla||'Qibla'),menuSettings:'⚙️ '+(u.settings||'Settings'),search:(u.search||'Search')+'…',noResults:u.noResults||LX.en.noResults,share:u.share||'Share',fav:u.favorites||'Favorite',tasbeehTitle:'📿 '+(u.tasbeeh||'Tasbeeh'),prayerTitle:'🕋 '+(u.prayerTimes||'Prayer Times'),qiblaTitle:'🧭 '+(u.qibla||'Qibla'),settingsTitle:'⚙️ '+(u.settings||'Settings'),nextPrayer:u.nextPrayer||'Next prayer',darkMode:'🌙 '+(u.darkMode||'Dark mode'),fontSize:'🔠 '+(u.fontSize||'Font size'),language:'🌐 '+(u.language||'Language'),offlineNote:u.offlineNote||LX.en.offlineNote});return _lCache;};
 let view='home';
 function refreshView(){
   if(view==='home'){current?render(current):home();}
@@ -281,9 +338,9 @@ function cardHTML(k,it,i){
     <p class="arabic">${it.full?collapsible(it.full,260,true):collapsible(it.a,260)}</p>
     <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}</b> ${collapsible(locText(id,it),340)}</p>
     <div class="imp" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().fazeelat}</b> ${collapsible(locImp(id,it),240)}</div>
-    ${GRADE[k]?`<p class="grade-line">✔ <b>${L2().grade}</b> ${GRADE[k][lang]}</p>`:''}
-    ${GRADE[k]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}>${collapsible(SHARAH[lang],200)}<br><b>${L2().amal}</b> ${AMAL[i%AMAL.length][lang]}</div>`:''}
-    ${k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[i]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${L2().surahIntro}</b> ${collapsible(SURAH_INTRO[i][lang],260)}</div>`:''}
+    ${GRADE[k]?`<p class="grade-line">✔ <b>${L2().grade}</b> ${(GRADE[k][lang]||GRADE[k].en)}</p>`:''}
+    ${GRADE[k]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}>${collapsible((SHARAH[lang]||SHARAH.en),200)}<br><b>${L2().amal}</b> ${(AMAL[i%AMAL.length][lang]||AMAL[i%AMAL.length].en)}</div>`:''}
+    ${k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[i]?`<div class="sharah" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${L2().surahIntro}</b> ${collapsible((SURAH_INTRO[i][lang]||SURAH_INTRO[i].en),260)}</div>`:''}
     <div class="actions">
       <button class="act fav-btn ${on?'on':''}" aria-label="${L().fav}">${on?'❤️':'🤍'}</button>
       <button class="act saveimg-btn">${L2().saveImg}</button>
@@ -583,7 +640,7 @@ function settingsView(){
   <div class="sec-head"><h2>${L().settingsTitle}</h2><p>${L().offlineNote}</p></div>
   <div class="settings-box">
     <div class="set-row"><span>${L().language}</span>
-      <span class="langbar inline"><button class="lang-btn" data-lang="ur">اردو</button><button class="lang-btn" data-lang="en">English</button><button class="lang-btn" data-lang="ko">한국어</button></span></div>
+      <button class="lang-select-btn">🌐 <span class="lang-select-label">Select Language</span> ▾</button></div>
     <div class="set-row"><span>${L().darkMode}</span>
       <button class="cat ${dark?'active':''}" id="darkToggle">${dark?'ON':'OFF'}</button></div>
     <div class="set-row"><span>${L().fontSize}</span>
@@ -642,7 +699,7 @@ function dailyReminder(){
   const box=document.getElementById('reminder');if(!box)return;
   const day=Math.floor(Date.now()/864e5);
   const r=REMINDERS[day%REMINDERS.length];
-  box.innerHTML=`<div class="reminder-card"><h3>${REMINDER_TITLE[lang]}</h3><p>${esc(r[lang])}</p>
+  box.innerHTML=`<div class="reminder-card"><h3>${REMINDER_TITLE[lang]||('⏰ '+(uiPack().dailyReminder||'Daily Reminder'))}</h3><p>${esc(r[lang]||r.en)}</p>
   <button class="act" id="reminderTasbeeh">📿 ${L().menuTasbeeh.replace(/^📿 /,'')}</button></div>`;
   document.getElementById('reminderTasbeeh').onclick=tasbeehView;
 }
@@ -652,7 +709,7 @@ function buildDrawer(){
   const box=document.getElementById('drawerItems');if(!box)return;
   const sec=(title,items)=>`<p class="drawer-sec">${title}</p>`+items.map(([v,ic,label])=>
     `<button class="drawer-item" data-v="${v}"><span class="dicon">${ic}</span><span>${label}</span><span class="darrow">${lang==='ur'?'‹':'›'}</span></button>`).join('');
-  const T={ur:['روز کا ساتھی','قرآن و حدیث','دعائیں اور سیکھنا','اوزار'],en:['Daily Companion','Quran & Hadith','Duas & Learning','Tools'],ko:['일상의 동반자','꾸란과 하디스','두아와 배움','도구']}[lang];
+  const _u=uiPack();const T=isBaseLang()?{ur:['روز کا ساتھی','قرآن و حدیث','دعائیں اور سیکھنا','اوزار'],en:['Daily Companion','Quran & Hadith','Duas & Learning','Tools'],ko:['일상의 동반자','꾸란과 하디스','두아와 배움','도구']}[lang]:[_u.dailyCompanion||'Daily Companion',_u.quranHadith||'Quran & Hadith',_u.duasLearning||'Duas & Learning',_u.tools||'Tools'];
   box.innerHTML=
     sec(L2().islamkya.replace(/^☪️ /,''),[['islamkya','☪️',L2().islamkya.replace(/^☪️ /,'')]])+
     sec(T[0],[['home','🏠',L().menuHome.replace(/^🏠 /,'')],['prayer','🕌',L().menuPrayer.replace(/^🕋 /,'')],['qibla','🧭',L().menuQibla.replace(/^🧭 /,'')],['tasbeeh','📿',L().menuTasbeeh.replace(/^📿 /,'')],['calendar','📅',L2().calendar.replace(/^📅 /,'')],['fav','❤️',L().menuFav.replace(/^❤️ /,'')]])+
@@ -724,6 +781,11 @@ const GROUPS=[
   en:['Seerah & History','The Prophet ﷺ, prophets, battles and Islamic history'],
   ko:['시라와 역사','예언자 ﷺ, 예언자들, 전투와 이슬람 역사']}
 ];
+function groupLabel(g){
+  if(isBaseLang())return g[lang];
+  const u=uiPack(),map={islamG:u.whatIslam,roz:u.dailyCompanion,quranG:u.quran,booksG:u.hadithBooks,mauqa:u.duasOccasion,historyG:u.seerahHistory};
+  return [map[g.id]||g.en[0],g.en[1]];
+}
 const GRADE={
  bukhari:{ur:'صحیح — صحیح البخاری',en:'Sahih — Sahih al-Bukhari',ko:'사히 — 사히 알부카리'},
  muslim:{ur:'صحیح — صحیح مسلم',en:'Sahih — Sahih Muslim',ko:'사히 — 사히 무슬림'},
@@ -755,7 +817,8 @@ const LX2={
  en:{salaam:'Assalamu alaikum wa rahmatullah',today:'Today',next:'Next prayer',left:'left',readMorning:'🌅 Read Morning Azkaar',readEvening:'🌇 Read Evening Azkaar',readNight:'🌙 Duas Before Sleeping',continueReading:'▶ Continue where you left off',grade:'Grade:',amal:'Today’s action:',saveImg:'⬇ Save Pic',savedImg:'✓ Pic Saved',shareImg:'↗ Share Pic',calendar:'📅 Hijri Calendar',ramadanMode:'🌙 Ramadan Mode',sehri:'Sehri (Fajr)',iftar:'Iftar (Maghrib)',hijriOffset:'Hijri date adjustment (days)',important:'Important Islamic Dates',daysLeft:'days left',surahIntro:'About this surah:',progress:'Reading progress',doneItems:'duas completed',navHome:'Home',navQuran:'Quran',navHadith:'Hadith',navDuas:'Duas',navPrayer:'Prayer',navMenu:'Menu',names:'🌟 99 Names of Allah',kids:'🧒 For Children',islamkya:'☪️ What is Islam',sawal:'❓ Daily Questions'},
  ko:{salaam:'앗살라무 알라이쿰 와 라흐마툴라',today:'오늘',next:'다음 예배',left:'남음',readMorning:'🌅 아침 아즈카르 읽기',readEvening:'🌇 저녁 아즈카르 읽기',readNight:'🌙 자기 전 두아',continueReading:'▶ 읽던 곳부터 계속',grade:'등급:',amal:'오늘의 실천:',saveImg:'⬇ 이미지 저장',savedImg:'✓ 저장됨',shareImg:'↗ 이미지 공유',calendar:'📅 히즈리 달력',ramadanMode:'🌙 라마단 모드',sehri:'세흐리 (파즈르)',iftar:'이프타르 (마그립)',hijriOffset:'히즈리 날짜 조정 (일)',important:'중요한 이슬람 날짜',daysLeft:'일 남음',surahIntro:'이 수라 소개:',progress:'읽기 진행',doneItems:'완료한 두아',navHome:'홈',navQuran:'꾸란',navHadith:'하디스',navDuas:'두아',navPrayer:'예배',navMenu:'메뉴',names:'🌟 알라의 99가지 이름',kids:'🧒 어린이를 위해',islamkya:'☪️ 이슬람이란',sawal:'❓ 일상 질문'}
 };
-const L2=()=>LX2[lang];
+let _l2Cache=null;
+const L2=()=>{if(isBaseLang())return LX2[lang];if(_l2Cache)return _l2Cache;const u=uiPack();_l2Cache=Object.assign({},LX2.en,{today:u.today||'Today',next:u.nextPrayer||'Next prayer',readMorning:u.morning||LX2.en.readMorning,readEvening:u.evening||LX2.en.readEvening,readNight:u.night||LX2.en.readNight,continueReading:u.continueReading||LX2.en.continueReading,grade:(u.grade||'Grade')+':',amal:(u.amal||'Today action')+':',saveImg:'⬇ '+(u.savePic||'Save Pic'),shareImg:'↗ '+(u.sharePic||'Share Pic'),calendar:'📅 '+(u.calendar||'Hijri Calendar'),important:u.importantDates||LX2.en.important,navHome:u.home||'Home',navQuran:u.quran||'Quran',navHadith:u.hadith||'Hadith',navDuas:u.duas||'Duas',navPrayer:u.prayer||'Prayer',navMenu:u.menu||'Menu',names:'🌟 '+(u.names99||'99 Names of Allah'),kids:'🧒 '+(u.kids||'For Children'),islamkya:'☪️ '+(u.whatIslam||'What is Islam'),sawal:'❓ '+(u.dailyQuestions||'Daily Questions')});return _l2Cache;};
 const HIJRI_MONTHS={
  ur:['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاول','جمادی الثانی','رجب','شعبان','رمضان','شوال','ذوالقعدہ','ذوالحجہ'],
  en:['Muharram','Safar','Rabi al-Awwal','Rabi ath-Thani','Jumada al-Ula','Jumada ath-Thaniyah','Rajab','Sha‘ban','Ramadan','Shawwal','Dhul-Qa‘dah','Dhul-Hijjah'],
@@ -886,7 +949,7 @@ function calendarView(){
     const gdate=new Date(now.getTime()+left*864e5);
     const evDate=lang==='ur'
       ? '<span dir="rtl"><bdi dir="ltr">'+ev.d+'</bdi> '+HIJRI_MONTHS.ur[ev.m-1]+' — '+ev.ur+'</span>'
-      : '<span dir="ltr"><bdi dir="ltr">'+ev.d+'</bdi> '+HIJRI_MONTHS[lang][ev.m-1]+' — '+ev[lang]+'</span>';
+      : '<span dir="ltr"><bdi dir="ltr">'+ev.d+'</bdi> '+(HIJRI_MONTHS[lang]||HIJRI_MONTHS.en)[ev.m-1]+' — '+(ev[lang]||ev.en)+'</span>';
     return `<div class="prayer-row"><span>${evDate}</span>
       <b>${left===0?'🎉':'<bdi dir="ltr">'+left+'</bdi> '+L2().daysLeft} · <bdi dir="ltr">${gdate.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{day:'numeric',month:'short'})}</bdi></b></div>`;
   }).join('');
@@ -1007,9 +1070,10 @@ const QTXT={
  ur:{surah:'سورۃ کے حساب سے',para:'پارے کے حساب سے',ayat:'آیات',paraWord:'پارہ',search:'سورۃ تلاش کریں…',src:'ماخذ: QuranEnc.com — اردو ترجمہ محمد جوناگڑھی v1.1.3، حواشی سمیت۔ آسان ترجمہ (مفتی تقی عثمانی) کی اشاعت کی اجازت ملنے پر شامل کیا جائے گا۔',last:'آخری پڑھی ہوئی جگہ',ramadanCal:'🌙 رمضان کیلنڈر — سحری و افطار',sehriEnd:'سحری ختم (فجر)',iftar:'افطار (مغرب)',day:'رمضان',note:'اوقات آپ کی location کے حساب سے ہیں۔ سحری فجر سے پہلے ختم کریں، افطار مغرب پر ہے۔ چاند کی رویت سے تاریخ ایک دن آگے پیچھے ہو سکتی ہے، ترتیبات میں ہجری درستگی موجود ہے۔'},
  en:{surah:'By Surah',para:'By Para (Juz)',ayat:'ayat',paraWord:'Para',search:'Search surah…',src:'Source: QuranEnc.com — English Rowwad v1.0.22, with footnotes. Aasan Tarjuma (Mufti Taqi Usmani) will be added when publication permission is received.',last:'Last read',ramadanCal:'🌙 Ramadan Calendar — Sehri & Iftar',sehriEnd:'Sehri ends (Fajr)',iftar:'Iftar (Maghrib)',day:'Ramadan',note:'Times are for your location. Finish sehri before Fajr; iftar is at Maghrib. Moon sighting may shift dates by a day; Hijri adjustment is in Settings.'},
  ko:{surah:'수라별',para:'파라(주즈)별',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11, 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
+function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
 function quranListView(mode){
   view='home';current='quranfull';mode=mode||'surah';
-  const q=QTXT[lang],last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');
+  const q=qtxt(),last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');
   let list='';
   if(mode==='surah'){
     list=SURAH_NAMES.map((s,i)=>`<button class="folder" data-surah="${i}"><span class="ficon">📖</span><b>${i+1}. ${esc(lang==='ur'?'سورۃ '+s[0]:s[lang==='en'?1:2])}</b><small>${s[3]} ${q.ayat}</small></button>`).join('');
@@ -1032,13 +1096,13 @@ function quranListView(mode){
   window.scrollTo(0,0);
 }
 function ayahHTML(s,a){
-  const x=QURAN_FULL[s][a],tr=x[lang==='ur'?1:lang==='en'?2:3];
+  const x=QURAN_FULL[s][a],pack=QPACK[selLang+':'+s],tr=pack&&pack[a]?pack[a]:x[lang==='ur'?1:lang==='en'?2:3];
   return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
   <p class="arabic">${esc(x[0])}</p>
   <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}</b> ${esc(tr)}</p></article>`;
 }
-function quranSurahView(s,focusA){
-  current='quranfull';const q=QTXT[lang],name=SURAH_NAMES[s];
+function quranSurahView(s,focusA){if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA);});
+  current='quranfull';const q=qtxt(),name=SURAH_NAMES[s];
   localStorage.setItem('swz-quran-last',JSON.stringify({s,a:focusA||0}));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>📖 ${s+1}. ${esc(lang==='ur'?'سورۃ '+name[0]:name[lang==='en'?1:2])}</h2><p>${name[3]} ${q.ayat}</p></div>
@@ -1052,7 +1116,7 @@ function quranSurahView(s,focusA){
   else window.scrollTo(0,0);
 }
 function quranParaView(p){
-  current='quranfull';const q=QTXT[lang];
+  current='quranfull';const q=qtxt();
   const [ss,sa]=PARA_START[p];const end=p<29?PARA_START[p+1]:[115,1];
   let html='',count=0;
   for(let s=ss-1;s<=Math.min(end[0]-1,113);s++){
@@ -1070,7 +1134,7 @@ function quranParaView(p){
   window.scrollTo(0,0);
 }
 function ramadanCalendarHTML(){
-  const q=QTXT[lang],p=getPlace();
+  const q=qtxt(),p=getPlace();
   const method=localStorage.getItem('swz-method')||'Karachi',asr=+localStorage.getItem('swz-asr')||2;
   const today=new Date();today.setHours(12,0,0,0);
   let start=null;
