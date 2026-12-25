@@ -99,8 +99,8 @@ function applyMailingLang(){
   const n=document.getElementById('mailName');if(n)n.placeholder=a[2];
   const m=document.getElementById('mailMsg');if(m){m.textContent='';m.className='mail-msg';}
 }
-function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];return lang==='ur'||!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0]}
-function fDesc(k){return lang==='ur'||!F[k]?DATA[k].desc:(F[k][lang]||F[k].en)[1]}
+function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;return lang==='ur'||!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0]}
+function fDesc(k){if(!DATA[k])return '';return lang==='ur'||!F[k]?DATA[k].desc:(F[k][lang]||F[k].en)[1]}
 function applyLang(){
   document.documentElement.lang=selLang;
   document.documentElement.dir=langInfo()[3];
@@ -1305,4 +1305,15 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   }catch(_){msg.textContent=mailArr()[10];msg.classList.add('err');}
   btn.disabled=false;btn.textContent=mailArr()[4];
  });
+})();
+
+/* Heavy data lazy-load: homepage pehle khule, pura Quran/hadees baad mein (kam RAM phone blank na ho) */
+(function(){
+  const files=['quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js','add-hadith.js','add-general.js','islam-expand.js'];
+  let i=0;
+  const next=()=>{
+    if(i>=files.length){try{buildDrawer();if(view==='home'&&!current)home();}catch(e){}return;}
+    const sc=document.createElement('script');sc.src=files[i++]+'?v=46';sc.onload=next;sc.onerror=next;document.body.appendChild(sc);
+  };
+  setTimeout(next,300);
 })();
