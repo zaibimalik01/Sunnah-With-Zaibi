@@ -1,5 +1,5 @@
-const C='sunnah-with-zaibi-v32';
-const FILES=['./','./index.html','./fonts.css?v=32','./style.css?v=32','./script.js?v=32','./prayer.js?v=32','./data.js?v=32','./translations.js?v=32','./extra-data.js?v=32','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
+const C='sunnah-with-zaibi-v33';
+const FILES=['./','./index.html','./fonts.css?v=33','./style.css?v=33','./script.js?v=33','./prayer.js?v=33','./data.js?v=33','./translations.js?v=33','./extra-data.js?v=33','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap','https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2'];
 const AYAT=[[2,255],[13,28],[94,6],[65,3],[40,60],[14,7],[2,152]];
 const QKEYS=['urdu_junagarhi','english_rwwad','korean_rwwad'];
@@ -30,8 +30,12 @@ self.addEventListener('fetch',e=>{
     }));
     return;
   }
+  /* Same-origin files hamesha network se fresh (HTTP cache bypass),
+     taake phone puranay buttons/code par atka na rahe. Offline par cache. */
+  const fresh=e.request.url.startsWith(self.location.origin)
+    ? fetch(e.request,{cache:'no-cache'}) : fetch(e.request);
   e.respondWith(
-    fetch(e.request).then(res=>{
+    fresh.then(res=>{
       if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(async()=>{
