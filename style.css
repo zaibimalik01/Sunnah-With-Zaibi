@@ -194,8 +194,8 @@ body.dark .grade-line{color:#7fd6ae}
 .timeline .card{position:relative}
 .timeline .card::before{content:"●";position:absolute;inset-inline-start:-24px;top:22px;color:#c9a227;font-size:18px}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#0b3d2e;border-top:2px solid #c9a227;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.bnav-item{flex:1;background:none;border:none;color:#fdf8ec;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:20px;padding:4px 0}
-.bnav-item small{font-size:11px}
+.bnav-item{flex:1;min-width:0;background:none;border:none;color:#fdf8ec;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:19px;padding:4px 0}
+.bnav-item small{font-size:10.5px;white-space:nowrap}
 .bnav-item:active{color:#f6d365}
 
 /* ===== Premium menu (drawer) — own cream/green/gold identity ===== */
