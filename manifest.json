@@ -1,9 +1,9 @@
 {
   "name": "Sunnah With Zohaib",
   "short_name": "Sunnah With Zohaib",
-  "id": "/Sunnah-With-Zaibi/",
-  "start_url": "/Sunnah-With-Zaibi/",
-  "scope": "/Sunnah-With-Zaibi/",
+  "id": "/Sunnah-With-Zohaib/",
+  "start_url": "/Sunnah-With-Zohaib/",
+  "scope": "/Sunnah-With-Zohaib/",
   "display": "standalone",
   "background_color": "#fdf8ec",
   "theme_color": "#0b3d2e",
