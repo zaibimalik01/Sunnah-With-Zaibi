@@ -12,7 +12,7 @@ A beautiful, installable Islamic web app with morning & evening azkaar, Qur'ani 
 - 🎨 Beautiful dark-green & gold design with footer and social icons
 
 ## 🌐 Live Demo
-👉 https://zaibimalik01.github.io/Sunnah-With-Zaibi/
+👉 https://zaibimalik01.github.io/Sunnah-With-Zohaib/
 
 ## 🛠 Technologies
 HTML5 · CSS3 · JavaScript · PWA (Manifest + Service Worker)
