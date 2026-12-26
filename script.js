@@ -1327,7 +1327,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 (function(){
   /* Counts pehle sahi hon: translations+expansion files SAB SE PEHLE,
      Quran ki 9MB files sab se aakhir mein (warna Subah 16 dikhta tha) */
-  const files=['add-general.js','islam-expand.js','add-hadith.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
+  const files=['add-general.js','add-worship.js','islam-expand.js','add-hadith.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
   let i=0;
   const refresh=()=>{try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}};
   const next=()=>{
