@@ -321,7 +321,7 @@ body.ltr p,body.ltr .fdesc,body.ltr .daily-tr,body.ltr .urdu{font-family:'Manrop
 .lang-item small{opacity:.75}
 .lang-toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#0b3d2e;color:#fff;padding:12px 18px;border-radius:14px;z-index:210;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
-/* Footer IslamHouse screenshot style, Sunnah With Zaibi identity (Malik 2026-12-26) */
+/* Footer IslamHouse screenshot style, Sunnah With Zohaib identity (Malik 2026-12-26) */
 footer{max-width:none;margin:34px 0 0;padding:38px 22px 46px;text-align:left;background:linear-gradient(165deg,#101613,#0b3d2e 78%,#082e22);border-top:3px solid #c9a227;color:#f4f6f4;direction:ltr}
 .footer-inner{max-width:860px;margin:0 auto}
 footer .flogo{font-family:'Fraunces','Manrope',serif;font-size:2.35rem;line-height:1.2;font-weight:700;color:#fff;margin:0 0 18px;letter-spacing:.01em}
@@ -446,3 +446,11 @@ footer,footer a,footer p,.mailing,.mailing input{min-width:0;overflow-wrap:anywh
 .mailing form>*{min-width:0}
 .folders{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 img,video,iframe,svg,table{max-width:100%}
+
+/* Malik 2026-12-26 fonts fix v67: tartib same, sirf fonts pakke.
+   Urdu Jameel Noori Nastaleeq, Arabic Traditional Arabic, English Fraunces/Manrope. */
+body:not(.ltr),body:not(.ltr) button,body:not(.ltr) input,body:not(.ltr) select,body:not(.ltr) textarea,body:not(.ltr) p,body:not(.ltr) span,body:not(.ltr) b,body:not(.ltr) small,body:not(.ltr) label,body:not(.ltr) h2,body:not(.ltr) h3,.urdu,.imp,.sharah,.folder b,.fdesc,.sec-head h2,.sec-head p,.card h3{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
+.arabic,.quran-arabic,.tag,.tasbeeh-word,.full-surah .full-line,[lang="ar"]{font-family:'Traditional Arabic','Amiri',serif!important}
+body.ltr,body.ltr button,body.ltr input,body.ltr select,body.ltr textarea,body.ltr p,body.ltr .fdesc,body.ltr .daily-tr{font-family:'Manrope','Noto Sans KR',system-ui,sans-serif}
+body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,.drawer-head b,.flogo,footer .flogo,.mailing h3{font-family:'Fraunces','Manrope',serif}
+footer,footer a,footer p,footer small{font-family:'Manrope',system-ui,sans-serif}

@@ -1,12 +1,12 @@
-const C='sunnah-with-zaibi-v65';
-const FILES=['./','./index.html','./fonts.css?v=65','./style.css?v=65','./script.js?v=65','./prayer.js?v=65','./data.js?v=65','./translations.js?v=65','./extra-data.js?v=65','./add-tools.js?v=65','./add-worship.js?v=65','./add-general.js?v=65','./add-hadith.js?v=65','./islam-expand.js?v=65','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v67';
+const FILES=['./','./index.html','./fonts.css?v=67','./style.css?v=67','./script.js?v=67','./prayer.js?v=67','./data.js?v=67','./translations.js?v=67','./extra-data.js?v=67','./add-tools.js?v=67','./add-worship.js?v=67','./add-general.js?v=67','./add-hadith.js?v=67','./islam-expand.js?v=67','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=65','./script.js?v=65','./data.js?v=65'];
+const CORE=['./index.html','./style.css?v=67','./script.js?v=67','./data.js?v=67'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);
@@ -21,7 +21,7 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     /* Sirf bohat purani caches saaf karo, pichli wali fallback rakho */
-    const ks=(await caches.keys()).filter(k=>k.startsWith('sunnah-with-zaibi-')&&k!==C);
+    const ks=(await caches.keys()).filter(k=>k.startsWith('sunnah-with-zohaib-')&&k!==C);
     ks.sort();
     const keep=ks.slice(-1);
     await Promise.all(ks.filter(k=>!keep.includes(k)).map(k=>caches.delete(k)));
@@ -35,7 +35,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const cached=await caches.match(e.request,{ignoreSearch:true});
     const net=fetch(e.request,{cache:sameOrigin?'no-cache':'default'}).then(res=>{
-      if(res&&res.ok){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
+      if(res&&(res.ok||res.type==='opaque')){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;
     }).catch(()=>null);
     /* Navigation: online ho to fresh index pehle (2.5s timeout), warna cache.

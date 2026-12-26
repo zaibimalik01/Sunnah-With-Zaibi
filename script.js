@@ -382,7 +382,7 @@ function bindCards(root){
     const sib=card.querySelector('.shareimg-btn');if(sib)sib.onclick=()=>shareImage(card.dataset.id);
   });
 }
-const APP_URL='https://zaibimalik01.github.io/Sunnah-With-Zaibi/';
+const APP_URL='https://zaibimalik01.github.io/Sunnah-With-Zohaib/';
 function shareTextOf(id,it){return locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(locText(id,it)||'')+'\n\n— Sunnah With Zohaib\n'+APP_URL;}
 /* Share sheet: native share (all installed apps incl. Instagram/TikTok) + platform buttons */
 function openShareSheet(title,text,file,imgUrl){
@@ -1037,7 +1037,7 @@ async function makeCardImage(id){
   x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,1306,972,140);
   x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,1306,972,140);
   x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
-  x.fillText('zaibimalik01.github.io/Sunnah-With-Zaibi',540,1352);
+  x.fillText('zaibimalik01.github.io/Sunnah-With-Zohaib',540,1352);
   x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
   x.fillText('by Malik Zada',540,1396);
   x.fillStyle='#f6d365';
@@ -1315,7 +1315,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent=mailArr()[8];msg.classList.add('err');return;}
   btn.disabled=true;btn.textContent=mailArr()[11];msg.textContent='';
   try{
-   const r=await fetch(URL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:name,email:email,language:(typeof selLang!=='undefined'?selLang:'en'),source:'sunnah-with-zaibi-app'})});
+   const r=await fetch(URL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:name,email:email,language:(typeof selLang!=='undefined'?selLang:'en'),source:'sunnah-with-zohaib-app'})});
    if(r.ok||r.status===409){msg.textContent=mailArr()[6];msg.classList.add('ok');form.reset();}
    else{msg.textContent=mailArr()[9];msg.classList.add('err');}
   }catch(_){msg.textContent=mailArr()[10];msg.classList.add('err');}
