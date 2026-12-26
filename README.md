@@ -1,4 +1,4 @@
-# 🕌 Sunnah With Zaibi — Azkaar by Malik Zada
+# 🕌 Sunnah With Zohaib — Azkaar by Malik Zada
 
 A beautiful, installable Islamic web app with morning & evening azkaar, Qur'ani munajaat, daily masnoon duayein, darood-o-salam and tasbeeh counter — Arabic text, Urdu translation and fazeelat (importance) with every dua.
 

@@ -1,12 +1,12 @@
-const C='sunnah-with-zaibi-v64';
-const FILES=['./','./index.html','./fonts.css?v=64','./style.css?v=64','./script.js?v=64','./prayer.js?v=64','./data.js?v=64','./translations.js?v=64','./extra-data.js?v=64','./add-tools.js?v=64','./add-worship.js?v=64','./add-general.js?v=64','./add-hadith.js?v=64','./islam-expand.js?v=64','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zaibi-v65';
+const FILES=['./','./index.html','./fonts.css?v=65','./style.css?v=65','./script.js?v=65','./prayer.js?v=65','./data.js?v=65','./translations.js?v=65','./extra-data.js?v=65','./add-tools.js?v=65','./add-worship.js?v=65','./add-general.js?v=65','./add-hadith.js?v=65','./islam-expand.js?v=65','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=64','./script.js?v=64','./data.js?v=64'];
+const CORE=['./index.html','./style.css?v=65','./script.js?v=65','./data.js?v=65'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);

@@ -1,4 +1,4 @@
-# Sunnah With Zaibi — Mailing List Setup
+# Sunnah With Zohaib — Mailing List Setup
 
 ## Malik ka aik step (Supabase SQL Editor mein chalana hai)
 Supabase project `shared-upload` kholein > SQL Editor > ye SQL chala dein:
@@ -36,3 +36,28 @@ subscriber ya visitor ko show nahi hoga.
   code/GitHub mein nahi rakhi jayegi, sirf server-side secret mein hogi.
   Jab tak ye setup na ho, daily email automated nahi hai; subscribers mehfooz
   jama hote rahenge.
+
+## Daily email service — research aur tayyar automation (2026-12-26)
+- Brevo free: 300 email/day, card nahi, lekin account approval + phone verification.
+  Gmail sender (@gmail.com) Brevo/Resend dono par sender nahi ban sakta — Brevo apna
+  sending address laga deta hai, Resend verified domain mangta hai (100/day, 3000/month).
+  Is liye sunnahwithzaibi@gmail.com REPLY-TO hoga, sender Brevo ka verified address,
+  ya baad mein apna domain le kar sender us par hoga.
+- Automation tayyar: daily-email/send-daily-email.mjs (dry-run test pass).
+  Supabase subscribers parh kar har ek ko ALAG email, unsubscribe link, source,
+  app/YouTube/WhatsApp links. Secrets sirf environment/Secure Vault se.
+- MALIK KE STEPS: 1) brevo.com par sunnahwithzaibi@gmail.com se free signup,
+  phone verify. 2) Settings > SMTP & API > API key banao. 3) Key chat mein MAT bhejo —
+  Secure Vault capture page par do (Jarvis link dega). 4) Supabase service_role key bhi
+  usi secure tareeqe se. Phir Jarvis daily job laga kar test email bhejega.
+
+## Update 2026-12-26
+- Brevo API key Secure Vault custom.brevo mein save, test email sunnahwithzaibi@gmail.com par 201 kamyab, sender wahi email chal gaya.
+- Daily job sunnah-daily-email rozana subah takreeban 7:14 PKT laga hai.
+- BAQI: Supabase service_role key Secure Vault custom.supabase mein deni hai taake subscribers parhe ja sakein. Us ke baghair daily email subscribers ko nahi jayegi.
+
+## Update 2026-12-26 (Supabase connect ke baad)
+- Supabase secret key Secure Vault custom.supabase mein connect ho gayi. Subscribers read verify: HTTP 200, 1 subscriber (Urdu).
+- Combined sender: daily-email/send_daily_email.py — Supabase se parh kar Brevo se har subscriber ko alag email, keys surrogates se, code mein koi key nahi.
+- Test send 2026-12-26: 1 subscriber ko email gayi, Brevo 201 kamyab.
+- Daily job sunnah-daily-email rozana subah takreeban 7:14 PKT (Asia/Karachi) enabled hai.
